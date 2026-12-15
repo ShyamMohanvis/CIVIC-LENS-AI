@@ -1,0 +1,9 @@
+*
+!.gitignore
+!*.py
+!*.cjs
+!benchmark.json
+!load.json
+!pairs.json
+!verification.json
+!RESULTS.md
