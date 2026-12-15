@@ -8,8 +8,6 @@ import {
     MapPin,
     Shield,
     Sparkles,
-    TrendingUp,
-    Zap,
     Award,
     BarChart3,
     Mic,
@@ -137,10 +135,6 @@ export default function Home() {
                                     <Button onClick={() => navigate("/track")} size="lg" variant="outline" className="h-14 px-8 border-2 border-white bg-transparent text-white hover:bg-white/15 hover:text-white transition-all font-bold rounded-xl text-base">
                                         <Search className="mr-2 h-5 w-5" />
                                         Track
-                                    </Button>
-                                    <Button onClick={() => navigate("/control-room")} size="lg" className="h-14 px-8 bg-gradient-to-r from-teal-500 to-cyan-500 border-none text-white hover:from-teal-400 hover:to-cyan-400 shadow-[0_0_30px_rgba(20,184,166,0.5)] font-bold rounded-xl transition-all hover:-translate-y-1 text-base">
-                                        <Sparkles className="mr-2 h-5 w-5" />
-                                        AI Control Room
                                     </Button>
                                 </div>
                             </div>
@@ -321,95 +315,6 @@ export default function Home() {
                     </div>
                 </section>
 
-                {/* AI Features Section */}
-                <section className="py-20 bg-white">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div className="grid lg:grid-cols-2 gap-12 items-center">
-                            {/* Left - Features */}
-                            <div className="space-y-8">
-                                <div>
-                                    <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-4">
-                                        Powered by Gen-5 AI
-                                    </h2>
-                                    <p className="text-lg text-slate-600">
-                                        Advanced artificial intelligence ensures accurate categorization,
-                                        priority assessment, and faster resolution.
-                                    </p>
-                                </div>
-
-                                <div className="space-y-4">
-                                    <div className="flex gap-4 p-4 bg-slate-50 rounded-xl">
-                                        <div className="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center shrink-0">
-                                            <Shield className="w-6 h-6 text-teal-600" />
-                                        </div>
-                                        <div>
-                                            <h3 className="font-semibold">Trust Scoring</h3>
-                                            <p className="text-sm text-muted-foreground">AI-powered 0-100 credibility score for every complaint</p>
-                                        </div>
-                                    </div>
-
-                                    <div className="flex gap-4 p-4 bg-slate-50 rounded-xl">
-                                        <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center shrink-0">
-                                            <TrendingUp className="w-6 h-6 text-orange-600" />
-                                        </div>
-                                        <div>
-                                            <h3 className="font-semibold">Risk Assessment</h3>
-                                            <p className="text-sm text-muted-foreground">Automatic severity evaluation for public safety</p>
-                                        </div>
-                                    </div>
-
-                                    <div className="flex gap-4 p-4 bg-slate-50 rounded-xl">
-                                        <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center shrink-0">
-                                            <Zap className="w-6 h-6 text-blue-600" />
-                                        </div>
-                                        <div>
-                                            <h3 className="font-semibold">Smart ETR</h3>
-                                            <p className="text-sm text-muted-foreground">Dynamic deadlines with auto-escalation system</p>
-                                        </div>
-                                    </div>
-
-                                    <div className="flex gap-4 p-4 bg-slate-50 rounded-xl">
-                                        <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center shrink-0">
-                                            <BarChart3 className="w-6 h-6 text-green-600" />
-                                        </div>
-                                        <div>
-                                            <h3 className="font-semibold">Predictive Analytics</h3>
-                                            <p className="text-sm text-muted-foreground">Heatmaps, trends, and predictive insights</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Right - Stats Cards */}
-                            <div className="grid grid-cols-2 gap-4">
-                                <Card className="bg-gradient-to-br from-teal-500 to-pink-500 text-white">
-                                    <CardContent className="p-6 text-center">
-                                        <div className="text-4xl font-bold mb-2">100%</div>
-                                        <p className="text-sm text-teal-100">Zero-Typing Experience</p>
-                                    </CardContent>
-                                </Card>
-                                <Card className="bg-gradient-to-br from-orange-500 to-red-500 text-white">
-                                    <CardContent className="p-6 text-center">
-                                        <div className="text-4xl font-bold mb-2">15min</div>
-                                        <p className="text-sm text-orange-100">Emergency ETR</p>
-                                    </CardContent>
-                                </Card>
-                                <Card className="bg-gradient-to-br from-blue-500 to-indigo-500 text-white">
-                                    <CardContent className="p-6 text-center">
-                                        <div className="text-4xl font-bold mb-2">&lt;5%</div>
-                                        <p className="text-sm text-blue-100">Duplicate Rate</p>
-                                    </CardContent>
-                                </Card>
-                                <Card className="bg-gradient-to-br from-green-500 to-emerald-500 text-white">
-                                    <CardContent className="p-6 text-center">
-                                        <div className="text-4xl font-bold mb-2">9</div>
-                                        <p className="text-sm text-green-100">AI Services</p>
-                                    </CardContent>
-                                </Card>
-                            </div>
-                        </div>
-                    </div>
-                </section>
 
                 {/* About Section */}
                 <section id="about" className="py-20 bg-gradient-to-br from-teal-50 to-cyan-50">
@@ -481,10 +386,6 @@ export default function Home() {
                             <Button onClick={() => navigate("/admin")} size="lg" className="h-14 px-8 bg-orange-500 hover:bg-orange-600 text-white shadow-xl">
                                 <BarChart3 className="mr-2 h-5 w-5" />
                                 Admin Dashboard
-                            </Button>
-                            <Button onClick={() => navigate("/control-room")} size="lg" className="h-14 px-8 bg-teal-700 hover:bg-teal-600 text-white shadow-xl">
-                                <Sparkles className="mr-2 h-5 w-5" />
-                                AI Control Room
                             </Button>
                         </div>
                     </div>

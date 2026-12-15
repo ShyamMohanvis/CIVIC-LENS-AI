@@ -73,14 +73,28 @@ app.use(express.json({ limit: '10mb' })); // Limit payload size
 // General rate limiter on all API routes — 100/min/user
 app.use('/api/', generalLimiter);
 
-// Database Connection with improved error handling
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/civic-lens')
-  .then(() => console.log('✅ MongoDB Connected'))
-  .catch(err => {
-    console.error('❌ MongoDB Connection Error:', err);
-    console.error('💥 Cannot start server without database. Exiting...');
-    process.exit(1);  // Exit if database connection fails
-  });
+// Database Connection with improved error handling & Memory Server fallback
+const connectDB = async () => {
+  const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/civic-lens';
+  try {
+    await mongoose.connect(uri, { serverSelectionTimeoutMS: 3000 });
+    console.log('✅ MongoDB Connected to', uri);
+  } catch (err) {
+    console.warn('⚠️ Local MongoDB connection failed (' + err.message + '). Falling back to Memory Server...');
+    try {
+      const { MongoMemoryServer } = require('mongodb-memory-server');
+      const mongoServer = await MongoMemoryServer.create();
+      const memUri = mongoServer.getUri();
+      await mongoose.connect(memUri);
+      console.log('✅ MongoDB Memory Server Connected');
+    } catch (memErr) {
+      console.error('❌ MongoDB Connection Error:', memErr);
+      console.error('💥 Cannot start server without database. Exiting...');
+      process.exit(1);
+    }
+  }
+};
+connectDB();
 
 // Handle MongoDB connection errors after initial connection
 mongoose.connection.on('error', (err) => {

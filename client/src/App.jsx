@@ -11,7 +11,6 @@ import SOS from './pages/SOS';
 import VoiceReport from './pages/VoiceReport';
 import EmergencyDashboard from './pages/EmergencyDashboard';
 import Admin from './pages/Admin';
-import ControlRoom from './pages/ControlRoom';
 
 // Role-Specific Dashboards
 import CitizenDashboard from './pages/CitizenDashboard';
@@ -31,7 +30,6 @@ function App() {
         <Route element={<MainLayout hideNavbar={true} hideFooter={true} hideFloatingSOS={true} />}>
           <Route path="/register" element={<RegisterComplaint />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/control-room" element={<ControlRoom />} />
         </Route>
 
         <Route element={<MainLayout />}>

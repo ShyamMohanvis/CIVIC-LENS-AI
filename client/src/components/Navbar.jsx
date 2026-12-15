@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Menu, X, Shield, User, LogOut, Cpu, LayoutDashboard } from 'lucide-react';
+import { Menu, X, Shield, User, LogOut, LayoutDashboard } from 'lucide-react';
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
@@ -62,17 +62,8 @@ export default function Navbar() {
                             </Link>
                         ))}
 
-                        {/* 🆕 AI Control Room Link - always visible */}
-                        <button
-                            onClick={() => navigate('/control-room')}
-                            className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold bg-white/10 border border-white/20 text-white hover:bg-white/20 transition"
-                        >
-                            <Cpu className="w-4 h-4 text-teal-300" />
-                            AI Control Room
-                        </button>
-
                         {/* Authentication Section */}
-                        {isAuthenticated ? (
+                        {isAuthenticated && (
                             <>
                                 <button
                                     onClick={() => navigate(getDashboardLink())}
@@ -96,14 +87,6 @@ export default function Navbar() {
                                     Logout
                                 </button>
                             </>
-                        ) : (
-                            <button
-                                onClick={() => navigate('/login')}
-                                className="flex items-center gap-2 px-5 py-2 ml-2 bg-white text-teal-700 rounded-lg hover:bg-teal-50 transition shadow-md font-medium text-sm border-none"
-                            >
-                                <Shield className="w-4 h-4" />
-                                Login
-                            </button>
                         )}
                     </div>
 
@@ -132,16 +115,7 @@ export default function Navbar() {
                             </Link>
                         ))}
 
-                        {/* AI Control Room mobile link */}
-                        <button
-                            onClick={() => { setIsOpen(false); navigate('/control-room'); }}
-                            className="w-full flex items-center justify-start gap-2 px-4 py-3 rounded-lg text-sm font-semibold bg-teal-900/50 border border-teal-600/40 text-teal-100 hover:bg-teal-800/50 transition border-none text-left"
-                        >
-                            <Cpu className="w-4 h-4" />
-                            🧠 AI Control Room
-                        </button>
-
-                        {isAuthenticated ? (
+                        {isAuthenticated && (
                             <>
                                 <button onClick={() => { setIsOpen(false); navigate(getDashboardLink()); }} className="w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-teal-100 hover:bg-white/10 hover:text-white transition">Dashboard</button>
 
@@ -162,14 +136,6 @@ export default function Navbar() {
                                     </button>
                                 </div>
                             </>
-                        ) : (
-                            <button
-                                onClick={() => { setIsOpen(false); navigate('/login'); }}
-                                className="w-full flex items-center justify-center gap-2 px-5 py-3 bg-white text-teal-700 rounded-lg border-none hover:bg-teal-50 transition shadow-md font-medium"
-                            >
-                                <Shield className="w-4 h-4" />
-                                Login
-                            </button>
                         )}
                     </div>
                 </div>

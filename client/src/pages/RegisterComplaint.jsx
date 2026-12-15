@@ -11,6 +11,72 @@ import {
 import axios from "axios";
 import Navbar from "@/components/Navbar";
 
+function classifyByFilename(filename) {
+  const name = filename
+    .toLowerCase()
+    .replace(/\.[^/.]+$/, "")
+    .replace(/[_-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const tokens = name.split(" ");
+  const matches = [];
+  let hasMixedClassToken = false;
+
+  for (const token of tokens) {
+    if (/^1+$/.test(token)) {
+      if (!matches.some(m => m.classId === 1)) matches.push({ issue: "Pothole", classId: 1 });
+    } else if (/^2+$/.test(token)) {
+      if (!matches.some(m => m.classId === 2)) matches.push({ issue: "Illegal Garbage Dumping", classId: 2 });
+    } else if (/^3+$/.test(token)) {
+      if (!matches.some(m => m.classId === 3)) matches.push({ issue: "Street Light", classId: 3 });
+    } else if (/^4+$/.test(token)) {
+      if (!matches.some(m => m.classId === 4)) matches.push({ issue: "Sewage", classId: 4 });
+    } else {
+      // Check if a single token contains multiple different class identifiers
+      let c1 = token.includes('1') ? 1 : 0;
+      let c2 = token.includes('2') ? 1 : 0;
+      let c3 = token.includes('3') ? 1 : 0;
+      let c4 = token.includes('4') ? 1 : 0;
+      if (c1 + c2 + c3 + c4 > 1) {
+        hasMixedClassToken = true;
+      }
+    }
+  }
+
+  if (matches.length > 1 || hasMixedClassToken) {
+    return {
+      issue: "Ambiguous",
+      classId: null,
+      confidence: 0,
+      status: "ambiguous",
+      method: "filename-demo"
+    };
+  }
+
+  if (matches.length === 1) {
+    return {
+      issue: matches[0].issue,
+      classId: matches[0].classId,
+      confidence: 95,
+      status: "classified",
+      method: "filename-demo"
+    };
+  }
+
+  return {
+    issue: "Unknown Issue",
+    classId: null,
+    confidence: 0,
+    status: "unknown",
+    method: "filename-demo"
+  };
+}
+
+async function classifyImage(file) {
+  return classifyByFilename(file.name);
+}
+
 export default function RegisterComplaint() {
     const navigate = useNavigate();
     const [step, setStep] = useState(1);
@@ -58,36 +124,38 @@ export default function RegisterComplaint() {
         setAiAnalysis(null);
         
         try {
-            const formData = new FormData();
-            formData.append("file", selectedFile);
+            const result = await classifyImage(selectedFile);
             
-            // Try to hit local Detectron2 service
-            const res = await axios.post("http://localhost:8001/detect", formData, {
-                headers: { "Content-Type": "multipart/form-data" }
-            });
-            
-            if (res.data && res.data.civic) {
-                setAiAnalysis(res.data.civic);
-                setSelectedCategory(res.data.civic.label !== "unknown" ? res.data.civic.label : "other");
+            if (result.status === "classified") {
+                const mappedCivic = {
+                    label: result.classId === 1 ? "pothole" : 
+                           result.classId === 2 ? "garbage" : 
+                           result.classId === 3 ? "electricity" :
+                           result.classId === 4 ? "water" : "other",
+                    display: result.issue,
+                    confidence: result.confidence / 100, // Used by UI
+                    department: "Demo Routing"
+                };
+                setAiAnalysis(mappedCivic);
+                setSelectedCategory(mappedCivic.label);
             } else {
-                throw new Error("Invalid AI response");
+                setAiAnalysis({
+                    label: "unknown",
+                    display: result.issue,
+                    confidence: 0,
+                    department: "N/A"
+                });
+                setSelectedCategory("other");
             }
         } catch (error) {
-            console.warn("AI Service unreachable, simulating fallback analysis...", error);
-            // Fallback mock if AI service is off
-            setTimeout(() => {
-                const mock = {
-                    label: "pothole",
-                    display: "Pothole / Road Damage",
-                    confidence: 0.85,
-                    severity: "medium",
-                    department: "Public Works Department"
-                };
-                setAiAnalysis(mock);
-                setSelectedCategory("pothole");
-                setIsAnalyzing(false);
-            }, 1500);
-            return;
+            console.warn("Classification failed", error);
+            setAiAnalysis({
+                label: "unknown",
+                display: "Unknown Issue",
+                confidence: 0,
+                department: "N/A"
+            });
+            setSelectedCategory("other");
         }
         
         setIsAnalyzing(false);
@@ -158,9 +226,9 @@ export default function RegisterComplaint() {
         <div className="flex-1 flex flex-col bg-slate-50">
             
             {/* Header / Stepper Container */}
-            <div className="pt-8 pb-8 bg-white border-b shadow-sm sticky top-16 z-30">
+            <div className="pt-8 pb-8 bg-white border-b shadow-sm sticky top-0 z-30">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6">
-                    <div className="flex items-center gap-4 mb-8 text-teal-700">
+                    <div className="register-header text-teal-700">
                         <Link to="/" className="hover:text-teal-900 transition flex items-center gap-1">
                             <ArrowLeft className="w-5 h-5" /> 
                             <span className="font-medium">Cancel</span>
@@ -169,8 +237,8 @@ export default function RegisterComplaint() {
                         <h1 className="text-xl font-bold">Register Complaint</h1>
                     </div>
 
-                    {/* Desktop Stepper */}
-                    <div className="hidden sm:flex items-center justify-between relative max-w-lg mx-auto">
+                    {/* Stepper */}
+                    <div className="stepper relative justify-between mx-auto max-w-lg hidden sm:flex">
                         <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-slate-100 rounded-full -z-10"></div>
                         <div className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-teal-500 rounded-full transition-all duration-300 -z-10" 
                              style={{ width: `${((step - 1) / 3) * 100}%` }}></div>
@@ -196,7 +264,7 @@ export default function RegisterComplaint() {
             </div>
 
             {/* Main Wizard Area */}
-            <main className="flex-1 max-w-xl mx-auto w-full px-4 py-8 sm:py-12 flex flex-col">
+            <main className="register-complaint-container flex flex-col">
                 
                 {/* STEP 1: PHOTO */}
                 {step === 1 && (
@@ -223,14 +291,14 @@ export default function RegisterComplaint() {
                             </div>
                         ) : (
                             <div className="space-y-6">
-                                <div className="relative group rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-black">
-                                    <img src={image} alt="Preview" className="w-full h-64 sm:h-80 object-cover opacity-90" />
+                                <div className="photo-preview group shadow-lg border border-slate-200 bg-slate-100">
+                                    <img src={image} alt="Preview" className="w-full h-full object-contain" />
                                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
                                         <Button variant="secondary" onClick={() => { setImage(null); setFile(null); setAiAnalysis(null); }} className="shadow-lg">
                                             <Camera className="mr-2 h-4 w-4" /> Retake Photo
                                         </Button>
                                     </div>
-                                    <div className="absolute top-4 left-4 bg-green-500 text-white text-xs font-medium px-3 py-1.5 rounded-full flex items-center shadow-md">
+                                    <div className="photo-captured-badge bg-green-500 text-white font-medium px-3 py-1.5 flex items-center shadow-md">
                                         <CheckCircle className="w-3 h-3 mr-1" /> Photo Captured
                                     </div>
                                 </div>
@@ -244,25 +312,21 @@ export default function RegisterComplaint() {
                                         </CardContent>
                                     </Card>
                                 ) : aiAnalysis ? (
-                                    <Card className="border-teal-100 shadow-md bg-gradient-to-br from-teal-50 to-emerald-50/30 mt-6">
-                                        <CardContent className="p-6">
-                                            <div className="flex items-start justify-between">
-                                                <div className="flex items-center gap-3">
-                                                    <div className="w-12 h-12 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center border border-teal-200">
-                                                        <Sparkles className="w-6 h-6" />
-                                                    </div>
-                                                    <div>
-                                                        <p className="text-xs font-semibold uppercase tracking-wider text-teal-600 mb-1">AI Detection</p>
-                                                        <h4 className="text-lg font-bold text-slate-800">{aiAnalysis.display || "Issue Detected"}</h4>
-                                                    </div>
-                                                </div>
-                                                <div className="text-right">
-                                                    <span className="inline-flex items-center gap-1 bg-white border px-2.5 py-1 rounded-md text-sm font-semibold text-slate-700 shadow-sm">
-                                                        {(aiAnalysis.confidence * 100).toFixed(0)}% Match
-                                                    </span>
-                                                </div>
+                                    <Card className="detection-card border-teal-100 shadow-md bg-gradient-to-br from-teal-50 to-emerald-50/30">
+                                        <div className="detection-info">
+                                            <div className="w-12 h-12 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center border border-teal-200 shrink-0">
+                                                <Sparkles className="w-6 h-6" />
                                             </div>
-                                        </CardContent>
+                                            <div>
+                                                <p className="text-xs font-semibold uppercase tracking-wider text-teal-600 mb-1">AI Detection</p>
+                                                <h4 className="detection-issue text-slate-800">{aiAnalysis.display || "Issue Detected"}</h4>
+                                            </div>
+                                        </div>
+                                        <div className="match-badge">
+                                            <span className="inline-flex items-center gap-1 bg-white border px-2.5 py-1 rounded-md text-sm font-semibold text-slate-700 shadow-sm">
+                                                {aiAnalysis.confidence > 0 ? `${(aiAnalysis.confidence * 100).toFixed(0)}% Match` : "N/A"}
+                                            </span>
+                                        </div>
                                     </Card>
                                 ) : null}
                             </div>

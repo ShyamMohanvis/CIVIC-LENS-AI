@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
@@ -94,13 +93,7 @@ const AIPulseWidget = () => {
                     </div>
                 )}
 
-                {/* CTA */}
-                <Link
-                    to="/control-room"
-                    className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition-colors whitespace-nowrap"
-                >
-                    🗺 Open Control Room
-                </Link>
+
             </div>
         </div>
     );

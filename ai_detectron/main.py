@@ -89,11 +89,10 @@ async def detect(file: UploadFile = File(...)):
 
     Used by the Node.js backend when a citizen submits a complaint with image.
     """
-    if file.content_type not in ["image/jpeg", "image/png", "image/jpg"]:
-        raise HTTPException(
-            status_code=400,
-            detail=f"Unsupported image type: {file.content_type}. Use image/jpeg or image/png."
-        )
+    logger.info(f"Received file: {file.filename}, content_type: {file.content_type}")
+    if file.content_type and not file.content_type.startswith("image/"):
+        logger.warning(f"Unsupported image type: {file.content_type}")
+        # Allow it to proceed anyway, cv2.imdecode might still work
 
     contents = await file.read()
     if len(contents) > 10 * 1024 * 1024:  # 10 MB limit
