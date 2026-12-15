@@ -9,8 +9,7 @@ const { assessRiskLevel } = require('../services/riskAssessmentService');
 const { setSLA, updateSLAMetrics } = require('../services/slaManagementService');
 const { logAction } = require('../services/auditLoggingService');
 const { findDuplicates, calculateImageHash, verifySemanticDuplicate } = require('../services/duplicateDetectionService');
-const { classifyComplaint } = require('../services/classificationService');
-const { analyseImage: detectronAnalyse } = require('../services/detectronService');
+const classify = require('../services/hog');
 const { verifyResolution } = require('../services/resolutionVerificationService');
 const { notifySlaBreach } = require('../services/notificationService');
 const sharp = require('sharp');
@@ -28,20 +27,12 @@ exports.createComplaint = async (req, res) => {
         let imageUrl = '';
 
         // Handle Image Upload
-        let detectronResult = null;  // will be populated if ai_detectron is running
-
+        const advisory = await classify(req.file?.path);
+        if (advisory.status === 'invalid_input') {
+            if (req.file) await fs.promises.unlink(req.file.path).catch(()=>{});
+            return res.status(422).json({error:'Invalid image or photo over 5 MB'});
+        }
         if (req.file) {
-            // ── Detectron2 analysis (runs BEFORE we delete the temp file) ──
-            try {
-                detectronResult = await detectronAnalyse(
-                    req.file.path,
-                    req.file.mimetype,
-                    req.file.originalname
-                );
-            } catch (e) {
-                console.warn('Detectron2 analysis skipped:', e.message);
-            }
-
             // ── EXIF Stripping & Image Normalization — FR-42 / VULN-005 ──
             const strippedImageBuffer = await sharp(req.file.path)
                 .rotate() // preserve upright orientation
@@ -59,58 +50,13 @@ exports.createComplaint = async (req, res) => {
             try { fs.unlinkSync(req.file.path); } catch (e) { console.warn('Could not delete temp file', e.message); }
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // FILENAME PARSING ENGINE (PURE RULE-BASED)
-        // Extract filename → Check digit → Map category
-        // No randomness. No AI hallucination.
-        // ═══════════════════════════════════════════════════════════════
-
-        let finalCategory;
-        let classificationSource;
-        let classificationConfidence;
-        let autoDetectedCategory;
-        let requiresManualReview = false;
-        let classificationMetadata = {};
-
-        // ONLY filename-based classification
-        if (req.file && req.file.originalname) {
-            const filenameClassification = await classifyComplaint({
-                filename: req.file.originalname,
-                imageBuffer: null
-            });
-
-            console.log('📋 Filename Parsing:', {
-                filename: req.file.originalname,
-                detectedDigit: filenameClassification.metadata?.rule,
-                category: filenameClassification.category
-            });
-
-            // Use classification result (or user override)
-            finalCategory = categoryOverride || filenameClassification.type;
-            classificationSource = categoryOverride ? 'manual' : 'rule_based_filename';
-            classificationConfidence = filenameClassification.confidence;
-            autoDetectedCategory = filenameClassification.category;
-            requiresManualReview = filenameClassification.requiresManualReview;
-            classificationMetadata = filenameClassification.metadata;
-        } else {
-            // No file uploaded
-            finalCategory = categoryOverride || 'other';
-            classificationSource = 'manual';
-            classificationConfidence = 0.0;
-            requiresManualReview = true;
-        }
-
-        // ── Upgrade classification with Detectron2 result (if available) ──
-        // Detectron2 wins over filename rules if confidence ≥ 60% and user
-        // hasn't explicitly overridden the category.
-        if (detectronResult && !categoryOverride && detectronResult.aiConfidence >= 0.60) {
-            console.log(`🔬 Detectron2 upgrade: ${finalCategory} → ${detectronResult.suggestedCategory} (${(detectronResult.aiConfidence * 100).toFixed(0)}%)`);
-            finalCategory = detectronResult.suggestedCategory;
-            classificationSource = `detectron2_${detectronResult.inferenceMode}`;
-            classificationConfidence = detectronResult.aiConfidence;
-            autoDetectedCategory = detectronResult.aiLabel;
-        }
-
+        const autoDetectedCategory = advisory.suggested_category;
+        const finalCategory = categoryOverride || autoDetectedCategory || 'other';
+        const classificationSource = categoryOverride || !autoDetectedCategory ? 'manual' : 'ai_vision';
+        const classificationConfidence = advisory.raw_score;
+        const requiresManualReview = true;
+        const classificationMetadata = {rule:advisory.model_id,reason:advisory.error_code || advisory.status,
+            checkpoint:advisory.checkpoint_sha256, timestamp:new Date()};
         const userOverrideCategory = !!categoryOverride;
 
         console.log(`🎯 Final Category: ${finalCategory}`);
@@ -186,8 +132,8 @@ exports.createComplaint = async (req, res) => {
                 type: 'Point',
                 coordinates: [parseFloat(lng), parseFloat(lat)]
             },
-            locationSource: 'mock',
-            locationAccuracy: 10,
+            locationSource: req.body.locationSource || 'manual',
+            locationAccuracy: req.body.accuracy,
             isDuplicate: duplicateResult.isDuplicate,
             duplicateClusterId: duplicateResult.clusterId,
             duplicateConfidence: duplicateResult.confidence,
@@ -554,6 +500,7 @@ exports.uploadCommunityMedia = async (req, res) => {
 
 function mapCategoryToDepartment(category) {
     const map = {
+        'open_manhole':   'Drainage and Sewerage',
         'road':            'Public Works Department',
         'water':           'Water Board',
         'electricity':     'Electricity Board',

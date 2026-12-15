@@ -19,6 +19,20 @@ export const AuthProvider = ({ children }) => {
     const [token, setToken] = useState(localStorage.getItem('token'));
     const [loading, setLoading] = useState(true);
 
+    useEffect(()=>{
+        let pending;
+        const id=axios.interceptors.response.use(x=>x,async err=>{
+            const c=err.config,rt=localStorage.getItem('refresh');
+            if(!rt||err.response?.status!==401||!c||c.retried||/auth\/(login|refresh|mfa)/.test(c.url))throw err;
+            c.retried=true;
+            pending??=axios.post('/api/auth/refresh',{refreshToken:rt}).then(({data})=>{
+                localStorage.setItem('refresh',data.refreshToken);localStorage.setItem('token',data.token);setToken(data.token);return data.token;
+            }).finally(()=>pending=null);
+            c.headers.Authorization='Bearer '+await pending;
+            return axios(c)
+        });
+        return ()=>axios.interceptors.response.eject(id)
+    },[]);
     // Configure axios defaults
     useEffect(() => {
         if (token) {
@@ -44,11 +58,12 @@ export const AuthProvider = ({ children }) => {
         }
     };
 
-    const login = async (employeeId, password) => {
+    const login = async (employeeId, password, proof) => {
         try {
             console.log('Attempting login with:', employeeId);
-            const response = await axios.post('/api/auth/login', { employeeId, password });
-            console.log('Login response:', response.data);
+            const response = proof ? await axios.post('/api/auth/mfa/verify',proof) : await axios.post('/api/auth/login', { employeeId, password });
+            if(response.data.mfaRequired)return response.data;
+            if(response.data.refreshToken)localStorage.setItem('refresh',response.data.refreshToken);
 
             const { token: newToken, user: userData } = response.data;
 
@@ -68,9 +83,10 @@ export const AuthProvider = ({ children }) => {
     };
 
     const logout = () => {
+        if(localStorage.refresh) axios.post('/api/auth/logout',{refreshToken:localStorage.refresh},{retried:true}).catch(()=>{});
         setToken(null);
         setUser(null);
-        localStorage.removeItem('token');
+        localStorage.removeItem('token'); localStorage.removeItem('refresh');
         delete axios.defaults.headers.common['Authorization'];
     };
 

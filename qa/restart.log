@@ -1,6 +1,0 @@
-loopback readiness 100 serial ms p50/p95/p99 5.99 27.08 27.44
-Working set bytes without optional model 160837632
-Single user fixture restore copy ms 4.508
-loopback readiness 100 serial ms p50/p95/p99 4.76 25.64 27.57
-Working set bytes without optional model 161329152
-Restart and login against restored snapshot OK

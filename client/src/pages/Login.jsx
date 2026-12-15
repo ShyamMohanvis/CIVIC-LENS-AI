@@ -1,18 +1,26 @@
+import axios from 'axios';
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
     Shield, Loader2, AlertCircle, Eye, EyeOff,
-    ChevronRight, ArrowLeft, Users
+    ChevronRight, ArrowLeft, Cpu, Users
 } from 'lucide-react';
 
-const QUICK_CREDENTIALS = [];
+const QUICK_CREDENTIALS = [
+    { role: 'State Admin',      sub: 'Full system access',          id: 'ADMIN001',  badge: 'SA', color: 'border-red-200 bg-red-50 hover:bg-red-100 text-red-700' },
+    { role: 'Municipal Admin',  sub: 'City-level management',       id: 'ADMIN002',  badge: 'MA', color: 'border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-700' },
+    { role: 'Operator',         sub: 'Field operator dashboard',    id: 'EMP001',      badge: 'OP', color: 'border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700' },
+    { role: 'Citizen',          sub: 'Report & track complaints',   id: 'CIT001',      badge: 'C',  color: 'border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700' },
+];
 
 export default function Login() {
     const navigate = useNavigate();
     const { login } = useAuth();
 
     const [employeeId, setEmployeeId] = useState('');
+    const [proof,setProof]=useState(null);
+    const [joining,join]=useState(false);
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
@@ -30,18 +38,20 @@ export default function Login() {
         e?.preventDefault();
         setError('');
         setLoading(true);
-        const result = await login(employeeId.trim().toUpperCase(), password);
+        if(joining){
+            const id=employeeId.trim();
+            try {await axios.post('/api/auth/register',{name:e.currentTarget.elements.fullName.value,password,...(id.includes('@')?{email:id}:{phone:id})});join(false)}
+            catch(err){setError(err.response?.data?.error||'Registration failed');setLoading(false);return}
+        }
+        const result = await login(employeeId.trim(), password, proof && {...proof,token:e.currentTarget.elements.otp.value});
+        if(result.mfaRequired){setProof(result);setLoading(false);return}
         if (result.success) navigate(getDashboardRoute(result.user.role), { replace: true });
         else setError(result.error);
         setLoading(false);
     };
 
     const handleQuickLogin = async (cred) => {
-        setError('');
-        setQuickLoading(cred.id);
-        const result = await login(cred.id, cred.password);
-        if (result.success) navigate(getDashboardRoute(result.user.role), { replace: true });
-        else { setError(result.error); setQuickLoading(null); }
+        setEmployeeId(cred.id); setProof(null);setPassword('');document.getElementById('password')?.focus();
     };
 
     return (
@@ -87,7 +97,7 @@ export default function Login() {
                     <div className="flex-1">
                         <div className="flex items-center gap-2 mb-4">
                             <Users className="w-4 h-4 text-teal-200" />
-                            <p className="text-xs font-bold text-teal-200 uppercase tracking-widest">Quick Login — Demo Roles</p>
+                            <p className="text-xs font-bold text-teal-200 uppercase tracking-widest">Role shortcuts — password required</p>
                         </div>
                         <div className="space-y-2.5">
                             {QUICK_CREDENTIALS.map((cred) => (
@@ -117,6 +127,14 @@ export default function Login() {
                         <p className="text-[11px] text-teal-300/70 mt-3 text-center">One-click access for demonstration purposes</p>
                     </div>
 
+                    {/* Control Room shortcut */}
+                    <button
+                        onClick={() => navigate('/dashboard/operator')}
+                        className="mt-6 flex items-center justify-center gap-2 px-4 py-3 bg-white/10 border border-white/20 rounded-2xl text-white text-sm font-medium hover:bg-white/20 transition-colors"
+                    >
+                        <Cpu className="w-4 h-4" />
+                        Open AI Control Room (sign in required)
+                    </button>
                 </div>
 
                 {/* ── RIGHT — Auth Form ── */}
@@ -136,17 +154,19 @@ export default function Login() {
                     )}
 
                     <form onSubmit={handleLogin} className="space-y-5">
+                        {joining&&<input name="fullName" required placeholder="Full name" className="w-full p-3 border rounded-xl"/>}
+                        {proof&&<label>Authenticator code {proof.enrollment&&<span> · Enroll privately with key {proof.enrollment}</span>}<input name="otp" required inputMode="numeric" className="w-full p-3 border rounded-xl"/></label>}
                         {/* Employee ID */}
                         <div className="space-y-1.5">
                             <label htmlFor="employeeId" className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
-                                Employee / Citizen ID
+                                Employee ID / Email / Phone
                             </label>
                             <input
                                 id="employeeId"
                                 type="text"
                                 placeholder="e.g. ADMIN001, CIT001"
                                 value={employeeId}
-                                onChange={(e) => setEmployeeId(e.target.value.toUpperCase())}
+                                onChange={(e) => setEmployeeId(e.target.value)}
                                 required
                                 autoComplete="username"
                                 className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 text-sm font-medium placeholder-slate-400 focus:outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 transition-all uppercase"
@@ -189,10 +209,11 @@ export default function Login() {
                             {loading ? (
                                 <><Loader2 className="w-4 h-4 animate-spin" />Signing in…</>
                             ) : (
-                                <><Shield className="w-4 h-4" />Sign In to Portal</>
+                                <><Shield className="w-4 h-4" />{joining?'Register citizen':proof?'Verify code':'Sign In to Portal'}</>
                             )}
                         </button>
                     </form>
+                    <button className="text-sm text-teal-700" onClick={()=>{setProof(null);join(!joining&&!proof)}}>{joining||proof?'Back to sign in':'Register as citizen'}</button>
 
                     {/* Stats row */}
                     <div className="mt-8 pt-6 border-t border-slate-100 grid grid-cols-3 gap-4 text-center">

@@ -88,6 +88,7 @@ const ComplaintSchema = new mongoose.Schema({
     autoDetectedCategory: { type: String }, // Preserves original detection
     requiresManualReview: { type: Boolean, default: false },
     classificationMetadata: {
+        checkpoint: String,
         rule: String,
         filename: String,
         reason: String,
@@ -211,6 +212,7 @@ const ComplaintSchema = new mongoose.Schema({
 });
 
 // Indexes for performance
+ComplaintSchema.index({ location: '2dsphere' });
 ComplaintSchema.index({ createdAt: -1 });
 ComplaintSchema.index({ status: 1, createdAt: -1 });
 ComplaintSchema.index({ ulbCode: 1, wardNumber: 1 });

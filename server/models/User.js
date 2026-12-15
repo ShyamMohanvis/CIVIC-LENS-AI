@@ -71,12 +71,16 @@ const UserSchema = new mongoose.Schema({
     loginCount: { type: Number, default: 0 },
 
     // Administrative
+    approvedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
     createdBy: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User'
     },
 
     // Auth Hardening — FR-02 / VULN-002
+    loginChallenge: {type:String,select:false},
+    challengeUntil: Date,
+    lastOtpHash: {type:String,select:false},
     mfaEnabled: {
         type: Boolean,
         default: false
@@ -189,7 +193,7 @@ UserSchema.virtual('jurisdictionDisplay').get(function () {
 // Don't include sensitive fields in JSON
 UserSchema.methods.toJSON = function () {
     const obj = this.toObject();
-    delete obj.password;
+    for (const k of ['password','refreshTokens','mfaSecret','loginChallenge','lastOtpHash','otp']) delete obj[k];
     delete obj.__v;
     return obj;
 };

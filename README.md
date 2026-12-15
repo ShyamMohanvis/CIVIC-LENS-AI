@@ -1,7 +1,3 @@
-# Local release on Windows
-
-Start with [LOCAL.md](LOCAL.md). The original architecture notes below describe the retired runtime. Use the loopback launcher and review [verification](qa/RESULTS.md) before handling data.
-
 # 🏛️ CIVIC LENS AI
 
 > One-click AI-powered civic issue reporting with automatic department routing, duplicate detection, live tracking, and emergency escalation.

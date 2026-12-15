@@ -2,8 +2,8 @@ const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
 // Environment variable for JWT secret (will be added to .env)
-const JWT_SECRET = process.env.JWT_SECRET || 'civic-lens-secret-key-change-in-production';
-const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '24h';
+const JWT_SECRET = process.env.JWT_SECRET;
+const JWT_EXPIRES_IN = '15m';
 
 /**
  * Generate JWT token for user
@@ -69,7 +69,7 @@ const authenticate = async (req, res, next) => {
             });
         }
 
-        if (!user.isActive) {
+        if (!user.isActive || (user.role!=='CITIZEN' && (!user.mfaEnabled || !user.isVerified || !(user.approvedBy || user.createdBy)))) {
             return res.status(403).json({
                 success: false,
                 error: 'Account is deactivated. Contact administrator.'
@@ -190,10 +190,10 @@ const optionalAuth = async (req, res, next) => {
         const token = authHeader.substring(7);
 
         try {
-            const decoded = jwt.verify(token, JWT_SECRET);
+            const decoded = jwt.verify(token, JWT_SECRET, { audience:'CIVI-Lens-Frontend' });
             const user = await User.findById(decoded.userId);
 
-            if (user && user.isActive) {
+            if (user && user.isActive && (user.role==='CITIZEN'||(user.mfaEnabled && user.isVerified && user.createdBy))) {
                 req.user = user;
                 req.token = decoded;
             }

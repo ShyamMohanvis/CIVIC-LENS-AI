@@ -27,4 +27,7 @@ router.post('/refresh', authLimiter, authController.refreshToken);
 router.post('/mfa/verify', authLimiter, authController.verifyMFA); // complete login
 router.post('/mfa/setup', authenticate, authController.setupMFA); // logged in user doing setup
 
+router.post('/approve-staff', authenticate,
+    authorize('MUNICIPAL_ADMIN', 'STATE_ADMIN'), authController.approveStaff);
+
 module.exports = router;

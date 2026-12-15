@@ -1,7 +1,9 @@
 const User = require('../models/User');
 const { generateToken, JWT_EXPIRES_IN } = require('../middleware/authMiddleware');
 const crypto = require('crypto');
-const { authenticator } = require('otplib');
+const otp = require('otplib');
+const digest = x => crypto.createHash('sha256').update(x).digest('hex');
+const approved = u => u.role==='CITIZEN' || (u.isVerified && (u.approvedBy || u.createdBy) && String(u.approvedBy || u.createdBy)!==String(u._id) && /@(?:[\w-]+\.)*(?:gov|nic)\.in$/i.test(u.email||''));
 
 /**
  * Generate a cryptographically secure refresh token
@@ -97,7 +99,7 @@ exports.login = async (req, res) => {
         }
 
         // Find user and include password
-        const user = await User.findOne({ employeeId: employeeId.toUpperCase() }).select('+password');
+        const user = await User.findOne({$or:[{employeeId:employeeId.toUpperCase()},{email:employeeId.toLowerCase()},{phone:employeeId}]}).select('+password');
 
         if (!user) {
             return res.status(401).json({
@@ -124,11 +126,21 @@ exports.login = async (req, res) => {
         }
 
         // ── Check MFA (Phase C) ──
-        if (user.mfaEnabled) {
+        if (!approved(user)) return res.status(403).json({error:'Verified government email and independent approval required'});
+        if (user.mfaEnabled || user.role!=='CITIZEN') {
+            const challenge=generateRefreshToken();
+            user.loginChallenge=digest(challenge);
+            user.challengeUntil=new Date(Date.now()+180000);
+            let enrollment;
+            if (!user.mfaEnabled) {
+                enrollment=otp.generateSecret();
+                user.mfaSecret=enrollment;
+            }
+            await user.save();
             // Do not issue tokens yet. Ask client for OTP.
             return res.status(200).json({
                 success: true,
-                mfaRequired: true,
+                mfaRequired: true,challenge,enrollment,
                 userId: user._id,
                 message: 'MFA required. Please verify OTP.'
             });
@@ -218,7 +230,7 @@ exports.getCurrentUser = async (req, res) => {
  */
 exports.logout = async (req, res) => {
     try {
-        console.log(`👋 User logged out: ${req.user.employeeId}`);
+        if(typeof req.body?.refreshToken==='string') await User.updateOne({_id:req.user.id},{$pull:{refreshTokens:{token:req.body.refreshToken}}});
 
         res.status(200).json({
             success: true,
@@ -292,7 +304,7 @@ exports.createStaffUser = async (req, res) => {
             role,
             jurisdiction,
             password,
-            isVerified: true, // Staff users are pre-verified
+            isVerified: false, // independent verification required
             createdBy: req.user._id
         });
 
@@ -330,12 +342,12 @@ exports.createStaffUser = async (req, res) => {
 exports.refreshToken = async (req, res) => {
     try {
         const { refreshToken } = req.body;
-        if (!refreshToken) return res.status(400).json({ success: false, error: 'Refresh token required' });
+        if (typeof refreshToken!=='string' || !refreshToken) return res.status(400).json({ success: false, error: 'Refresh token required' });
 
         // Find user by refresh token
         const user = await User.findOne({ 'refreshTokens.token': refreshToken });
         
-        if (!user) {
+        if (!user || !user.isActive || !approved(user) || (user.role!=='CITIZEN'&&!user.mfaEnabled)) {
             // NOTE: If token doesn't exist, it might be a reused token (compromise scenario).
             // A truly secure system would find the user by looking at *previously* used tokens and revoke the family.
             // Simplified for Phase C presentation: just reject.
@@ -351,21 +363,14 @@ exports.refreshToken = async (req, res) => {
             return res.status(401).json({ success: false, error: 'Refresh token expired. Please login again.' });
         }
 
-        // ROTATE: Remove the old token from the DB array
-        user.refreshTokens = user.refreshTokens.filter(rt => rt.token !== refreshToken);
-
-        // Generate new pair
-        const newAccessToken = generateToken(user);
         const newRefreshToken = generateRefreshToken();
-
-        // Save new RT with same family
-        user.refreshTokens.push({
-            token: newRefreshToken,
-            family: tokenEntry.family,
-            expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
-        });
-
-        await user.save();
+        const claimed = await User.updateOne(
+            { _id: user.id, isActive: true, 'refreshTokens.token': refreshToken },
+            { $set: { 'refreshTokens.$.token': newRefreshToken,
+                      'refreshTokens.$.expiresAt': new Date(Date.now() + 7 * 86400000) } }
+        );
+        if (!claimed.modifiedCount) return res.sendStatus(401);
+        const newAccessToken = generateToken(user);
 
         res.json({
             success: true,
@@ -386,17 +391,21 @@ exports.refreshToken = async (req, res) => {
 exports.setupMFA = async (req, res) => {
     try {
         const user = await User.findById(req.user._id);
-        const secret = authenticator.generateSecret(); // create new secret
-        const otpauth = authenticator.keyuri(user.employeeId || user.email, 'CIVI-Lens', secret);
+        if(user.mfaEnabled) return res.sendStatus(409);
+        const secret = otp.generateSecret(); // create new secret
+        const otpauth = otp.generateURI({label:user.employeeId,issuer:'CIVI-Lens',secret});
 
         // Save temporarily (not fully enabled yet)
+        const challenge = generateRefreshToken();
+        user.loginChallenge = digest(challenge);
+        user.challengeUntil = new Date(Date.now()+180000);
         user.mfaSecret = secret;
         await user.save();
 
         res.json({
             success: true,
             secret, // Usually send a QR code image URL here, but secret string works for MVP testing
-            otpauth
+            otpauth, challenge, userId:user.id
         });
     } catch (error) {
         console.error('MFA setup error:', error);
@@ -410,32 +419,15 @@ exports.setupMFA = async (req, res) => {
  */
 exports.verifyMFA = async (req, res) => {
     try {
-        const { userId, token } = req.body;
-        
-        // If enabling for the first time, userId comes from req.user
-        // If logging in, userId comes from the body (since they aren't JWT authed yet)
-        const idToUse = req.user ? req.user._id : userId;
-
-        if (!idToUse) return res.status(400).json({ success: false, error: 'User ID missing' });
-
-        const user = await User.findById(idToUse).select('+mfaSecret');
-        if (!user || !user.mfaSecret) {
-            return res.status(400).json({ success: false, error: 'MFA not configured' });
-        }
-
-        const isValid = authenticator.verify({ token, secret: user.mfaSecret });
-
-        if (!isValid) {
-            return res.status(400).json({ success: false, error: 'Invalid OTP' });
-        }
-
-        // If this is initial setup, enable it
-        if (!user.mfaEnabled) {
-            user.mfaEnabled = true;
-            await user.save();
-            return res.json({ success: true, message: 'MFA successfully enabled.' });
-        }
-
+        const {userId,token,challenge}=req.body;
+        if(typeof challenge!=='string'||typeof userId!=='string'||!/^\d{6}$/.test(token)) return res.sendStatus(400);
+        const filter={_id:userId,isActive:true,loginChallenge:digest(challenge),challengeUntil:{$gt:new Date()}};
+        const user=await User.findOne(filter).select('+mfaSecret');
+        if(!user || !approved(user) || !user.mfaSecret || !otp.verifySync({token:String(token),secret:user.mfaSecret}).valid)
+            return res.status(401).json({error:'Invalid or expired verification code'});
+        const hash=digest(user.mfaSecret+token);
+        const used=await User.updateOne({...filter,lastOtpHash:{$ne:hash}},{$unset:{loginChallenge:1},$set:{lastOtpHash:hash,mfaEnabled:true}});
+        if(!used.modifiedCount)return res.sendStatus(401);
         // If logging in, issue tokens now
         const accessToken = generateToken(user);
         const refreshToken = generateRefreshToken();
@@ -469,4 +461,27 @@ exports.verifyMFA = async (req, res) => {
         console.error('MFA verify error:', error);
         res.status(500).json({ success: false, error: 'Server Error' });
     }
+};
+
+// Admin attests that the exact government mailbox was verified out of band.
+exports.approveStaff = async (req, res, next) => {
+    try {
+        const { employeeId, email, emailVerified } = req.body;
+        if (typeof employeeId !== 'string' || typeof email !== 'string' ||
+            emailVerified !== true || !/^[^\s@]+@(?:[\w-]+\.)*(?:gov|nic)\.in$/i.test(email))
+            return res.sendStatus(400);
+        const filter = {
+            employeeId: employeeId.toUpperCase(), email: email.toLowerCase(),
+            _id: { $ne: req.user._id }, role: { $ne: 'CITIZEN' }, isActive: true
+        };
+        if (req.user.role === 'MUNICIPAL_ADMIN') {
+            if (!req.user.jurisdiction?.ulbCode) return res.sendStatus(403);
+            filter.role = 'MUNICIPAL_OPERATOR';
+            filter['jurisdiction.ulbCode'] = req.user.jurisdiction.ulbCode;
+        }
+        const result = await User.updateOne(filter, {
+            $set: { isVerified: true, approvedBy: req.user._id }
+        });
+        return res.sendStatus(result.matchedCount ? 204 : 404);
+    } catch (error) { next(error); }
 };

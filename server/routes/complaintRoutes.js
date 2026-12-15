@@ -23,6 +23,13 @@ const upload = multer({
 });
 
 // ─── Complaint Submission ─────────────────────────────────────────────────────
+router.post('/classify', optionalAuth, upload.single('image'), async (req,res)=>{
+    if (!req.file) return res.sendStatus(422);
+    try {
+        const result = await require('../services/hog')(req.file.path);
+        res.status(result.status==='invalid_input'?422:200).json(result);
+    } finally {await require('fs').promises.unlink(req.file.path).catch(()=>{});}
+});
 // POST /api/complaints — Create new complaint
 // Rate-limited (10/day), Idempotency-Key required (FR-16-A), DTO validated (VULN-006)
 router.post('/',

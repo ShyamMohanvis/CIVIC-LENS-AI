@@ -11,70 +11,13 @@ import {
 import axios from "axios";
 import Navbar from "@/components/Navbar";
 
-function classifyByFilename(filename) {
-  const name = filename
-    .toLowerCase()
-    .replace(/\.[^/.]+$/, "")
-    .replace(/[_-]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-
-  const tokens = name.split(" ");
-  const matches = [];
-  let hasMixedClassToken = false;
-
-  for (const token of tokens) {
-    if (/^1+$/.test(token)) {
-      if (!matches.some(m => m.classId === 1)) matches.push({ issue: "Pothole", classId: 1 });
-    } else if (/^2+$/.test(token)) {
-      if (!matches.some(m => m.classId === 2)) matches.push({ issue: "Illegal Garbage Dumping", classId: 2 });
-    } else if (/^3+$/.test(token)) {
-      if (!matches.some(m => m.classId === 3)) matches.push({ issue: "Street Light", classId: 3 });
-    } else if (/^4+$/.test(token)) {
-      if (!matches.some(m => m.classId === 4)) matches.push({ issue: "Sewage", classId: 4 });
-    } else {
-      // Check if a single token contains multiple different class identifiers
-      let c1 = token.includes('1') ? 1 : 0;
-      let c2 = token.includes('2') ? 1 : 0;
-      let c3 = token.includes('3') ? 1 : 0;
-      let c4 = token.includes('4') ? 1 : 0;
-      if (c1 + c2 + c3 + c4 > 1) {
-        hasMixedClassToken = true;
-      }
-    }
-  }
-
-  if (matches.length > 1 || hasMixedClassToken) {
-    return {
-      issue: "Ambiguous",
-      classId: null,
-      confidence: 0,
-      status: "ambiguous",
-      method: "filename-demo"
-    };
-  }
-
-  if (matches.length === 1) {
-    return {
-      issue: matches[0].issue,
-      classId: matches[0].classId,
-      confidence: 95,
-      status: "classified",
-      method: "filename-demo"
-    };
-  }
-
-  return {
-    issue: "Unknown Issue",
-    classId: null,
-    confidence: 0,
-    status: "unknown",
-    method: "filename-demo"
-  };
-}
-
 async function classifyImage(file) {
-  return classifyByFilename(file.name);
+    const data = new FormData();
+    data.append('image',file);
+    const {data: result} = await axios.post('/api/complaints/classify',data);
+    return {status:result.suggested_category?'classified':'manual',classId:1,
+        issue:result.suggested_category?'Possible pothole':'Select a category manually',
+        confidence:result.raw_score==null?null:100*result.raw_score};
 }
 
 export default function RegisterComplaint() {
@@ -103,6 +46,8 @@ export default function RegisterComplaint() {
         { value: 'water', label: 'Water Leakage', icon: '💧', desc: 'Pipeline leaks' },
         { value: 'electricity', label: 'Streetlight Issue', icon: '⚡', desc: 'Power failures' },
         { value: 'encroachment', label: 'Encroachment', icon: '🚧', desc: 'Illegal occupation' },
+        { value: 'open_manhole', label: 'Open Manhole', icon: '⚠️', desc: 'Open drain' },
+        { value: 'infrastructure', label: 'Damaged Infrastructure', icon: '🏗️', desc: 'Public infrastructure' },
         { value: 'other', label: 'Other Issue', icon: '📋', desc: 'Miscellaneous' },
     ];
 
@@ -134,7 +79,7 @@ export default function RegisterComplaint() {
                            result.classId === 4 ? "water" : "other",
                     display: result.issue,
                     confidence: result.confidence / 100, // Used by UI
-                    department: "Demo Routing"
+                    department: "Public Works Department"
                 };
                 setAiAnalysis(mappedCivic);
                 setSelectedCategory(mappedCivic.label);
@@ -142,20 +87,20 @@ export default function RegisterComplaint() {
                 setAiAnalysis({
                     label: "unknown",
                     display: result.issue,
-                    confidence: 0,
+                    confidence: null,
                     department: "N/A"
                 });
-                setSelectedCategory("other");
+                setSelectedCategory("");
             }
         } catch (error) {
             console.warn("Classification failed", error);
             setAiAnalysis({
                 label: "unknown",
                 display: "Unknown Issue",
-                confidence: 0,
+                confidence: null,
                 department: "N/A"
             });
-            setSelectedCategory("other");
+            setSelectedCategory("");
         }
         
         setIsAnalyzing(false);
@@ -163,13 +108,13 @@ export default function RegisterComplaint() {
 
     const fetchLocation = () => {
         setIsLocating(true);
-        // Mock GPS acquisition
-        setTimeout(() => {
-            setLocation({ lat: 28.6139, lng: 77.2090, address: "Connaught Place, New Delhi" });
+        const failed = () => {setIsLocating(false); setLocation(null)};
+        if(!navigator.geolocation) return failed();
+        navigator.geolocation.getCurrentPosition(({coords})=>{
+            setLocation({lat:coords.latitude,lng:coords.longitude,accuracy:coords.accuracy});
             setIsLocating(false);
-        }, 800);
+        },failed,{enableHighAccuracy:true,timeout:10000});
     };
-
     // Auto-fetch location when entering Step 2
     useEffect(() => {
         if (step === 2 && !location) {
@@ -183,6 +128,8 @@ export default function RegisterComplaint() {
         const formData = new FormData();
         formData.append("image", file);
         formData.append("lat", location.lat);
+        formData.append("locationSource",location.accuracy==null?'manual':'gps');
+        if(location.accuracy!=null) formData.append("accuracy",location.accuracy);
         formData.append("lng", location.lng);
         if (description) formData.append("description", description);
         if (selectedCategory) formData.append("categoryOverride", selectedCategory);
@@ -271,7 +218,7 @@ export default function RegisterComplaint() {
                     <div className="space-y-6 animate-in slide-in-from-right-8 duration-300">
                         <div className="text-center space-y-2 mb-8">
                             <h2 className="text-2xl font-bold text-slate-800">Capture the Issue</h2>
-                            <p className="text-slate-500">AI will auto-detect the category and severity from your photo</p>
+                            <p className="text-slate-500">Pothole advisory only. Confirm the category manually.</p>
                         </div>
 
                         {!image ? (
@@ -324,7 +271,7 @@ export default function RegisterComplaint() {
                                         </div>
                                         <div className="match-badge">
                                             <span className="inline-flex items-center gap-1 bg-white border px-2.5 py-1 rounded-md text-sm font-semibold text-slate-700 shadow-sm">
-                                                {aiAnalysis.confidence > 0 ? `${(aiAnalysis.confidence * 100).toFixed(0)}% Match` : "N/A"}
+                                                {aiAnalysis.confidence > 0 ? `${(aiAnalysis.confidence * 100).toFixed(0)}% model score` : "N/A"}
                                             </span>
                                         </div>
                                     </Card>
@@ -387,6 +334,13 @@ export default function RegisterComplaint() {
                                         <AlertCircle className="w-8 h-8 text-amber-500 mx-auto mb-3" />
                                         <p className="text-slate-700 font-medium mb-4">Location not detected.</p>
                                         <Button onClick={fetchLocation} variant="outline" className="border-teal-200 hover:bg-teal-50 text-teal-700">Retry GPS</Button>
+                                        <Button variant="outline" onClick={()=>{
+                                            const value=window.prompt('Enter latitude, longitude');
+                                            if(!value)return;
+                                            const a=value.split(',');
+                                            if(a.length!==2||a.some(v=>!v.trim()||!Number.isFinite(Number(v)))||Math.abs(+a[0])>90||Math.abs(+a[1])>180)return window.alert('Invalid coordinates');
+                                            setLocation({lat:+a[0],lng:+a[1]});
+                                        }}>Enter coordinates</Button>
                                     </div>
                                 )}
                             </CardContent>
@@ -538,7 +492,7 @@ export default function RegisterComplaint() {
                                     size="lg"
                                     disabled={
                                         (step === 1 && (!image || isAnalyzing)) || 
-                                        (step === 2 && !location)
+                                        (step === 2 && !location) || (step === 3 && !selectedCategory)
                                     }
                                     className="px-10 bg-teal-600 hover:bg-teal-700 shadow-md transition-all text-base min-w-[140px]"
                                 >
@@ -565,4 +519,3 @@ export default function RegisterComplaint() {
         </div>
     );
 }
-

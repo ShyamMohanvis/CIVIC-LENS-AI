@@ -43,7 +43,7 @@ const registerSchema = Joi.object({
  * Staff login — employee ID + password
  */
 const loginSchema = Joi.object({
-    employeeId: Joi.string().alphanum().uppercase().trim().required(),
+    employeeId: Joi.string().trim().max(150).required(),
     password:   Joi.string().required()
 });
 
@@ -53,12 +53,14 @@ const loginSchema = Joi.object({
  *   category_override, description, lat, lng, idempotency_key
  */
 const createComplaintSchema = Joi.object({
+    locationSource: Joi.string().valid('gps','manual'),
+    accuracy: Joi.number().min(0),
     lat:              Joi.number().min(-90).max(90).required(),
     lng:              Joi.number().min(-180).max(180).required(),
     categoryOverride: Joi.string().valid(
         'road', 'water', 'electricity', 'sanitation', 'garbage',
         'pothole', 'road_damage', 'road_obstruction', 'garbage_dumping',
-        'encroachment', 'infrastructure', 'other'
+        'encroachment', 'open_manhole', 'infrastructure', 'other'
     ).optional(),
     description:      Joi.string().trim().max(1000).optional()
     // idempotency_key comes from header — not body
