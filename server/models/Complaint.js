@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 
 const ComplaintSchema = new mongoose.Schema({
+    description: { type: String },
     // Core Fields (Existing)
     imageUrl: { type: String, required: false, default: '' }, // Made optional for voice complaints
     category: {
