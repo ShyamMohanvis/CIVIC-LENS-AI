@@ -5,7 +5,6 @@
 
 const Complaint = require('../models/Complaint');
 const crypto = require('crypto');
-const { GoogleGenerativeAI } = require('@google/generative-ai');
 
 /**
  * Find duplicate complaints
@@ -245,50 +244,24 @@ const hammingDistance = (hash1, hash2) => {
     return distance;
 };
 
-/**
- * Stage 2: Advanced Semantic Analysis (Gemini)
- * Evaluates whether two complaints are about the EXACT same physical issue.
- */
+// Stage one already requires matching image hashes, category and nearby open cases.
+// Keep uncertain cases separate. The returned score is a rule result, not a probability.
 const verifySemanticDuplicate = async (newText, newLat, newLng, oldText, oldLat, oldLng) => {
-    if (!newText || !oldText) return { isDuplicate: false, confidence: 0 };
-    if (!process.env.GEMINI_API_KEY) return { isDuplicate: false, confidence: 0 };
-
-    try {
-        const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-        const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
-
-        const distanceMeters = calculateDistance({lat: newLat, lng: newLng}, {lat: oldLat, lng: oldLng});
-
-        if (distanceMeters > 500) {
-           return { isDuplicate: false, confidence: 0 }; // Too far to be the same exact pothole etc.
-        }
-
-        const prompt = `
-            Analyze these two civic complaints and determine if they describe the EXACT SAME physical incident. 
-            They are reported ${Math.round(distanceMeters)} meters apart.
-            
-            Complaint 1: "${newText}"
-            Complaint 2: "${oldText}"
-            
-            Return a JSON object: {"isDuplicate": true/false, "confidence": 0.0-1.0}
-            Return ONLY the JSON.
-        `;
-
-        const result = await model.generateContent(prompt);
-        let text = result.response.text();
-        
-        // Clean JSON formatting if present
-        text = text.replace(/```json/g, '').replace(/```/g, '').trim();
-        const analysis = JSON.parse(text);
-
-        return {
-            isDuplicate: analysis.isDuplicate === true && analysis.confidence > 0.8,
-            confidence: analysis.confidence || 0
-        };
-    } catch (e) {
-        console.warn('Semantic Duplicate Detection failed:', e.message);
+    const normalize = value => typeof value === 'string'
+        ? value.normalize('NFC').trim().toLowerCase().replace(/\s+/gu, ' ').replace(/[.!?]+$/u, '')
+        : '';
+    const a = normalize(newText);
+    const b = normalize(oldText);
+    const coords = [newLat, newLng, oldLat, oldLng];
+    const valid = coords.every((v,i) =>
+        (typeof v === 'number' || (typeof v === 'string' && v.trim().length)) &&
+        Number.isFinite(Number(v)) && Math.abs(Number(v)) <= (i % 2 ? 180 : 90));
+    if (!valid || a !== b || !/[\p{L}\p{N}]/u.test(a)) {
         return { isDuplicate: false, confidence: 0 };
     }
+    const meters = calculateDistance({lat:+newLat, lng:+newLng}, {lat:+oldLat, lng:+oldLng});
+    const match = meters <= 15;
+    return { isDuplicate: match, confidence: match ? 1 : 0 };
 };
 
 module.exports = {

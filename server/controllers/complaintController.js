@@ -21,7 +21,11 @@ cloudinary.config({
     api_secret: process.env.CLOUDINARY_API_SECRET
 });
 
+// Serialize check and save for identical evidence in this single local Node process.
+const pendingImages = new Map();
 exports.createComplaint = async (req, res) => {
+    let release;
+
     try {
         const { lat, lng, categoryOverride, description } = req.body;
         let imageUrl = '';
@@ -67,6 +71,18 @@ exports.createComplaint = async (req, res) => {
         // Calculate image hash for duplicate detection
         const imageHash = calculateImageHash(imageUrl);
 
+        if (imageHash && process.env.DUPLICATE_DETECTION_ENABLED !== 'false') {
+            const previous = pendingImages.get(imageHash);
+            let unlock;
+            const current = new Promise(done => { unlock = done; });
+            pendingImages.set(imageHash, current);
+            release = () => {
+                if (pendingImages.get(imageHash) === current) pendingImages.delete(imageHash);
+                unlock();
+            };
+            await previous;
+        }
+
         // Duplicate Detection (if enabled)
         let duplicateResult = { isDuplicate: false, clusterId: null, confidence: 0, duplicates: [] };
 
@@ -78,41 +94,53 @@ exports.createComplaint = async (req, res) => {
                     finalCategory
                 );
 
-                if (duplicateResult.isDuplicate && duplicateResult.confidence > 0.8) {
-                    console.log(`⚠️  Stage 1 Duplicate detected! Cluster: ${duplicateResult.clusterId}, Confidence: ${duplicateResult.confidence}`);
-
-                    // ── Stage 2: Semantic Analysis (Phase E) ──
-                    const headId = duplicateResult.clusterId || duplicateResult.duplicates[0].id;
-                    const existingComplaint = await Complaint.findById(headId);
-
-                    if (existingComplaint) {
-                        const semanticCheck = await verifySemanticDuplicate(
-                            description, lat, lng,
-                            existingComplaint.description,
-                            existingComplaint.location.coordinates[1],
-                            existingComplaint.location.coordinates[0]
-                        );
-
-                        if (semanticCheck.isDuplicate) {
-                            console.log(`🔍 Stage 2 Duplicate Confirmed! Confidence: ${semanticCheck.confidence}`);
-                            
-                            // Log cluster merge action
-                            try {
-                                await logAction(existingComplaint, 'updated', 'system', 'system', {
-                                    action: 'cluster_merged',
-                                    confidence: semanticCheck.confidence
-                                }, req.ip);
-                            } catch (logErr) {
-                                console.error('🚨 Failed to logAction during cluster merge:', logErr);
-                            }
-                        } else {
-                            console.log(`⚖️ Stage 2 Overruled Duplicate Check. Found to be unique distinct physical incident.`);
-                            duplicateResult.isDuplicate = false; // Override Stage 1
-                            duplicateResult.clusterId = null;
+                if (duplicateResult.isDuplicate) {
+                    const matches = [];
+                    if (duplicateResult.confidence > 0.8) {
+                        const candidates = await Complaint.find({
+                            _id: { $in: duplicateResult.duplicates.map(d => d.id) },
+                            category: finalCategory, imageHash, status: { $ne: 'resolved' }
+                        });
+                        for (const candidate of candidates) {
+                            if (candidate.imageUrl !== imageUrl) continue;
+                            const [x, y] = candidate.location.coordinates;
+                            const result = await verifySemanticDuplicate(
+                                description, lat, lng, candidate.description, y, x
+                            );
+                            if (result.isDuplicate) matches.push(candidate);
                         }
+                    }
+                    // Return an existing private record only to its authenticated owner.
+                    const own = req.user && matches.find(c => c.userId?.equals(req.user._id));
+                    if (own) {
+                        return res.status(200).json({
+                            success: true, data: own,
+                            classification: {
+                                category: own.aiSuggestedCategory, finalCategory: own.category,
+                                confidence: own.classificationConfidence, source: own.classificationSource,
+                                userOverride: own.userOverrideCategory, requiresReview: true
+                            },
+                            trustScore: own.trustScore, riskAssessment: {riskLevel: own.riskLevel},
+                            duplicateInfo: {isDuplicate:true, confidence:duplicateResult.confidence,
+                                similarComplaints:matches.length},
+                            sla: {deadline: own.slaDeadline, duration: own.slaDuration}
+                        });
+                    }
+                    // Preserve a distinct citizen's submission and link it to the original.
+                    duplicateResult.isDuplicate = matches.length > 0;
+                    duplicateResult.clusterId = matches[0]?.duplicateClusterId || matches[0]?._id || null;
+                    duplicateResult.duplicates = matches;
+                    if (!matches.length) duplicateResult.confidence = 0;
+                    if (matches.length) {
+                        try {
+                            await logAction(matches[0], 'updated', 'system', 'system', {
+                                action: 'cluster_merged', confidence: duplicateResult.confidence
+                            }, req.ip);
+                        } catch (err) { console.error('Cluster audit failed:', err.message); }
                     }
                 }
             } catch (error) {
+                duplicateResult = {isDuplicate:false, clusterId:null, confidence:0, duplicates:[]};
                 console.error('Duplicate detection failed:', error.message);
                 // Continue with complaint creation even if duplicate detection fails
             }
@@ -248,6 +276,8 @@ exports.createComplaint = async (req, res) => {
             error: 'Server Error',
             details: error.message
         });
+    } finally {
+        release?.();
     }
 };
 
