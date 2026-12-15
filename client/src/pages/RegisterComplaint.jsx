@@ -15,9 +15,9 @@ async function classifyImage(file) {
     const data = new FormData();
     data.append('image',file);
     const {data: result} = await axios.post('/api/complaints/classify',data);
-    return {status:result.suggested_category?'classified':'manual',classId:1,
-        issue:result.suggested_category?'Possible pothole':'Select a category manually',
-        confidence:result.raw_score==null?null:100*result.raw_score};
+    const suggested = result.status === 'ok' && result.suggested_category === 'pothole';
+    return suggested ? 'Possible pothole' : 'Select a category manually';
+
 }
 
 export default function RegisterComplaint() {
@@ -35,6 +35,7 @@ export default function RegisterComplaint() {
     const [isAnalyzing, setIsAnalyzing] = useState(false);
     const [aiAnalysis, setAiAnalysis] = useState(null);
     const [isLocating, setIsLocating] = useState(false);
+    const retry = useRef(null);
     const [submitting, setSubmitting] = useState(false);
     const [submittedData, setSubmittedData] = useState(null);
     
@@ -69,40 +70,11 @@ export default function RegisterComplaint() {
         setAiAnalysis(null);
         
         try {
-            const result = await classifyImage(selectedFile);
-            
-            if (result.status === "classified") {
-                const mappedCivic = {
-                    label: result.classId === 1 ? "pothole" : 
-                           result.classId === 2 ? "garbage" : 
-                           result.classId === 3 ? "electricity" :
-                           result.classId === 4 ? "water" : "other",
-                    display: result.issue,
-                    confidence: result.confidence / 100, // Used by UI
-                    department: "Public Works Department"
-                };
-                setAiAnalysis(mappedCivic);
-                setSelectedCategory(mappedCivic.label);
-            } else {
-                setAiAnalysis({
-                    label: "unknown",
-                    display: result.issue,
-                    confidence: null,
-                    department: "N/A"
-                });
-                setSelectedCategory("");
-            }
-        } catch (error) {
-            console.warn("Classification failed", error);
-            setAiAnalysis({
-                label: "unknown",
-                display: "Unknown Issue",
-                confidence: null,
-                department: "N/A"
-            });
-            setSelectedCategory("");
+            setAiAnalysis({display: await classifyImage(selectedFile)});
+        } catch {
+            setAiAnalysis({display: "Select a category manually"});
         }
-        
+        setSelectedCategory("");
         setIsAnalyzing(false);
     };
 
@@ -135,7 +107,12 @@ export default function RegisterComplaint() {
         if (selectedCategory) formData.append("categoryOverride", selectedCategory);
 
         try {
-            const idempotencyKey = crypto.randomUUID ? crypto.randomUUID() : Date.now().toString();
+            // A transport retry of this same form must replay the original response.
+            const signature = JSON.stringify([description, selectedCategory, location]);
+            if (retry.current?.file !== file || retry.current?.signature !== signature) {
+                retry.current = { file, signature, key: crypto.randomUUID ? crypto.randomUUID() : Date.now().toString() };
+            }
+            const idempotencyKey = retry.current.key;
             const res = await axios.post("http://localhost:5000/api/complaints", formData, {
                 headers: { 
                     "Content-Type": "multipart/form-data",
@@ -218,7 +195,7 @@ export default function RegisterComplaint() {
                     <div className="space-y-6 animate-in slide-in-from-right-8 duration-300">
                         <div className="text-center space-y-2 mb-8">
                             <h2 className="text-2xl font-bold text-slate-800">Capture the Issue</h2>
-                            <p className="text-slate-500">Pothole advisory only. Confirm the category manually.</p>
+                            <p className="text-slate-500">Experimental pothole check only. Select the category manually.</p>
                         </div>
 
                         {!image ? (
@@ -265,13 +242,13 @@ export default function RegisterComplaint() {
                                                 <Sparkles className="w-6 h-6" />
                                             </div>
                                             <div>
-                                                <p className="text-xs font-semibold uppercase tracking-wider text-teal-600 mb-1">AI Detection</p>
+                                                <p className="text-xs font-semibold uppercase tracking-wider text-teal-600 mb-1">Experimental suggestion</p>
                                                 <h4 className="detection-issue text-slate-800">{aiAnalysis.display || "Issue Detected"}</h4>
                                             </div>
                                         </div>
                                         <div className="match-badge">
                                             <span className="inline-flex items-center gap-1 bg-white border px-2.5 py-1 rounded-md text-sm font-semibold text-slate-700 shadow-sm">
-                                                {aiAnalysis.confidence > 0 ? `${(aiAnalysis.confidence * 100).toFixed(0)}% model score` : "N/A"}
+                                                Review required
                                             </span>
                                         </div>
                                     </Card>
@@ -426,7 +403,10 @@ export default function RegisterComplaint() {
                                     <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-1 flex items-center gap-1"><Navigation className="w-3 h-3 text-teal-400" /> Routing To</p>
                                     <p className="text-sm font-bold text-slate-700 flex items-center gap-2">
                                         <Building2 className="w-4 h-4 text-teal-600" />
-                                        {aiAnalysis?.department || "Municipal Corporation"}
+                                        {{pothole: 'Public Works Department', garbage: 'Waste Management',
+                                            water: 'Water Board', electricity: 'Electricity Board',
+                                            open_manhole: 'Drainage and Sewerage', infrastructure: 'Urban Development'
+                                        }[selectedCategory] || "Municipal Corporation"}
                                     </p>
                                 </div>
                             </CardContent>
