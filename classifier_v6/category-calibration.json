@@ -1,0 +1,335 @@
+{
+  "thresholds": [
+    0.4,
+    0.4,
+    0.43577192521095276,
+    0.4,
+    0.4,
+    0.4,
+    0.4
+  ],
+  "calibration": {
+    "n": 25,
+    "accuracy": 0.8,
+    "accuracy_CI": [
+      0.5929625677213228,
+      0.931688535987516
+    ],
+    "macro": 0.526984126984127,
+    "min_civic": 0.0,
+    "garbage": 0.6666666666666666,
+    "false_accept": 0.0,
+    "false_CI": [
+      0.0,
+      0.1950643229690932
+    ],
+    "coverage": 0.16,
+    "abstain": 0.08,
+    "accepted_accuracy": 1.0,
+    "per_class": {
+      "pothole": [
+        1,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "garbage_accumulation": [
+        3,
+        1.0,
+        0.6666666666666666,
+        0.8
+      ],
+      "broken_streetlight": [
+        1,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "water_leakage": [
+        1,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "open_manhole": [
+        1,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "damaged_infrastructure": [
+        1,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unknown": [
+        17,
+        0.8421052631578947,
+        0.9411764705882353,
+        0.8888888888888888
+      ]
+    },
+    "matrix": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        16,
+        1
+      ]
+    ],
+    "errors": [
+      [
+        "n117",
+        "broken_streetlight",
+        "unknown"
+      ],
+      [
+        "x48",
+        "unknown",
+        "abstain"
+      ],
+      [
+        "x53",
+        "open_manhole",
+        "abstain"
+      ],
+      [
+        "v5-31",
+        "damaged_infrastructure",
+        "unknown"
+      ],
+      [
+        "v5-151",
+        "garbage_accumulation",
+        "unknown"
+      ]
+    ]
+  },
+  "validation": {
+    "n": 31,
+    "accuracy": 0.8387096774193549,
+    "accuracy_CI": [
+      0.6627284150268207,
+      0.9454756737849165
+    ],
+    "macro": 0.6556776556776557,
+    "min_civic": 0.0,
+    "garbage": 1.0,
+    "false_accept": 0.05263157894736842,
+    "false_CI": [
+      0.001331628804179424,
+      0.2602806541952142
+    ],
+    "coverage": 0.3548387096774194,
+    "abstain": 0.0,
+    "accepted_accuracy": 0.7272727272727273,
+    "per_class": {
+      "pothole": [
+        1,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "garbage_accumulation": [
+        5,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "broken_streetlight": [
+        2,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "water_leakage": [
+        1,
+        0.5,
+        1.0,
+        0.6666666666666666
+      ],
+      "open_manhole": [
+        1,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "damaged_infrastructure": [
+        2,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unknown": [
+        19,
+        0.9,
+        0.9473684210526315,
+        0.9230769230769231
+      ]
+    },
+    "matrix": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        18,
+        0
+      ]
+    ],
+    "errors": [
+      [
+        "n34",
+        "broken_streetlight",
+        "unknown"
+      ],
+      [
+        "n72",
+        "damaged_infrastructure",
+        "broken_streetlight"
+      ],
+      [
+        "x95",
+        "unknown",
+        "water_leakage"
+      ],
+      [
+        "v5-3",
+        "broken_streetlight",
+        "unknown"
+      ],
+      [
+        "v5-45",
+        "damaged_infrastructure",
+        "broken_streetlight"
+      ]
+    ]
+  }
+}

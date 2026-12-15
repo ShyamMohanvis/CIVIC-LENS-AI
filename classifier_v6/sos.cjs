@@ -1,0 +1,41 @@
+const {io}=require('../client/node_modules/socket.io-client');
+const assert=require('node:assert/strict');
+const origin='http://127.0.0.1:5092';
+const base=origin+'/api/emergencies';
+const staff=process.env.QA_STAFF;
+const request=async (url,method,body,authorized=false)=>{
+ const res=await fetch(url,{method,headers:{'Content-Type':'application/json',...(authorized?{Authorization:staff}:{})},body:JSON.stringify(body)});
+ return [res.status,await res.json()];
+};
+const a=io(origin),b=io(origin);
+const event=(socket,name)=>new Promise((resolve,reject)=>{
+ const t=setTimeout(()=>reject(Error(name+' timeout')),8000);
+ socket.once(name,data=>{clearTimeout(t);resolve(data)});
+});
+(async()=>{
+ await Promise.all([event(a,'connect'),event(b,'connect')]);
+ let leaked=false;
+ b.on('EMERGENCY_ACKNOWLEDGED',()=>{leaked=true});
+ const [status,report]=await request(base,'POST',{lat:25,lng:80,emergencyType:'other_emergency',reportedBy:{userId:'anonymous'}});
+ assert.equal(status,201);
+ assert(report.receipt);
+ const url=base+'/'+report.data._id;
+ const update={verificationCode:true};
+ assert.equal((await request(url+'/status','PATCH',update))[0],401);
+ assert.equal((await request(url+'/verify','POST',{},true))[0],400);
+ const received=event(a,'EMERGENCY_ACKNOWLEDGED');
+ a.emit('watch_sos',report.receipt);
+ b.emit('watch_sos','invalid');
+ const [ok,ack]=await request(url+'/status','PATCH',update,true);
+ assert.equal(ok,200);
+ assert(!ack.data.verificationCode);
+ const {verificationCode:otp}=await received;
+ assert(otp);
+ const rows=(await request(base,'GET'))[1].data;
+ assert(rows.length && rows.every(r=>!r.verificationCode && !r.reportedBy));
+ const outcomes=await Promise.all([1,2].map(()=>request(url+'/verify','POST',{otp},true)));
+ assert.equal(outcomes.filter(r=>r[0]===200).length,1);
+ assert.equal((await request(url+'/verify','POST',{otp},true))[0],400);
+ assert(!leaked);
+ console.log('PASS SOS isolated receipt, public projection, authorization, concurrent single consumption, replay');
+})().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>{a.disconnect();b.disconnect()});

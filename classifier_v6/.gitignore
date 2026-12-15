@@ -1,0 +1,12 @@
+*
+!.gitignore
+!*.py
+!*.cjs
+!FINAL_REPORT.md
+!replay.json
+!current.json
+!category-calibration.json
+!onnx.json
+!cpu.json
+!counts.csv
+!qa-results.json
