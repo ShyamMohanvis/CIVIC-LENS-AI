@@ -1,0 +1,15 @@
+photos/
+*.png
+*.jpg
+*.npz
+*.joblib
+*.onnx
+*.log
+*.err
+commons*.json
+review.html
+*.csv
+*.json
+db.txt
+pid.txt
+__pycache__/

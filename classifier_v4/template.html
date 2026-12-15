@@ -1,0 +1,34 @@
+<!doctype html><meta charset=utf-8><title>Civic Lens | Development photo review</title>
+<style>body{background:#f4f7f8;color:#14343a;font:15px system-ui;margin:20px}header{position:sticky;top:0;background:#fff;padding:14px;box-shadow:0 2px 8px #0001}button,select,input{padding:7px;border:1px solid #abc;border-radius:6px;max-width:100%;box-sizing:border-box}button{cursor:pointer;background:#075e60;color:white}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:18px}article{background:white;border:1px solid #dae4e4;padding:13px;border-radius:10px;display:grid;gap:6px;overflow:hidden}a{display:block;margin:auto}small{overflow-wrap:anywhere;height:40px;overflow:auto}</style>
+<header><b>Development photo review</b> · Click a photo for its full sheet. Verify the original and rights before approval. Changes save locally. Export for transfer. No automatic training.<p>
+<input id="query" placeholder="ID, title, category or source"><button id="prev">Previous</button> <button id="next">Next</button> <button id="save">Export reviewed JSON</button> <span id="stats"></span></header><main></main>
+<script>
+const data=__ROWS__, labels=__LABELS__, key="civic-v4-review", state=JSON.parse(localStorage.getItem(key)||'{}');
+let start=0;
+const el=id=>document.getElementById(id);
+function render(){
+ const rows=data.filter(r=>[r[0],r[4],r[5],r[7],r[8]].join(' ').toLowerCase().includes(el('query').value.toLowerCase()));
+ if(start>=rows.length)start=0;
+ el('stats').textContent=(start+1)+'–'+Math.min(rows.length,start+48)+' of '+rows.length;
+ const main=document.querySelector('main');main.replaceChildren();
+ for(const [id,path,x,y,label,status,hash,source,title] of rows.slice(start,start+48)){
+  const card=document.createElement('article');main.append(card);
+  const add=t=>card.appendChild(document.createElement(t));
+  const a=add('a');a.href=path;a.target='_blank';a.style.cssText='background:url("'+path+'") -'+x+'px -'+y+'px;width:'+(id.startsWith('v')?150:120)+'px;height:118px';
+  add('strong').textContent=id+' · '+status;
+  add('small').textContent=title+' '+source;
+  const old=state[id]||{},cat=add('select'),group=add('input'),decision=add('select'),rights=add('input');
+  for(const s of ['',...labels])cat.add(new Option(s||'Choose label',s));
+  cat.value=old.label||label;group.placeholder='Incident / site ID';group.value=old.group||'';
+  for(const s of ['pending','reject','approve'])decision.add(new Option(s,s));
+  decision.value=old.decision||'pending';rights.placeholder='Rights evidence / notes';rights.value=old.evidence||'';
+  card.onchange=()=>{
+   if(decision.value==='approve'&&(!cat.value||!group.value.trim()||!rights.value.trim())){decision.value='pending';alert('Label, site and rights evidence are required.')}
+   state[id]={id,hash,label:cat.value,group:group.value,decision:decision.value,evidence:rights.value};
+   localStorage.setItem(key,JSON.stringify(state));
+  };
+ }
+}
+el('prev').onclick=()=>{start=Math.max(start-48,0);render()};el('next').onclick=()=>{start+=48;render()};el('query').oninput=()=>{start=0;render()};
+el('save').onclick=()=>{const a=document.createElement('a');a.download='annotations.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.values(state),null,2)],{type:'application/json'}));a.click()};render()
+</script>
