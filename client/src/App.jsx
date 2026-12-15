@@ -1,30 +1,29 @@
+import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 
-// Pages
-import Home from './pages/Home';
-import Login from './pages/Login';
-import RegisterComplaint from './pages/RegisterComplaint';
-import TrackComplaint from './pages/TrackComplaint';
-import SOS from './pages/SOS';
-import VoiceReport from './pages/VoiceReport';
-import EmergencyDashboard from './pages/EmergencyDashboard';
-import Admin from './pages/Admin';
-
-// Role-Specific Dashboards
-import CitizenDashboard from './pages/CitizenDashboard';
-import AppealCenter from './pages/AppealCenter';
-import OperatorDashboard from './pages/OperatorDashboard';
-import MunicipalAdminDashboard from './pages/MunicipalAdminDashboard';
-import StateAdminDashboard from './pages/StateAdminDashboard';
-
 // Components
 import MainLayout from './components/MainLayout';
+
+const Home = lazy(() => import('./pages/Home'));
+const Login = lazy(() => import('./pages/Login'));
+const RegisterComplaint = lazy(() => import('./pages/RegisterComplaint'));
+const TrackComplaint = lazy(() => import('./pages/TrackComplaint'));
+const SOS = lazy(() => import('./pages/SOS'));
+const VoiceReport = lazy(() => import('./pages/VoiceReport'));
+const EmergencyDashboard = lazy(() => import('./pages/EmergencyDashboard'));
+const Admin = lazy(() => import('./pages/Admin'));
+const CitizenDashboard = lazy(() => import('./pages/CitizenDashboard'));
+const AppealCenter = lazy(() => import('./pages/AppealCenter'));
+const OperatorDashboard = lazy(() => import('./pages/OperatorDashboard'));
+const MunicipalAdminDashboard = lazy(() => import('./pages/MunicipalAdminDashboard'));
+const StateAdminDashboard = lazy(() => import('./pages/StateAdminDashboard'));
 
 function App() {
   return (
     <AuthProvider>
+      <Suspense fallback={<div role="status" className="p-6">Loading…</div>}>
       <Routes>
         {/* IMMERSIVE ROUTES (No Navbar, Footer, or SOS to allow 100vh HUD/Gateway) */}
         <Route element={<MainLayout hideNavbar={true} hideFooter={true} hideFloatingSOS={true} />}>
@@ -39,8 +38,7 @@ function App() {
           <Route path="/sos" element={<SOS />} />
           <Route path="/voice" element={<VoiceReport />} />
 
-          {/* ADMIN PORTAL - Public for demo (should be protected in production) */}
-          <Route path="/admin" element={<Admin />} />
+          <Route path="/admin" element={<ProtectedRoute allowedRoles={['MUNICIPAL_ADMIN','STATE_ADMIN']}><Admin /></ProtectedRoute>} />
 
           {/* CITIZEN DASHBOARD - Login required to see all complaints */}
           <Route
@@ -99,6 +97,7 @@ function App() {
           />
         </Route>
       </Routes>
+      </Suspense>
     </AuthProvider>
   );
 }

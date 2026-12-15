@@ -80,7 +80,7 @@ export default function Admin() {
 
         socket.on('connect', () => {
             console.log('🚨 Admin connected to emergency alerts');
-            socket.emit('subscribe_emergency_alerts');
+            socket.emit('subscribe_emergency_alerts',localStorage.getItem('token'));
         });
 
         socket.on('NEW_SOS_ALERT', (alertData) => {

@@ -4,6 +4,9 @@ const { setTimeout: sleep } = require('node:timers/promises');
 
 const collection = () => mongoose.connection.db.collection('submission_guards');
 async function initializeGuards() {
+    await require('../models/Complaint').collection.createIndex({requestDigest:1}, {
+        unique:true, partialFilterExpression:{requestDigest:{$type:'string'}}
+    });
     await collection().createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 }
 

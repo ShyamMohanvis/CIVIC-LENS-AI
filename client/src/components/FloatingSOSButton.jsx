@@ -98,10 +98,14 @@ function SOSModal({ onClose }) {
         const socket = io(API_ORIGIN);
         socketRef.current = socket;
         socket.on('connect', () => { if (receiptRef.current) socket.emit('watch_sos',receiptRef.current); });
+        let expiry;
         socket.on("EMERGENCY_ACKNOWLEDGED", (data) => {
             if (data.emergencyId !== emergencyIdRef.current) return;
             setAcknowledged(true);
-            if (data.verificationCode) setVerificationCode(data.verificationCode);
+            clearTimeout(expiry);
+            const ttl=Date.parse(data.expiresAt)-Date.now();
+            setVerificationCode(ttl>0 ? data.verificationCode : null);
+            if (ttl>0) expiry=setTimeout(()=>setVerificationCode(null),ttl);
             setTimeRemaining(15 * 60);
         });
         socket.on("EMERGENCY_RESOLVED", data => {
@@ -112,6 +116,7 @@ function SOSModal({ onClose }) {
             if (recognitionRef.current) recognitionRef.current.stop();
             clearListenTimeout();
             clearCountdown();
+            clearTimeout(expiry);
             socket.disconnect();
         };
     }, []);

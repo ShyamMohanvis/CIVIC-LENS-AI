@@ -8,7 +8,7 @@ const { calculateTrustScore } = require('../services/trustScoreService');
 const { assessRiskLevel } = require('../services/riskAssessmentService');
 const { setSLA, updateSLAMetrics } = require('../services/slaManagementService');
 const { logAction } = require('../services/auditLoggingService');
-const { findDuplicates, calculateImageHash, verifySemanticDuplicate } = require('../services/duplicateDetectionService');
+const { calculateImageHash } = require('../services/duplicateDetectionService');
 const classify = require('../services/hog');
 const { verifyResolution } = require('../services/resolutionVerificationService');
 const { notifySlaBreach } = require('../services/notificationService');
@@ -22,8 +22,11 @@ cloudinary.config({
 });
 
 const { reserve } = require('../services/submissionGuards');
+const coarse = location => location?.coordinates ? {
+    type:'Point', coordinates:location.coordinates.map(value=>Number(value.toFixed(2)))
+} : undefined;
 const publicEvent = ({_id, category, createdAt, department, location, riskLevel, slaDeadline, status}) =>
-    ({_id, category, createdAt, department, location, riskLevel, slaDeadline, status});
+    ({_id, category, createdAt, department, location:coarse(location), riskLevel, slaDeadline, status});
 exports.createComplaint = async (req, res) => {
     let release;
 
@@ -72,74 +75,21 @@ exports.createComplaint = async (req, res) => {
         // Calculate image hash for duplicate detection
         const imageHash = calculateImageHash(imageUrl);
 
-        if (imageHash && process.env.DUPLICATE_DETECTION_ENABLED !== 'false') {
+        if (process.env.INCIDENT_REVIEW_ENABLED === 'true' && imageHash && process.env.DUPLICATE_DETECTION_ENABLED !== 'false') {
             const lease = await reserve('image:' + imageHash, {}, 5000);
             if (!lease) return res.status(503).set('Retry-After', '2').json({error:'Submission busy. Retry shortly.'});
             release = lease.release;
         }
 
-        // Duplicate Detection (if enabled)
-        let duplicateResult = { isDuplicate: false, clusterId: null, confidence: 0, duplicates: [] };
-
-        if (process.env.DUPLICATE_DETECTION_ENABLED !== 'false') {
+        // A new request key represents a separate report. Hints never change
+        // status, severity, ownership or cluster membership.
+        let review = {hints:[]};
+        if (process.env.INCIDENT_REVIEW_ENABLED === 'true' && imageHash && process.env.DUPLICATE_DETECTION_ENABLED !== 'false') {
             try {
-                duplicateResult = await findDuplicates(
-                    imageUrl,
-                    { lat: parseFloat(lat), lng: parseFloat(lng) },
-                    finalCategory
-                );
-
-                if (duplicateResult.isDuplicate) {
-                    const matches = [];
-                    if (duplicateResult.confidence > 0.8) {
-                        const candidates = await Complaint.find({
-                            _id: { $in: duplicateResult.duplicates.map(d => d.id) },
-                            category: finalCategory, imageHash, status: { $ne: 'resolved' }
-                        });
-                        for (const candidate of candidates) {
-                            if (candidate.imageUrl !== imageUrl) continue;
-                            const [x, y] = candidate.location.coordinates;
-                            const result = await verifySemanticDuplicate(
-                                description, lat, lng, candidate.description, y, x
-                            );
-                            if (result.isDuplicate) matches.push(candidate);
-                        }
-                    }
-                    // Return an existing private record only to its authenticated owner.
-                    const own = req.user && matches.find(c => c.userId?.equals(req.user._id));
-                    if (own) {
-                        return res.status(200).json({
-                            success: true, data: own,
-                            classification: {
-                                category: own.aiSuggestedCategory, finalCategory: own.category,
-                                confidence: own.classificationConfidence, source: own.classificationSource,
-                                userOverride: own.userOverrideCategory, requiresReview: true
-                            },
-                            trustScore: own.trustScore, riskAssessment: {riskLevel: own.riskLevel},
-                            duplicateInfo: {isDuplicate:true, confidence:duplicateResult.confidence,
-                                similarComplaints:matches.length},
-                            sla: {deadline: own.slaDeadline, duration: own.slaDuration}
-                        });
-                    }
-                    // Preserve a distinct citizen's submission and link it to the original.
-                    duplicateResult.isDuplicate = matches.length > 0;
-                    duplicateResult.clusterId = matches[0]?.duplicateClusterId || matches[0]?._id || null;
-                    duplicateResult.duplicates = matches;
-                    if (!matches.length) duplicateResult.confidence = 0;
-                    if (matches.length) {
-                        try {
-                            await logAction(matches[0], 'updated', 'system', 'system', {
-                                action: 'cluster_merged', confidence: duplicateResult.confidence
-                            }, req.ip);
-                        } catch (err) { console.error('Cluster audit failed:', err.message); }
-                    }
-                }
-            } catch (error) {
-                duplicateResult = {isDuplicate:false, clusterId:null, confidence:0, duplicates:[]};
-                console.error('Duplicate detection failed:', error.message);
-                // Continue with complaint creation even if duplicate detection fails
-            }
+                review = await require('../services/incidentReview').suggest(imageUrl,description,lat,lng,finalCategory);
+            } catch { console.warn('Review hints unavailable'); }
         }
+        const duplicateResult = {isDuplicate:false,clusterId:null,confidence:0,duplicates:[]};
 
         // Create initial complaint object
         let newComplaint = new Complaint({
@@ -228,21 +178,8 @@ exports.createComplaint = async (req, res) => {
             actorRole: 'citizen'
         }];
 
-        // Save to database
-        await newComplaint.save();
-
-        // Broadcast to real-time clients
-        if (global.io) {
-            console.log('📡 Broadcasting NEW_COMPLAINT event');
-            global.io.emit('NEW_COMPLAINT', publicEvent(newComplaint));
-        }
-
-        console.log(`✅ Complaint created: ${newComplaint._id}`);
-        console.log(`   Trust: ${trustScore} | Risk: ${riskAssessment.riskLevel} | SLA: ${newComplaint.slaDuration}h`);
-
-        res.status(201).json({
+        const receipt = {
             success: true,
-            data: newComplaint,
             classification: {
                 category: autoDetectedCategory,
                 finalCategory: finalCategory,
@@ -262,9 +199,27 @@ exports.createComplaint = async (req, res) => {
                 deadline: newComplaint.slaDeadline,
                 duration: newComplaint.slaDuration
             }
-        });
+        };
+        newComplaint.set({requestDigest:req.requestDigest,payloadDigest:req.payloadDigest,receipt,
+            reviewHash:review.hash,incidentHints:review.hints});
+        await newComplaint.save({w:'majority',j:true});
+
+        // Broadcast to real-time clients
+        if (global.io) {
+            console.log('📡 Broadcasting NEW_COMPLAINT event');
+            global.io.emit('NEW_COMPLAINT', publicEvent(newComplaint));
+        }
+
+        console.log(`✅ Complaint created: ${newComplaint._id}`);
+        console.log(`   Trust: ${trustScore} | Risk: ${riskAssessment.riskLevel} | SLA: ${newComplaint.slaDuration}h`);
+
+        const data = newComplaint.toObject();
+        for (const k of ['payloadDigest','requestDigest','receipt','incidentHints','reviewHash','auditLog']) delete data[k];
+        res.status(201).json({...receipt,data});
 
     } catch (error) {
+        if (error.code===11000 && error.keyPattern?.requestDigest &&
+            await require('../middleware/idempotency').replay(req,res)) return;
         console.error('❌ Error creating complaint:', error);
         res.status(500).json({
             success: false,
@@ -314,7 +269,7 @@ exports.getComplaints = async (req, res) => {
         if (status) query.status = status;
         if (riskLevel) query.riskLevel = riskLevel;
 
-        const publicFields = 'category createdAt department location locationText riskLevel slaDeadline status';
+        const publicFields = 'category createdAt department location riskLevel slaDeadline status';
         let complaints = publicView ? await Complaint.find(query)
             .select(publicFields + ' breachProbability trustScore publicSafetyImpact') : await Complaint.find(query)
             .populate('userId', 'name phone')
@@ -341,7 +296,7 @@ exports.getComplaints = async (req, res) => {
 
         if (publicView) {
             const fields = ['_id', ...publicFields.split(' '), 'priorityScore'];
-            complaints = complaints.map(row => Object.fromEntries(fields.map(k => [k, row[k]])));
+            complaints = complaints.map(row => Object.fromEntries(fields.map(k => [k, k==='location'?coarse(row[k]):row[k]])));
         }
         res.status(200).json({
             success: true,
@@ -573,11 +528,16 @@ function deg2rad(deg) {
  * GET /api/complaints/queue/review
  * Fetches complaints flagged by AI for mandatory human review
  */
+function reviewScope(user) {
+    if (user.role==='STATE_ADMIN' && user.jurisdiction?.state) return {'jurisdiction.state':user.jurisdiction.state};
+    if (user.jurisdiction?.ulbCode) return {'jurisdiction.ulbCode':user.jurisdiction.ulbCode};
+    return {_id:null};
+}
 exports.getHumanReviewQueue = async (req, res) => {
     try {
-        const complaints = await Complaint.find({ requiresManualReview: true, status: 'pending' })
+        const complaints = await Complaint.find({ ...reviewScope(req.user), requiresManualReview: true, status: 'pending' })
             .sort({ createdAt: -1 })
-            .select('-__v');
+            .select('+incidentHints -__v');
 
         res.status(200).json({
             success: true,
@@ -599,7 +559,7 @@ exports.submitHumanReview = async (req, res) => {
         const { id } = req.params;
         const { category, department, riskLevel, notes } = req.body;
 
-        const complaint = await Complaint.findById(id);
+        const complaint = await Complaint.findOne({_id:id,...reviewScope(req.user)});
         if (!complaint) return res.status(404).json({ success: false, error: 'Complaint not found' });
 
         // Apply operator overrides

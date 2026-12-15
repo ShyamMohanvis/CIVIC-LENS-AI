@@ -90,6 +90,9 @@ const createEmergencyComplaint = async (req, res) => {
 
             // Emit to main emergency alerts room
             global.io.to('emergency_alerts').emit('NEW_SOS_ALERT', alertPayload);
+            global.io.to('public_emergencies').emit('NEW_SOS_ALERT', {
+                ...alertPayload,location:{coordinates:emergency.location.coordinates.map(v=>Number(v.toFixed(2)))}
+            });
 
             // Emit to dedicated emergency namespace
             if (global.emergencyNamespace) {
@@ -126,12 +129,16 @@ const getEmergencyComplaints = async (req, res) => {
         const { status, severity } = req.query;
 
         const query = {};
+        if ([status,severity].some(v=>v!==undefined && typeof v!=='string')) return res.sendStatus(400);
         if (status) query.status = status;
         if (severity) query['riskAssessment.severity'] = severity;
 
         const staff = ['MUNICIPAL_OPERATOR','MUNICIPAL_ADMIN','STATE_ADMIN'].includes(req.user?.role);
-        const fields = staff ? '-verificationCode' : 'category emergencyType status department createdAt slaDeadline riskAssessment.severity location';
-        const emergencies = await EmergencyComplaint.find(query).select(fields).sort({ createdAt: -1 });
+        const fields = staff ? '-verificationCode -codeExpiresAt -codeAttempts' : 'category emergencyType status department createdAt slaDeadline riskAssessment.severity location';
+        const emergencies = await EmergencyComplaint.find(query).select(fields).sort({ createdAt: -1 }).lean();
+        if (!staff) for (const row of emergencies) {
+            if (row.location?.coordinates) row.location.coordinates=row.location.coordinates.map(x=>Number(x.toFixed(2)));
+        }
 
         res.status(200).json({
             success: true,
@@ -176,6 +183,8 @@ const updateEmergencyStatus = async (req, res) => {
             return res.status(409).json({error:'Already resolved'});
         }
         if (verificationCode) {
+            emergency.codeExpiresAt = new Date(Date.now()+5*60000);
+            emergency.codeAttempts = 0;
             emergency.verificationCode = String(require('node:crypto').randomInt(1000, 10000));
         }
         if (status === 'resolved' && emergency.verificationCode) {
@@ -199,7 +208,7 @@ const updateEmergencyStatus = async (req, res) => {
 
             // 📡 BROADCAST STATUS UPDATE to all connected clients (for Track page live updates)
             if (global.io) {
-                global.io.to('emergency_alerts').emit('EMERGENCY_STATUS_UPDATE', {
+                global.io.to('emergency_alerts').to('public_emergencies').emit('EMERGENCY_STATUS_UPDATE', {
                     emergencyId: id,
                     status: status,
                     oldStatus: oldStatus,
@@ -210,15 +219,13 @@ const updateEmergencyStatus = async (req, res) => {
         }
 
         if (verificationCode && global.io) {
-            global.io.to('reporter:' + id).emit('EMERGENCY_ACKNOWLEDGED', {
-                emergencyId:id, verificationCode:emergency.verificationCode, timestamp:new Date()
-            });
             global.io.to('emergency_alerts').emit('emergency_acknowledged', {emergencyId:id});
         }
         const result = emergency.toObject();
         delete result.verificationCode;
         res.status(200).json({success:true, data:result});
     } catch (error) {
+        if(error.name==='VersionError') return res.status(409).json({error:'Refresh the emergency status'});
         console.error('Error updating emergency:', error);
         res.status(500).json({ success: false, error: 'Server Error' });
     }
@@ -234,20 +241,25 @@ const verifyEmergencyOtp = async (req, res) => {
             return res.status(404).json({ success: false, error: 'Emergency not found' });
         }
 
-        if (!emergency.verificationCode || !/^\d{4,6}$/.test(String(otp)) || String(otp)!==emergency.verificationCode) {
-            return res.status(400).json({success:false,error:'Invalid OTP'});
-        }
         const now = new Date();
+        const active = {_id:id, status:{$ne:'resolved'}, verificationCode:emergency.verificationCode,
+            codeExpiresAt:{$gt:now},codeAttempts:{$lt:5}};
+        if (!emergency.verificationCode || !(emergency.codeExpiresAt>now) || !(emergency.codeAttempts<5) ||
+            !['string','number'].includes(typeof otp) || String(otp)!==emergency.verificationCode) {
+            if (emergency.verificationCode) await EmergencyComplaint.updateOne(active,{$inc:{codeAttempts:1}});
+            return res.status(400).json({success:false,error:'Invalid or expired OTP'});
+        }
         const update = await EmergencyComplaint.updateOne({
-            _id:id, status:{$ne:'resolved'}, verificationCode:emergency.verificationCode
-        }, {$set:{status:'resolved','emergencyResponse.resolvedAt':now,
+            ...active
+        }, {$inc:{__v:1},$set:{status:'resolved','emergencyResponse.resolvedAt':now,
             'emergencyResponse.resolutionTime':Math.round((now-emergency.createdAt)/60000)},
-            $unset:{verificationCode:1}});
+            $unset:{verificationCode:1,codeExpiresAt:1,codeAttempts:1}});
         if (!update.modifiedCount) return res.status(409).json({error:'Code already consumed'});
         console.log(`✅ Emergency RESOLVED via OTP: ${id}`);
 
         if (global.io) {
-            global.io.to('emergency_alerts').to('reporter:' + id).emit('EMERGENCY_RESOLVED', {
+            global.io.to('public_emergencies').emit('EMERGENCY_STATUS_UPDATE',{emergencyId:id,status:'resolved'});
+            global.io.to('emergency_alerts').emit('EMERGENCY_RESOLVED', {
                 emergencyId: id,
                 resolvedAt: new Date()
             });

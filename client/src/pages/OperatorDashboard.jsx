@@ -368,9 +368,12 @@ export default function OperatorDashboard() {
                                                         {(review.aiConfidence * 100).toFixed(0)}%
                                                     </strong>
                                                 </p>
-                                                {review.imageUrl && (
+                                                {!!review.incidentHints?.length && <p className="text-sm text-amber-800">
+                                                        Possible related reports for manual review · {review.incidentHints.map(h=>String(h.candidate).slice(-8)).join(', ')}
+                                                    </p>}
+                                                    {review.imageUrl && (
                                                     <div className="mt-3">
-                                                        <img src={`${API_ORIGIN}${review.imageUrl}`} alt="Evidence" className="h-24 w-24 object-cover rounded-md border" />
+                                                        <img src={review.imageUrl.startsWith('data:image/') ? review.imageUrl : API_ORIGIN+review.imageUrl} alt="Evidence" className="h-24 w-24 object-cover rounded-md border" />
                                                     </div>
                                                 )}
                                             </div>

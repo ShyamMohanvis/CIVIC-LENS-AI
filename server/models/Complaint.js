@@ -116,6 +116,11 @@ const ComplaintSchema = new mongoose.Schema({
     },
     duplicateConfidence: { type: Number, min: 0, max: 1 },
     imageHash: { type: String },
+    requestDigest: { type:String, select:false },
+    payloadDigest: { type:String, select:false },
+    receipt: { type:mongoose.Schema.Types.Mixed, select:false },
+    reviewHash: { type:String, select:false },
+    incidentHints: { type:[mongoose.Schema.Types.Mixed], select:false, default:undefined },
 
     // SLA Management — FR-27 / VULN-028
     // Dual timer: total elapsed (createdAt — never resets) + since last status change

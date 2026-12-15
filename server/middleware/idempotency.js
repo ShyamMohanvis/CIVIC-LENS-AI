@@ -3,6 +3,22 @@ const fs = require('node:fs/promises');
 const guards = require('../services/submissionGuards');
 const digest = value => createHash('sha256').update(value).digest('hex');
 
+// The receipt is inserted in the same BSON document as the ticket. Neither a
+// second process nor a crash between save and response can create another row.
+async function replay(req,res) {
+    const doc=await require('../models/Complaint').findOne({requestDigest:req.requestDigest})
+        .select('+payloadDigest +receipt').lean();
+    if (!doc) return false;
+    if (doc.payloadDigest !== req.payloadDigest) {
+        res.status(409).json({success:false,error:'Request changed. Use a new key.'});
+    } else {
+        const {receipt,payloadDigest,...data}=doc;
+        delete data.auditLog;
+        res.status(201).json({...receipt,data,_idempotent:true,_cached:true});
+    }
+    return true;
+}
+
 const requireIdempotencyKey = async (req, res, next) => {
     const key = req.headers['idempotency-key'];
     if (!key || key.length < 8 || key.length > 128) {
@@ -14,28 +30,17 @@ const requireIdempotencyKey = async (req, res, next) => {
     ]));
     const principal = req.user ? String(req.user._id) : 'guest:' + req.ip;
     const id = 'retry:' + digest(JSON.stringify([principal, req.method, req.originalUrl, key]));
-    const guard = await guards.reserve(id, { fingerprint, result: null });
-    if (!guard) {
-        const existing = await guards.lookup(id);
-        if (existing?.fingerprint !== fingerprint || !existing.result) {
-            return res.status(409).json({ success: false, error: 'Key in use or request changed.' });
-        }
-        const { status, body } = existing.result;
-        return res.status(status).json({ ...body, _idempotent: true, _cached: true });
+    req.requestDigest=digest(JSON.stringify([principal,req.method,req.baseUrl,key]));
+    req.payloadDigest=fingerprint;
+    if (await replay(req,res)) return;
+    // Honor unexpired V6 receipts across the upgrade.
+    const old=await guards.lookup(id);
+    if (old && old.expiresAt > new Date()) {
+        if (old.fingerprint!==fingerprint || !old.result) return res.status(409).json({error:'Key in use or changed'});
+        return res.status(old.result.status).json({...old.result.body,_idempotent:true,_cached:true});
     }
-    const json = res.json.bind(res);
-    res.json = async body => {
-        const status = res.statusCode;
-        try {
-            if (status >= 200 && status < 300) await guard.complete({ status, body: JSON.parse(JSON.stringify(body)) });
-            else await guard.release();
-        } catch {
-            console.error('Submission receipt write failed');
-        }
-        return json(body);
-    };
     next();
 };
 
 const optionalIdempotencyKey = (req, res, next) => next();
-module.exports = { requireIdempotencyKey, optionalIdempotencyKey };
+module.exports = { replay, requireIdempotencyKey, optionalIdempotencyKey };

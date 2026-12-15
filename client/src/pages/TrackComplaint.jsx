@@ -212,7 +212,7 @@ export default function TrackComplaint() {
         socketRef.current = socket;
 
         socket.on("connect", () => {
-            socket.emit("subscribe_emergency_alerts");
+            socket.emit("subscribe_public_emergencies");
         });
 
         socket.on("EMERGENCY_STATUS_UPDATE", (data) => {

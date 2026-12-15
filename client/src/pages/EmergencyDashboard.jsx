@@ -46,7 +46,7 @@ export default function EmergencyDashboard() {
         socket.on('connect', () => {
             console.log('🚨 Connected to emergency alerts');
             // Subscribe to emergency alerts
-            socket.emit('subscribe_emergency_alerts');
+            socket.emit('subscribe_emergency_alerts',localStorage.getItem('token'));
         });
 
         // Listen for new SOS alerts
@@ -69,7 +69,7 @@ export default function EmergencyDashboard() {
         });
 
         // Also connect to dedicated emergency namespace
-        const emergencySocket = io(API_ORIGIN + '/emergency');
+        const emergencySocket = io(API_ORIGIN + '/emergency',{auth:{token:localStorage.getItem('token')}});
         emergencySocket.on('NEW_SOS', (alertData) => {
             console.log('🚨 NEW SOS (Emergency Channel):', alertData);
         });

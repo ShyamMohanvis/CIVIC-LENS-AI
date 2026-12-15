@@ -177,22 +177,56 @@ io.on('connection', (socket) => {
     console.log('📡 Subscribed to complaints updates');
   });
 
+  socket.on('subscribe_public_emergencies', () => socket.join('public_emergencies'));
   // Subscribe to emergency alerts (Admin only)
-  socket.on('subscribe_emergency_alerts', () => {
-    socket.join('emergency_alerts');
+  socket.on('subscribe_emergency_alerts', token => {
+    staffAction(token, () => socket.join('emergency_alerts'));
     console.log('🚨 Admin subscribed to emergency alerts');
   });
 
   // Only the HTTP status endpoint may issue codes. The receipt has its own JWT audience.
+  let watchTimer, watchedId, lastExpiry;
+  const stopWatch = () => {
+    clearInterval(watchTimer);
+    if (watchedId) socket.leave('reporter:' + watchedId);
+    watchedId = null;
+  };
+  socket.on('disconnect', stopWatch);
   socket.on('watch_sos', async receipt => {
     try {
-      const {sos} = require('jsonwebtoken').verify(receipt, process.env.JWT_SECRET, {audience:'sos-receipt'});
-      if (!/^[a-f0-9]{24}$/.test(sos)) return;
+      const {sos,exp} = require('jsonwebtoken').verify(receipt, process.env.JWT_SECRET, {audience:'sos-receipt'});
+      if (!/^[a-f0-9]{24}$/.test(sos) || watchedId===sos) return;
+      stopWatch();
+      watchedId=sos;
+      lastExpiry=null;
       await socket.join('reporter:' + sos);
-      const row = await require('./models/EmergencyComplaint').findById(sos).select('verificationCode status');
-      if (row?.status === 'resolved') socket.emit('EMERGENCY_RESOLVED',{emergencyId:sos});
-      else if (row?.verificationCode) socket.emit('EMERGENCY_ACKNOWLEDGED',{emergencyId:sos, verificationCode:row.verificationCode});
-    } catch { /* Missing or expired receipt. Do not disclose case details. */ }
+      // Poll only active receipt holders, so an update on another worker is recovered.
+      let busy=false;
+      const refresh=async () => {
+        if (busy || watchedId!==sos) return;
+        if (!socket.connected || Date.now()>=exp*1000) return stopWatch();
+        busy=true;
+        try {
+          const row=await require('./models/EmergencyComplaint').findById(sos)
+              .select('verificationCode status codeExpiresAt codeAttempts').lean();
+          if (watchedId!==sos) return;
+          if (!row || row.status==='resolved') {
+            if (row) socket.emit('EMERGENCY_RESOLVED',{emergencyId:sos});
+            return stopWatch();
+          }
+          if (row.verificationCode && row.codeExpiresAt>new Date() && row.codeAttempts<5 &&
+              lastExpiry!==+row.codeExpiresAt) {
+            lastExpiry=+row.codeExpiresAt;
+            socket.emit('EMERGENCY_ACKNOWLEDGED',{emergencyId:sos,expiresAt:row.codeExpiresAt,
+                verificationCode:row.verificationCode,timestamp:new Date()});
+          }
+        } catch { /* Retry transient database failures at the next interval. */ }
+        finally {busy=false;}
+      };
+      watchTimer=setInterval(refresh,3000);
+      watchTimer.unref();
+      await refresh();
+    } catch { /* Invalid receipt. */ }
   });
 
   // Revalidate privileged events, including account approval, on every action.
@@ -225,6 +259,14 @@ io.on('connection', (socket) => {
 
 // Emergency namespace for dedicated SOS channel
 const emergencyNamespace = io.of('/emergency');
+emergencyNamespace.use((socket,next) => {
+  const token=socket.handshake.auth?.token;
+  const request={headers:{authorization:'Bearer '+(typeof token==='string'?token:'')}};
+  require('./middleware/authMiddleware').optionalAuth(request,null,()=>{
+    if (['MUNICIPAL_OPERATOR','MUNICIPAL_ADMIN','STATE_ADMIN'].includes(request.user?.role)) return next();
+    next(new Error('Staff sign-in required'));
+  });
+});
 emergencyNamespace.on('connection', (socket) => {
   console.log('🚨 Emergency channel connected:', socket.id);
 

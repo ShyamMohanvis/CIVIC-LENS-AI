@@ -18,7 +18,9 @@ const EmergencyComplaintSchema = new mongoose.Schema({
         enum: ['pending', 'dispatched', 'on_site', 'resolved'],
         default: 'pending'
     },
-    verificationCode: { type: String }, // OTP for resolution
+    verificationCode: { type: String },
+    codeExpiresAt: Date,
+    codeAttempts: Number, // OTP for resolution
 
     // Emergency-Specific Fields
     emergencyType: {
@@ -121,6 +123,7 @@ const EmergencyComplaintSchema = new mongoose.Schema({
         isOnSite: { type: Boolean, default: true }
     }
 }, {
+    optimisticConcurrency: true,
     timestamps: true
 });
 
