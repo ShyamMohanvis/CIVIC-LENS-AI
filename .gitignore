@@ -16,3 +16,8 @@ client/dist/
 coverage/
 *.log
 data/
+
+ai_detectron/dataset/
+*.db*
+*.key
+.ruff_cache/

@@ -3,15 +3,10 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
     Shield, Loader2, AlertCircle, Eye, EyeOff,
-    ChevronRight, ArrowLeft, Cpu, Users
+    ChevronRight, ArrowLeft, Users
 } from 'lucide-react';
 
-const QUICK_CREDENTIALS = [
-    { role: 'State Admin',      sub: 'Full system access',          id: 'ADMIN001', password: 'Admin@123', badge: 'SA', color: 'border-red-200 bg-red-50 hover:bg-red-100 text-red-700' },
-    { role: 'Municipal Admin',  sub: 'City-level management',       id: 'ADMIN002', password: 'Admin@123', badge: 'MA', color: 'border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-700' },
-    { role: 'Operator',         sub: 'Field operator dashboard',    id: 'EMP001',   password: 'Emp@123',   badge: 'OP', color: 'border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700' },
-    { role: 'Citizen',          sub: 'Report & track complaints',   id: 'CIT001',   password: 'Cit@123',   badge: 'C',  color: 'border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700' },
-];
+const QUICK_CREDENTIALS = [];
 
 export default function Login() {
     const navigate = useNavigate();
@@ -122,14 +117,6 @@ export default function Login() {
                         <p className="text-[11px] text-teal-300/70 mt-3 text-center">One-click access for demonstration purposes</p>
                     </div>
 
-                    {/* Control Room shortcut */}
-                    <button
-                        onClick={() => navigate('/control-room')}
-                        className="mt-6 flex items-center justify-center gap-2 px-4 py-3 bg-white/10 border border-white/20 rounded-2xl text-white text-sm font-medium hover:bg-white/20 transition-colors"
-                    >
-                        <Cpu className="w-4 h-4" />
-                        Open AI Control Room (no login needed)
-                    </button>
                 </div>
 
                 {/* ── RIGHT — Auth Form ── */}

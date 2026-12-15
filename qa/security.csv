@@ -1,0 +1,39 @@
+Control,Acceptance test,Status,Evidence,Owner
+VULN-001,Reused/invalid device token rejected; SOS quota applies across retries; unverified source label and fallback visible; no actual dispatch from simulator,PARTIAL,"sandbox and dto. Signed browser cookie and 2/hour quota. Resettable browser state, no hardware binding or SMS challenge.",Local engineering
+VULN-002,Wrong audience/signing key/expired token denied; binding verified where supported,PARTIAL,"dto and refresh. Opaque 15-minute sessions, no JWT audience or device-bound proof.",Local engineering
+VULN-003,"Cross-owner, cross-assignment and cross-tenant direct API reads/writes denied",PASS_LOCAL,"lifecycle and duplicate_review deny other users, workers and city. Single-process application layer.",Local engineering
+VULN-004,Refresh replay revokes family; concurrent refresh semantics deterministic,PARTIAL,refresh rejects reuse and revokes family. Concurrency serialized. No distributed refresh test.,Local engineering
+VULN-005,Self-register authority denied until domain and independent approval verified,PARTIAL,approval and browser. Local staff provisioning and admin approval. Domain validation relies on operator.,Local engineering
+VULN-006,"Overposted `severity`, `assigned_to`, `ai_confidence`, `is_duplicate` rejected",PASS_LOCAL,inputs rejects overposted complaint fields. Submit allowlist in local.py.,Local engineering
+VULN-007,Community upload remains unverified and never triggers inference or training,PASS_LOCAL,lifecycle and reviewed community handler uses score=False. No training endpoint.,Local engineering
+VULN-008,"Altered signature, stale timestamp, replay ID and unauthorized partner denied",BLOCKED,No partner webhook endpoint enabled.,Local engineering
+VULN-009,Tampered cursor denied; public exact location never returned,PARTIAL,duplicate_review verifies no GPS in feed. No cursor API.,Local engineering
+VULN-010,Parallel identical retry stores one complaint; changed payload returns conflict after cache expiry,PASS_LOCAL,"concurrent sends four copies, checks one creation and conflict on payload change. Persistent unique constraint.",Local engineering
+VULN-011,RLS tested with actual app role; foreign-tenant rows inaccessible even via direct query,BLOCKED,SQLite has no Postgres row-level security. Local access checks only.,Local engineering
+VULN-012,"PII ciphertext at rest, authenticated encryption, keyed lookup and rotation tested",PARTIAL,AES-GCM profile/media/location and HMAC lookup. Vault key alongside DB. Rotation tests pending.,Local engineering
+VULN-013,UPDATE/DELETE blocked for app role; altered chain detected; WORM production evidence required,PARTIAL,"storage and chain tests. Local triggers and MAC chain, no WORM or independent verifier.",Local engineering
+VULN-014,Invalid geometry rejected; same administrator cannot both propose and approve boundary,BLOCKED,No boundary editing or dual-approved polygon system.,Local engineering
+VULN-015,Malformed/adversarial fixtures and ambiguous/critical case require human review,PARTIAL,inputs and critical. Invalid files and independent approval exercised. Robustness suite outstanding.,Local engineering
+VULN-016,Unapproved/duplicate/leaked holdout data rejected; model rollback tested,BLOCKED,Training disabled. No holdout governance or rollback gate.,Local engineering
+VULN-017,"Geo/address/text candidates, near negatives, missing modalities, high-severity independent search; no automatic merge",PARTIAL,"categories and duplicate_review. Two policies, lexical similarity, no score-only linkage. No validated text embedding.",Local engineering
+VULN-018,False-positive rate assessed on independent labels; appeal and urgent review tested,BLOCKED,No independent false-report corpus. Moderation uses humans.,Local engineering
+VULN-019,"Exact GPS segregated, mediated reads scoped and audited; no location in public logs",PARTIAL,Private details are encrypted and access logged. No separate RLS location table.,Local engineering
+VULN-020,"Unresolved safety hazard hidden in community/public views, still visible to authorized staff",PARTIAL,critical confirms critical report hidden. Normal priority relies on reviewer judgment.,Local engineering
+VULN-021,Voice permission denial fallback; cloud opt-in; no raw audio retention,PARTIAL,"Local speech guard, no audio storage. Permission denial on device pending.",Local engineering
+VULN-022,Cross-city event subscription denied; invalid schema rejected; producer/consumer retry tested,BLOCKED,No event broker. City-scoped local inbox only.,Local engineering
+VULN-023,"Object key only, scoped expiry, EXIF-stripped derivative; expired URL denied",PARTIAL,Re-encoded image bytes in authorized response. No object store or signed URL infrastructure.,Local engineering
+VULN-024,SOS ingress failure isolation / failover tested; production availability not inferred locally,BLOCKED,Sandbox SOS shares local process and DB.,Local engineering
+VULN-025,"Offline burst enforces quotas at sync, duplicate receipt recovered, no data loss",PARTIAL,"dto, concurrent and browser. Sync quotas and durable retry. No background backoff.",Local engineering
+VULN-026,Second vote blocked by DB uniqueness; outside district denied; bot flag reviewed,PARTIAL,"lifecycle duplicate vote, city scope and daily quota. No verified proximity or bot model.",Local engineering
+VULN-027,"Old or reused evidence, out-of-radius GPS, missing inspector and low confidence block automatic closure",PARTIAL,"lifecycle tests old, reused and distant proof. Device time and location are asserted. No reverse search or forensic attestation.",Local engineering
+VULN-028,Notes/reassignment never reset total SLA; 2× breach triggers one escalation,PARTIAL,sla verifies one 2x escalation on dashboard access. No unattended escalation worker.,Local engineering
+VULN-029,Early rating denied; independent critical review; 14-day dispute policy verified,PASS_LOCAL,"lifecycle and critical test delayed ratings, late dispute denial and independent critical approval.",Local engineering
+VULN-030,Missing reason denied; self-approval blocked; appeal independent; fast-track queue,PARTIAL,zmoderation verifies dual approval and separate appeal reviewer. No staffed urgent queue SLA.,Local engineering
+VULN-031,"Rotate secrets without loss of service, retire old keys and test overdue alert",BLOCKED,No managed key rotation or overdue alerts.,Local engineering
+VULN-032,Unauthorized service cannot call AI; mTLS certificate and network policy enforcement,PARTIAL,"In-process inference after scoped endpoint authorization. No standalone network AI endpoint, mTLS or network policies.",Local engineering
+VULN-033,Backup restoration measured; SOS failover drill; RTO/RPO report with actual timing,PARTIAL,restart.log proves one-user SQLite restore and login. No city-scale recovery objectives or SOS failover.,Local engineering
+VULN-034,SBOM generated; dependency scanning and release blocking policy tested,PARTIAL,SBOM and npm audit receipts. No continuous release blocker or Python vulnerability database scan.,Local engineering
+VULN-035,Privileged/worker login without MFA blocked; native pinning/MDM evaluated if deployed,PARTIAL,approval and browser exercise TOTP. No managed physical devices or certificate pinning.,Local engineering
+VULN-036,External provider stays disabled until DPA and authorization recorded,PARTIAL,"No active government, cloud or SMS clients. No automated DPA register.",Local engineering
+VULN-037,"Delete/anonymize job meets configured retention, verify exports and backups policy",BLOCKED,No scheduled retention or anonymization across backups.,Local engineering
+VULN-038,Authorized penetration test includes model abuse and privacy classes; findings tracked to closure,BLOCKED,Independent authorized penetration assessment outstanding.,Local engineering
