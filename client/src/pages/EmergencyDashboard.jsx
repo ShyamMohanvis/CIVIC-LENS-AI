@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '@/apiOrigin';
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -39,7 +40,7 @@ export default function EmergencyDashboard() {
 
     const connectToEmergencyChannel = () => {
         // Connect to main socket
-        const socket = io('http://localhost:5000');
+        const socket = io(API_ORIGIN);
         socketRef.current = socket;
 
         socket.on('connect', () => {
@@ -68,7 +69,7 @@ export default function EmergencyDashboard() {
         });
 
         // Also connect to dedicated emergency namespace
-        const emergencySocket = io('http://localhost:5000/emergency');
+        const emergencySocket = io(API_ORIGIN + '/emergency');
         emergencySocket.on('NEW_SOS', (alertData) => {
             console.log('🚨 NEW SOS (Emergency Channel):', alertData);
         });
@@ -146,7 +147,7 @@ export default function EmergencyDashboard() {
     const fetchEmergencies = async () => {
         setLoading(true);
         try {
-            const res = await axios.get("http://localhost:5000/api/emergencies");
+            const res = await axios.get(API_ORIGIN + '/api/emergencies');
             if (res.data.success) {
                 setEmergencies(res.data.data);
             }
@@ -173,7 +174,7 @@ export default function EmergencyDashboard() {
 
         // Emit acknowledgement to socket
         if (socketRef.current) {
-            socketRef.current.emit('acknowledge_emergency', emergencyId);
+            socketRef.current.emit('acknowledge_emergency', emergencyId, localStorage.getItem('token'));
         }
 
         // Update UI
@@ -188,7 +189,7 @@ export default function EmergencyDashboard() {
         acknowledgeEmergency(emergencyId);
 
         try {
-            await axios.patch(`http://localhost:5000/api/emergencies/${emergencyId}/status`, {
+            await axios.patch(`${API_ORIGIN}/api/emergencies/${emergencyId}/status`, {
                 status: 'dispatched',
                 respondingAgency: 'Emergency Response Team',
                 respondingOfficer: 'Admin'

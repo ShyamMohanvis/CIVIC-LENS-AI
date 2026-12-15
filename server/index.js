@@ -58,6 +58,7 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use(express.json({ limit: '10mb' }));
 // Prevent MongoDB operator injection ($ and . in keys) — OWASP
 // Custom wrapper because express-mongo-sanitize breaks Express 5 req.query getters
 const sanitize = require('express-mongo-sanitize').sanitize;
@@ -68,7 +69,6 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use(express.json({ limit: '10mb' })); // Limit payload size
 
 // General rate limiter on all API routes — 100/min/user
 app.use('/api/', generalLimiter);
@@ -77,14 +77,15 @@ app.use('/api/', generalLimiter);
 const connectDB = async () => {
   const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/civic-lens';
   try {
-    await mongoose.connect(uri, { serverSelectionTimeoutMS: 3000 });
+    await mongoose.connect(uri, { serverSelectionTimeoutMS: 15000 });
+    await require('./services/submissionGuards').initializeGuards();
     console.log('MongoDB connected');
-  } catch {
-    console.error('MongoDB unavailable. Check the configured connection.');
+  } catch (err) {
+    console.error('MongoDB startup failed', err.name, err.code);
     process.exit(1);
   }
 };
-connectDB();
+const connected = connectDB();
 
 // Handle MongoDB connection errors after initial connection
 mongoose.connection.on('error', (err) => {
@@ -127,8 +128,9 @@ app.use('/api/webhooks', webhookRoutes);
 
 // Health check
 app.get('/health', (req, res) => {
+  if (mongoose.connection.readyState !== 1) res.status(503);
   res.json({
-    status: 'healthy',
+    status: mongoose.connection.readyState === 1 ? 'healthy' : 'unavailable',
     version: 'Gen-6.0',
     security: 'Hardened (Phase B)',
     features: [
@@ -181,37 +183,39 @@ io.on('connection', (socket) => {
     console.log('🚨 Admin subscribed to emergency alerts');
   });
 
-  // Handle admin acknowledgment and broadcast to all users
-  socket.on('EMERGENCY_ACKNOWLEDGED', (data) => {
-    console.log('\n========================================');
-    console.log('✅ ADMIN ACKNOWLEDGED EMERGENCY');
-    console.log('Data received:', JSON.stringify(data, null, 2));
-    console.log('Broadcasting to ALL connected clients...');
-    console.log('Total connected clients:', io.engine.clientsCount);
-    console.log('========================================\n');
-
-    // Broadcast to ALL connected clients (not just emergency_alerts room)
-    io.emit('EMERGENCY_ACKNOWLEDGED', data);
-
-    console.log('✅ Broadcast complete!');
+  // Only the HTTP status endpoint may issue codes. The receipt has its own JWT audience.
+  socket.on('watch_sos', async receipt => {
+    try {
+      const {sos} = require('jsonwebtoken').verify(receipt, process.env.JWT_SECRET, {audience:'sos-receipt'});
+      if (!/^[a-f0-9]{24}$/.test(sos)) return;
+      await socket.join('reporter:' + sos);
+      const row = await require('./models/EmergencyComplaint').findById(sos).select('verificationCode status');
+      if (row?.status === 'resolved') socket.emit('EMERGENCY_RESOLVED',{emergencyId:sos});
+      else if (row?.verificationCode) socket.emit('EMERGENCY_ACKNOWLEDGED',{emergencyId:sos, verificationCode:row.verificationCode});
+    } catch { /* Missing or expired receipt. Do not disclose case details. */ }
   });
 
-  // Legacy acknowledge emergency handler
-  socket.on('acknowledge_emergency', (emergencyId) => {
-    console.log(`✅ Emergency acknowledged: ${emergencyId}`);
-    io.to('emergency_alerts').emit('emergency_acknowledged', { emergencyId });
+  // Revalidate privileged events, including account approval, on every action.
+  const staffAction = (token, action) => {
+    if (typeof token !== 'string') return;
+    const request = {headers:{authorization:'Bearer ' + token}};
+    require('./middleware/authMiddleware').optionalAuth(request, null, () => {
+      if (['MUNICIPAL_OPERATOR','MUNICIPAL_ADMIN','STATE_ADMIN'].includes(request.user?.role)) action();
+    });
+  };
+  socket.on('acknowledge_emergency', (emergencyId, token) => {
+    if (typeof emergencyId !== 'string') return;
+    staffAction(token, () => io.to('emergency_alerts').emit('emergency_acknowledged', {emergencyId}));
   });
-
-  // Broadcast timer start event
-  socket.on('START_SOS_TIMER', (data) => {
-    console.log('⏳ Starting SOS timer:', data);
-    io.emit('START_SOS_TIMER', data);
+  socket.on('START_SOS_TIMER', (data, token) => {
+    if (typeof data?.emergencyId !== 'string' || typeof data.status !== 'string') return;
+    staffAction(token, () => io.emit('START_SOS_TIMER', {
+      emergencyId:data.emergencyId, status:data.status, timestamp:new Date()
+    }));
   });
-
-  // Handle escalation
-  socket.on('ESCALATE_EMERGENCY', (data) => {
-    console.log('🔥 EMERGENCY ESCALATED TO OPERATOR:', data);
-    io.emit('EMERGENCY_ESCALATED', data);
+  socket.on('ESCALATE_EMERGENCY', data => {
+    if (typeof data?.emergencyId !== 'string' || !socket.rooms.has('reporter:' + data.emergencyId)) return;
+    io.to('emergency_alerts').emit('EMERGENCY_ESCALATED',{emergencyId:data.emergencyId,timestamp:new Date()});
   });
 
   socket.on('disconnect', () => {
@@ -234,8 +238,9 @@ global.emergencyNamespace = emergencyNamespace;
 
 // Global Error Handler (Improved)
 app.use((err, req, res, next) => {
-  const fs = require('fs');
-  fs.writeFileSync('crash.log', err.stack);
+  if (err.type === 'entity.parse.failed') return res.status(400).json({error:'Invalid JSON'});
+  if (err.code === 'LIMIT_FILE_SIZE' || err.type === 'entity.too.large') return res.status(413).json({error:'Payload too large'});
+  if (err.name === 'MulterError') return res.status(422).json({error:'Invalid upload'});
   console.error('❌ Unhandled Error:', err.stack);
 
   // Mongoose validation error
@@ -266,8 +271,8 @@ app.use((err, req, res, next) => {
   // Default server error
   res.status(err.statusCode || 500).json({
     success: false,
-    error: err.message || 'Internal server error',
-    stack: err.stack,
+    error: 'Request failed',
+    stack: process.env.NODE_ENV === "development" ? err.stack : undefined,
     details: process.env.NODE_ENV === 'development' ? err.message : undefined
   });
 });
@@ -282,12 +287,12 @@ app.use((req, res) => {
 });
 
 const PORT = process.env.PORT || 5000;
-server.listen(PORT, process.env.HOST || "127.0.0.1", () => {
+connected.then(() => server.listen(PORT, process.env.HOST || "127.0.0.1", () => {
   console.log(`🚀 Server running on port ${PORT}`);
   console.log(`📊 Gen-5 Features: Trust Scoring, Risk Assessment, SLA Management, Analytics, Voice, Real-time SOS`);
   console.log(`🔗 API: http://localhost:${PORT}/api`);
   console.log(`💚 Health: http://localhost:${PORT}/health`);
   console.log(`🚨 Emergency WebSocket: Ready`);
-});
+}));
 
 module.exports = { app, server, io, emergencyNamespace };

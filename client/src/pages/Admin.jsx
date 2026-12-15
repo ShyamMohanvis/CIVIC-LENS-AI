@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '@/apiOrigin';
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -74,7 +75,7 @@ export default function Admin() {
     };
 
     const connectToSocket = () => {
-        const socket = io('http://localhost:5000');
+        const socket = io(API_ORIGIN);
         socketRef.current = socket;
 
         socket.on('connect', () => {
@@ -133,7 +134,7 @@ export default function Admin() {
 
     const fetchComplaints = async () => {
         try {
-            const res = await axios.get("http://localhost:5000/api/complaints");
+            const res = await axios.get(API_ORIGIN + '/api/complaints');
             setComplaints(res.data.success ? res.data.data : []);
         } catch (error) {
             console.error(error);
@@ -144,7 +145,7 @@ export default function Admin() {
 
     const fetchEmergencies = async () => {
         try {
-            const res = await axios.get("http://localhost:5000/api/emergencies");
+            const res = await axios.get(API_ORIGIN + '/api/emergencies');
             setEmergencies(res.data.success ? (res.data.data || []) : []);
         } catch (error) {
             console.error(error);
@@ -154,7 +155,7 @@ export default function Admin() {
     const updateStatus = async (id, newStatus) => {
         setComplaints(prev => prev.map(c => c._id === id ? { ...c, status: newStatus } : c));
         try {
-            await axios.patch(`http://localhost:5000/api/complaints/${id}/status`, { status: newStatus });
+            await axios.patch(`${API_ORIGIN}/api/complaints/${id}/status`, { status: newStatus });
         } catch (error) {
             console.error(error);
         }
@@ -163,13 +164,13 @@ export default function Admin() {
     const updateEmergencyStatus = async (id, newStatus) => {
         setEmergencies(prev => prev.map(e => e._id === id ? { ...e, status: newStatus, isNew: false } : e));
         try {
-            await axios.patch(`http://localhost:5000/api/emergencies/${id}/status`, { status: newStatus });
+            await axios.patch(`${API_ORIGIN}/api/emergencies/${id}/status`, { status: newStatus });
             if (socketRef.current) {
                 socketRef.current.emit('START_SOS_TIMER', {
                     emergencyId: id,
                     status: newStatus,
                     timestamp: new Date()
-                });
+                }, localStorage.getItem('token'));
             }
         } catch (error) {
             console.error(error);
@@ -177,23 +178,11 @@ export default function Admin() {
     };
 
     const acknowledgeEmergency = async (id) => {
-        const otp = Math.floor(1000 + Math.random() * 9000).toString();
-        setEmergencies(prev => prev.map(e => e._id === id ? { ...e, isNew: false, verificationCode: otp } : e));
-        setNewAlertCount(prev => Math.max(0, prev - 1));
-        stopAlertSound();
-
         try {
-            await axios.patch(`http://localhost:5000/api/emergencies/${id}/status`, { verificationCode: otp });
-            const emergency = emergencies.find(e => e._id === id);
-            if (socketRef.current && emergency) {
-                socketRef.current.emit('EMERGENCY_ACKNOWLEDGED', {
-                    emergencyId: id,
-                    ...emergency,
-                    verificationCode: otp,
-                    acknowledgedBy: 'Admin',
-                    timestamp: new Date()
-                });
-            }
+            await axios.patch(`${API_ORIGIN}/api/emergencies/${id}/status`, { verificationCode: true });
+            setEmergencies(prev => prev.map(e => e._id === id ? { ...e, isNew: false } : e));
+            setNewAlertCount(prev => Math.max(0, prev - 1));
+            stopAlertSound();
         } catch (error) {
             console.error(error);
         }

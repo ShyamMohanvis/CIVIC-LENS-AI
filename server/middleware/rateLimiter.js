@@ -49,7 +49,7 @@ const complaintSubmitLimiter = rateLimit({
  */
 const sosLimiter = rateLimit({
     windowMs: 60 * 60 * 1000, // 1 hour
-    max: 100, // Temporarily increased from 2 for QA testing (Doc: FR-30 / VULN-001)
+    max: 2, // Documented SOS limit per hour per IP
     standardHeaders: true,
     legacyHeaders: false,
     message: {

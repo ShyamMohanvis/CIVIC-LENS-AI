@@ -15,7 +15,7 @@ const { notifyRatingWindowOpen } = require('../services/notificationService');
 // Configure multer — limit to 10 MB images only
 const upload = multer({
     dest: 'uploads/',
-    limits: { fileSize: 10 * 1024 * 1024 },
+    limits: { fields: 32, fieldSize: 65536, fileSize: 10 * 1024 * 1024 },
     fileFilter: (req, file, cb) => {
         if (file.mimetype.startsWith('image/')) return cb(null, true);
         cb(new Error('Only image files are allowed'));
@@ -35,9 +35,14 @@ router.post('/classify', optionalAuth, upload.single('image'), async (req,res)=>
 router.post('/',
     optionalAuth,
     complaintSubmitLimiter,
-    requireIdempotencyKey,
     upload.single('image'),
+    (req, res, next) => {
+        const path = req.file?.path;
+        if (path) res.once('close', () => require('fs').promises.unlink(path).catch(() => {}));
+        next();
+    },
     validate(schemas.createComplaint),
+    requireIdempotencyKey,
     complaintController.createComplaint
 );
 

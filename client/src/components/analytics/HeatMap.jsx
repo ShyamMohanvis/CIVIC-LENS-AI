@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '@/apiOrigin';
 import { useEffect, useState } from 'react';
 import { MapContainer, TileLayer, useMap, CircleMarker, Popup, Marker } from 'react-leaflet';
 import L from 'leaflet';
@@ -231,7 +232,7 @@ export default function HeatMap() {
         setLoading(true);
         try {
             // Using correct port 5000 and route structure
-            const res = await axios.get(`http://localhost:5000/api/analytics/heatmaps/${ulbCode}?timeRange=${timeRange}`);
+            const res = await axios.get(`${API_ORIGIN}/api/analytics/heatmaps/${ulbCode}?timeRange=${timeRange}`);
             if (res.data.success) {
                 setHeatmapData(res.data.data);
             }

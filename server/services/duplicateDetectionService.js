@@ -18,14 +18,15 @@ const findDuplicates = async (imageUrl, location, category) => {
         // 1. Calculate image hash
         const imageHash = calculateImageHash(imageUrl);
 
-        // 2. Find similar images (simplified - would use perceptual hashing in production)
-        const similarByImage = await findSimilarImages(imageHash, 0.85);
-
-        // 3. Find nearby complaints (100m radius)
-        const nearbyComplaints = await findNearbyComplaints(location, category, 100);
-
-        // 4. Find intersection (both similar image AND nearby location)
-        const duplicates = intersectComplaints(similarByImage, nearbyComplaints);
+        // Apply all constraints before limiting. Do not hydrate image blobs here.
+        const duplicates = imageHash ? await Complaint.find({
+            imageHash, category, status: { $ne: 'resolved' },
+            createdAt: { $gte: new Date(Date.now() - 7 * 86400000) },
+            location: { $near: {
+                $geometry: { type: 'Point', coordinates: [Number(location.lng), Number(location.lat)] },
+                $maxDistance: 15
+            }}
+        }).select('_id category location imageHash createdAt').limit(32).lean() : [];
 
         // 5. Calculate duplicate confidence
         const confidence = calculateDuplicateConfidence(duplicates, imageHash, location);

@@ -43,7 +43,8 @@ const createEmergencyComplaint = async (req, res) => {
         });
 
         // Find nearby emergency services
-        const nearbyServices = await findNearbyEmergencyServices({ lat, lng });
+        const nearbyServices = process.env.SOS_DEMO === 'true' && process.env.NODE_ENV !== 'production'
+            ? await findNearbyEmergencyServices({ lat, lng }) : [];
 
         // Create emergency complaint
         const emergency = new EmergencyComplaint({
@@ -98,15 +99,13 @@ const createEmergencyComplaint = async (req, res) => {
             console.log(`🚨 REAL-TIME ALERT SENT: ${emergency._id} | Severity: ${riskAssessment.severity}`);
         }
 
-        // Auto-notify emergency services if critical
-        if (riskAssessment.severity === 'critical') {
-            await notifyEmergencyServices(emergency, nearbyServices);
-        }
-
+        // Socket delivery is not confirmation of external dispatch.
         console.log(`🚨 Emergency created: ${emergency._id} | Severity: ${riskAssessment.severity}`);
 
         res.status(201).json({
             success: true,
+            receipt: require('jsonwebtoken').sign({sos:String(emergency._id)}, process.env.JWT_SECRET,
+                { audience:'sos-receipt', expiresIn:'24h' }),
             data: emergency,
             riskAssessment,
             nearbyServices,
@@ -118,7 +117,7 @@ const createEmergencyComplaint = async (req, res) => {
 
     } catch (error) {
         console.error('Error creating emergency:', error);
-        res.status(500).json({ success: false, error: 'Server Error', details: error.message });
+        res.status(500).json({ success: false, error: 'Server Error', details: process.env.NODE_ENV === "development" ? error.message : undefined });
     }
 };
 
@@ -130,7 +129,9 @@ const getEmergencyComplaints = async (req, res) => {
         if (status) query.status = status;
         if (severity) query['riskAssessment.severity'] = severity;
 
-        const emergencies = await EmergencyComplaint.find(query).sort({ createdAt: -1 });
+        const staff = ['MUNICIPAL_OPERATOR','MUNICIPAL_ADMIN','STATE_ADMIN'].includes(req.user?.role);
+        const fields = staff ? '-verificationCode' : 'category emergencyType status department createdAt slaDeadline riskAssessment.severity location';
+        const emergencies = await EmergencyComplaint.find(query).select(fields).sort({ createdAt: -1 });
 
         res.status(200).json({
             success: true,
@@ -171,10 +172,14 @@ const updateEmergencyStatus = async (req, res) => {
             emergency.calculateResponseTime();
         }
 
-        // Save OTP if provided (usually on Acknowledge)
+        if (oldStatus === 'resolved' && (emergency.isModified('status') || verificationCode)) {
+            return res.status(409).json({error:'Already resolved'});
+        }
         if (verificationCode) {
-            emergency.verificationCode = verificationCode;
-            console.log(`🔑 OTP saved for emergency ${id}: ${verificationCode}`);
+            emergency.verificationCode = String(require('node:crypto').randomInt(1000, 10000));
+        }
+        if (status === 'resolved' && emergency.verificationCode) {
+            return res.status(409).json({error:'Verify the active code to resolve'});
         }
 
         if (status === 'resolved') {
@@ -204,7 +209,15 @@ const updateEmergencyStatus = async (req, res) => {
             }
         }
 
-        res.status(200).json({ success: true, data: emergency });
+        if (verificationCode && global.io) {
+            global.io.to('reporter:' + id).emit('EMERGENCY_ACKNOWLEDGED', {
+                emergencyId:id, verificationCode:emergency.verificationCode, timestamp:new Date()
+            });
+            global.io.to('emergency_alerts').emit('emergency_acknowledged', {emergencyId:id});
+        }
+        const result = emergency.toObject();
+        delete result.verificationCode;
+        res.status(200).json({success:true, data:result});
     } catch (error) {
         console.error('Error updating emergency:', error);
         res.status(500).json({ success: false, error: 'Server Error' });
@@ -221,27 +234,20 @@ const verifyEmergencyOtp = async (req, res) => {
             return res.status(404).json({ success: false, error: 'Emergency not found' });
         }
 
-        console.log(`🔍 Verifying OTP for ${id}. Expected: '${emergency.verificationCode}', Received: '${otp}'`);
-
-        // Loose equality check to handle string/number differences
-        if (String(emergency.verificationCode) !== String(otp)) {
-            return res.status(400).json({ success: false, error: 'Invalid OTP' });
+        if (!emergency.verificationCode || !/^\d{4,6}$/.test(String(otp)) || String(otp)!==emergency.verificationCode) {
+            return res.status(400).json({success:false,error:'Invalid OTP'});
         }
-
-        // OTP Verified - Resolve Issue
-        emergency.status = 'resolved';
-        emergency.emergencyResponse.resolvedAt = new Date();
-        const resolutionTime = (emergency.emergencyResponse.resolvedAt - emergency.createdAt) / (1000 * 60);
-        emergency.emergencyResponse.resolutionTime = Math.round(resolutionTime);
-        // Clear code after use to prevent reuse (optional, but good practice)
-        // emergency.verificationCode = null; 
-
-        await emergency.save();
-
+        const now = new Date();
+        const update = await EmergencyComplaint.updateOne({
+            _id:id, status:{$ne:'resolved'}, verificationCode:emergency.verificationCode
+        }, {$set:{status:'resolved','emergencyResponse.resolvedAt':now,
+            'emergencyResponse.resolutionTime':Math.round((now-emergency.createdAt)/60000)},
+            $unset:{verificationCode:1}});
+        if (!update.modifiedCount) return res.status(409).json({error:'Code already consumed'});
         console.log(`✅ Emergency RESOLVED via OTP: ${id}`);
 
         if (global.io) {
-            global.io.to('emergency_alerts').emit('EMERGENCY_RESOLVED', {
+            global.io.to('emergency_alerts').to('reporter:' + id).emit('EMERGENCY_RESOLVED', {
                 emergencyId: id,
                 resolvedAt: new Date()
             });
@@ -291,20 +297,6 @@ async function findNearbyEmergencyServices(location) {
 
     // Sort by distance ascending so the nearest is first
     return services.sort((a, b) => a.distance - b.distance);
-}
-
-async function notifyEmergencyServices(emergency, services) {
-    console.log(`🚨 CRITICAL ALERT: Notifying emergency services for ${emergency._id}`);
-    services.forEach(service => {
-        console.log(`   → ${service.type.toUpperCase()}: ${service.name} (${service.contactNumber})`);
-    });
-
-    emergency.nearbyServices.forEach(service => {
-        service.notified = true;
-        service.notifiedAt = new Date();
-    });
-
-    await emergency.save();
 }
 
 function getDepartmentForEmergency(emergencyType) {

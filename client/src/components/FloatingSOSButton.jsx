@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '@/apiOrigin';
 import { useState, useRef, useEffect } from "react";
 import { X, Loader2, MapPin, CheckCircle, Clock, Phone, AlertTriangle, Mic, MicOff } from "lucide-react";
 import axios from "axios";
@@ -5,7 +6,7 @@ import io from "socket.io-client";
 import { createPortal } from "react-dom";
 
 // ─── Helper ──────────────────────────────────────────────────────────────────
-const MOCK_RESPONDER = { name: "Central Police Station", distance: "1.2 km", eta: "~4 min" };
+
 
 function mapCategoryToEmergencyType(category) {
     const map = { electricity: "electrical_hazard", water: "flooding", road: "road_collapse", other: "other_emergency" };
@@ -56,18 +57,24 @@ function SOSModal({ onClose }) {
     const listenTimeoutRef = useRef(null);
     const countdownRef = useRef(null);
     const socketRef = useRef(null);
+    const receiptRef = useRef(null);
     const emergencyIdRef = useRef(null);
 
-    // Location on mount
+    const [sosError, setSosError] = useState('');
+    const locate = () => {
+        setSosError('');
+        const unavailable = () => {
+            setLocation(null);
+            setSosError('Location unavailable. Enable location or call emergency services directly.');
+        };
+        if (!navigator.geolocation) return unavailable();
+        navigator.geolocation.getCurrentPosition(
+            p => setLocation({lat:p.coords.latitude, lng:p.coords.longitude, at:p.timestamp}),
+            unavailable, {timeout:10000, maximumAge:30000, enableHighAccuracy:true}
+        );
+    };
     useEffect(() => {
-        if (navigator.geolocation) {
-            navigator.geolocation.getCurrentPosition(
-                (p) => setLocation({ lat: p.coords.latitude, lng: p.coords.longitude }),
-                () => setLocation({ lat: 28.6139, lng: 77.209 })
-            );
-        } else {
-            setLocation({ lat: 28.6139, lng: 77.209 });
-        }
+        locate();
 
         // Speech recognition
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -88,14 +95,18 @@ function SOSModal({ onClose }) {
         }
 
         // Socket
-        const socket = io("http://localhost:5000");
+        const socket = io(API_ORIGIN);
         socketRef.current = socket;
+        socket.on('connect', () => { if (receiptRef.current) socket.emit('watch_sos',receiptRef.current); });
         socket.on("EMERGENCY_ACKNOWLEDGED", (data) => {
+            if (data.emergencyId !== emergencyIdRef.current) return;
             setAcknowledged(true);
             if (data.verificationCode) setVerificationCode(data.verificationCode);
             setTimeRemaining(15 * 60);
         });
-        socket.on("EMERGENCY_RESOLVED", () => setTimeRemaining(null));
+        socket.on("EMERGENCY_RESOLVED", data => {
+            if (data.emergencyId === emergencyIdRef.current) { setTimeRemaining(null); setVerificationCode(null); receiptRef.current=null; }
+        });
 
         return () => {
             if (recognitionRef.current) recognitionRef.current.stop();
@@ -153,9 +164,9 @@ function SOSModal({ onClose }) {
     const analyzeVoice = async () => {
         setStep("processing");
         try {
-            const res = await axios.post("http://localhost:5000/api/complaints/voice/analyze", {
+            const res = await axios.post(API_ORIGIN + '/api/complaints/voice/analyze', {
                 transcript: transcript.trim(),
-                location,
+                location: location ? {lat:location.lat,lng:location.lng} : undefined,
             });
             if (res.data.success) {
                 setAnalysis(res.data.analysis);
@@ -169,15 +180,15 @@ function SOSModal({ onClose }) {
         if (!understood) return;
         setStep("countdown");
         setCountdown(5);
+        clearCountdown();
+        let seconds = 5;
         countdownRef.current = setInterval(() => {
-            setCountdown((prev) => {
-                if (prev <= 1) {
-                    clearCountdown();
-                    fireEmergency();
-                    return 0;
-                }
-                return prev - 1;
-            });
+            seconds -= 1;
+            setCountdown(seconds);
+            if (seconds === 0) {
+                clearCountdown();
+                fireEmergency();
+            }
         }, 1000);
     };
 
@@ -188,11 +199,18 @@ function SOSModal({ onClose }) {
     };
 
     const fireEmergency = async () => {
+        if (!location || Date.now() - location.at > 120000) {
+            locate();
+            setSosError('Refreshing location. Confirm again when ready or call emergency services directly.');
+            setStep("confirm");
+            return;
+        }
+        setSosError('');
         setStep("submitting");
         try {
-            const res = await axios.post("http://localhost:5000/api/emergencies", {
-                lat: location?.lat ?? 28.6139,
-                lng: location?.lng ?? 77.209,
+            const res = await axios.post(API_ORIGIN + '/api/emergencies', {
+                lat: location.lat,
+                lng: location.lng,
                 emergencyType: analysis ? mapCategoryToEmergencyType(analysis.category) : "other_emergency",
                 reportedBy: { userId: "anonymous", isOnSite: true },
             });
@@ -200,10 +218,13 @@ function SOSModal({ onClose }) {
                 const id = res.data.data._id;
                 setEmergencyId(id);
                 emergencyIdRef.current = id;
+                receiptRef.current = res.data.receipt;
+                setVerificationCode(null);
+                socketRef.current?.emit('watch_sos', res.data.receipt);
                 setStep("success");
             }
         } catch (err) {
-            console.error("SOS submission failed:", err);
+            setSosError('Submission unconfirmed. Call emergency services directly.');
             setStep("confirm");
         }
     };
@@ -249,6 +270,7 @@ function SOSModal({ onClose }) {
                 <div className="p-6 space-y-5">
 
                     {/* STEP: Confirm */}
+                     {sosError && <div role="alert" className="text-sm text-red-700">{sosError} <button type="button" onClick={locate} className="underline">Retry location</button> · <a href="tel:112" className="underline">Call 112</a></div>}
                     {step === "confirm" && (
                         <>
                             {/* Warning */}
@@ -274,9 +296,9 @@ function SOSModal({ onClose }) {
                                 <div className="flex items-center gap-2 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl">
                                     <CheckCircle className="w-4 h-4 text-teal-600 flex-shrink-0" />
                                     <div>
-                                        <span className="text-slate-400 text-xs block">Nearest responder</span>
+                                        <span className="text-slate-400 text-xs block">Emergency dispatch</span>
                                         <span className="font-semibold text-slate-700 text-sm">
-                                            {MOCK_RESPONDER.name} · {MOCK_RESPONDER.distance} · ETA {MOCK_RESPONDER.eta}
+                                            External dispatch unconfirmed
                                         </span>
                                     </div>
                                 </div>
@@ -396,7 +418,7 @@ function SOSModal({ onClose }) {
                             </div>
                             <div className="text-center space-y-1">
                                 <p className="font-bold text-slate-800">Alert firing in {countdown}s…</p>
-                                <p className="text-sm text-slate-500">Your location will be sent to responders.</p>
+                                <p className="text-sm text-slate-500">Your location will be submitted to Civic Lens.</p>
                             </div>
                             <button
                                 onClick={handleAbort}
@@ -424,14 +446,14 @@ function SOSModal({ onClose }) {
                                 </div>
                             </div>
                             <div>
-                                <p className="text-xl font-bold text-green-700">Emergency Alert Sent</p>
-                                <p className="text-sm text-slate-500 mt-1">Authorities notified. Move to a safe location.</p>
+                                <p className="text-xl font-bold text-green-700">SOS report recorded</p>
+                                <p className="text-sm text-slate-500 mt-1">External dispatch unconfirmed. Call emergency services directly.</p>
                             </div>
 
                             {acknowledged ? (
                                 <div className="px-4 py-3 bg-green-50 border-2 border-green-400 rounded-xl">
                                     <p className="font-bold text-green-700 text-sm">✅ Acknowledged by Command Centre</p>
-                                    <p className="text-xs text-green-600 mt-0.5">Help is on the way!</p>
+                                    <p className="text-xs text-green-600 mt-0.5">Acknowledgment received. Dispatch unconfirmed.</p>
                                     {verificationCode && (
                                         <div className="mt-3 p-2 bg-white rounded-lg border border-green-200">
                                             <p className="text-xs text-slate-400 uppercase font-semibold">Verification Code</p>
@@ -449,7 +471,7 @@ function SOSModal({ onClose }) {
 
                             {timeRemaining !== null && timeRemaining > 0 && (
                                 <div className="px-4 py-3 bg-blue-50 border border-blue-200 rounded-xl text-center">
-                                    <p className="text-xs text-blue-500 font-semibold uppercase tracking-wide mb-1">Response ETA</p>
+                                    <p className="text-xs text-blue-500 font-semibold uppercase tracking-wide mb-1">Escalation countdown</p>
                                     <p className="text-3xl font-mono font-bold text-blue-600">{formatTime(timeRemaining)}</p>
                                 </div>
                             )}

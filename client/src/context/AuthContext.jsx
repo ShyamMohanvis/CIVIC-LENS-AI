@@ -1,8 +1,9 @@
+import { API_ORIGIN } from '@/apiOrigin';
 import { createContext, useContext, useState, useEffect } from 'react';
 import axios from 'axios';
 
 // CRITICAL: Set axios base URL globally for ALL requests including login
-axios.defaults.baseURL = 'http://localhost:5000';
+axios.defaults.baseURL = API_ORIGIN;
 
 const AuthContext = createContext(null);
 

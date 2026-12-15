@@ -10,12 +10,14 @@ const upload = multer({
     }
 });
 
+const { authenticate, authorize, optionalAuth } = require('../middleware/authMiddleware');
+const staff = [authenticate, authorize('MUNICIPAL_OPERATOR','MUNICIPAL_ADMIN','STATE_ADMIN')];
 const emergencyController = require('../controllers/emergencyController');
 const { validate, schemas } = require('../middleware/validate');
 const { sosLimiter } = require('../middleware/rateLimiter');
 
 // GET /api/emergencies — List emergencies (admin/operator view)
-router.get('/', emergencyController.getEmergencyComplaints);
+router.get('/', optionalAuth, emergencyController.getEmergencyComplaints);
 
 // POST /api/emergencies — SOS creation: 2/hour/device, DTO validated
 router.post('/',
@@ -25,7 +27,7 @@ router.post('/',
     emergencyController.createEmergencyComplaint
 );
 
-router.patch('/:id/status', emergencyController.updateEmergencyStatus);
-router.post('/:id/verify',  emergencyController.verifyEmergencyOtp);
+router.patch('/:id/status', ...staff, emergencyController.updateEmergencyStatus);
+router.post('/:id/verify', ...staff, emergencyController.verifyEmergencyOtp);
 
 module.exports = router;

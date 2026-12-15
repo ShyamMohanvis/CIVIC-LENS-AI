@@ -113,7 +113,7 @@ export default function MunicipalAdminDashboard() {
 
 
                     {/* Header */}
-                    <div className="mb-8 flex items-center justify-between">
+                    <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-center justify-between">
                         <div>
                             <h1 className="text-3xl font-bold text-slate-800 flex items-center gap-2">
                                 <Building2 className="w-8 h-8 text-blue-600" />
@@ -123,7 +123,7 @@ export default function MunicipalAdminDashboard() {
                                 {user?.jurisdiction?.city || 'City'}, {user?.jurisdiction?.state || 'State'} — Operational Intelligence
                             </p>
                         </div>
-                        <div className="flex items-center gap-3">
+                        <div className="flex flex-wrap items-center gap-3">
                             {lastUpdated && (
                                 <span className="text-xs text-slate-400">Updated {lastUpdated.toLocaleTimeString()}</span>
                             )}

@@ -193,7 +193,7 @@ const optionalAuth = async (req, res, next) => {
             const decoded = jwt.verify(token, JWT_SECRET, { audience:'CIVI-Lens-Frontend' });
             const user = await User.findById(decoded.userId);
 
-            if (user && user.isActive && (user.role==='CITIZEN'||(user.mfaEnabled && user.isVerified && user.createdBy))) {
+            if (user && user.isActive && (user.role==='CITIZEN'||(user.mfaEnabled && user.isVerified && (user.approvedBy || user.createdBy)))) {
                 req.user = user;
                 req.token = decoded;
             }

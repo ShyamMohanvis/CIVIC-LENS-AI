@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '@/apiOrigin';
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -37,7 +38,7 @@ export default function Home() {
     const navigate = useNavigate();
 
     useEffect(() => {
-        const socket = io('http://localhost:5000');
+        const socket = io(API_ORIGIN);
 
         socket.on('connect', () => {
             console.log('✅ Connected to homepage socket');

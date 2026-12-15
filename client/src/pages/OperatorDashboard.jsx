@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '@/apiOrigin';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
@@ -32,7 +33,7 @@ export default function OperatorDashboard() {
         fetchReviewQueue();
 
         // Socket Connection
-        const socket = io('http://localhost:5000');
+        const socket = io(API_ORIGIN);
         socketRef.current = socket;
 
         socket.on('connect', () => {
@@ -168,7 +169,7 @@ export default function OperatorDashboard() {
         setVerifying(true);
         try {
             const id = selectedAlert.id || selectedAlert._id;
-            const res = await axios.post(`http://localhost:5000/api/emergencies/${id}/verify`, { otp: otpInput });
+            const res = await axios.post(`${API_ORIGIN}/api/emergencies/${id}/verify`, { otp: otpInput });
 
             if (res.data.success) {
                 const successAudio = new Audio('https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3');
@@ -369,7 +370,7 @@ export default function OperatorDashboard() {
                                                 </p>
                                                 {review.imageUrl && (
                                                     <div className="mt-3">
-                                                        <img src={`http://localhost:5000${review.imageUrl}`} alt="Evidence" className="h-24 w-24 object-cover rounded-md border" />
+                                                        <img src={`${API_ORIGIN}${review.imageUrl}`} alt="Evidence" className="h-24 w-24 object-cover rounded-md border" />
                                                     </div>
                                                 )}
                                             </div>

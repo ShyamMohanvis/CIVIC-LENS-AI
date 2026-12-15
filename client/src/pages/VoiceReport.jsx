@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '@/apiOrigin';
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -117,7 +118,7 @@ export default function VoiceReport() {
 
         try {
             // Call AI analysis API
-            const response = await axios.post('http://localhost:5000/api/complaints/voice/analyze', {
+            const response = await axios.post(API_ORIGIN + '/api/complaints/voice/analyze', {
                 transcript: transcript.trim(),
                 location
             });
@@ -140,7 +141,7 @@ export default function VoiceReport() {
         setError(null);
 
         try {
-            const response = await axios.post('http://localhost:5000/api/complaints/voice', {
+            const response = await axios.post(API_ORIGIN + '/api/complaints/voice', {
                 transcript: transcript.trim(),
                 analysis,
                 lat: location.lat,

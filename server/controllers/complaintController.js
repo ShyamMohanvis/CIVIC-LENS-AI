@@ -21,8 +21,9 @@ cloudinary.config({
     api_secret: process.env.CLOUDINARY_API_SECRET
 });
 
-// Serialize check and save for identical evidence in this single local Node process.
-const pendingImages = new Map();
+const { reserve } = require('../services/submissionGuards');
+const publicEvent = ({_id, category, createdAt, department, location, riskLevel, slaDeadline, status}) =>
+    ({_id, category, createdAt, department, location, riskLevel, slaDeadline, status});
 exports.createComplaint = async (req, res) => {
     let release;
 
@@ -38,7 +39,7 @@ exports.createComplaint = async (req, res) => {
         }
         if (req.file) {
             // ── EXIF Stripping & Image Normalization — FR-42 / VULN-005 ──
-            const strippedImageBuffer = await sharp(req.file.path)
+            const strippedImageBuffer = await sharp(req.file.path, { limitInputPixels: 50000000 })
                 .rotate() // preserve upright orientation
                 .resize(1920, 1080, { fit: 'inside', withoutEnlargement: true }) // uniform scaling
                 .jpeg({ quality: 80, mozjpeg: true }) // force format & quality
@@ -72,15 +73,9 @@ exports.createComplaint = async (req, res) => {
         const imageHash = calculateImageHash(imageUrl);
 
         if (imageHash && process.env.DUPLICATE_DETECTION_ENABLED !== 'false') {
-            const previous = pendingImages.get(imageHash);
-            let unlock;
-            const current = new Promise(done => { unlock = done; });
-            pendingImages.set(imageHash, current);
-            release = () => {
-                if (pendingImages.get(imageHash) === current) pendingImages.delete(imageHash);
-                unlock();
-            };
-            await previous;
+            const lease = await reserve('image:' + imageHash, {}, 5000);
+            if (!lease) return res.status(503).set('Retry-After', '2').json({error:'Submission busy. Retry shortly.'});
+            release = lease.release;
         }
 
         // Duplicate Detection (if enabled)
@@ -239,7 +234,7 @@ exports.createComplaint = async (req, res) => {
         // Broadcast to real-time clients
         if (global.io) {
             console.log('📡 Broadcasting NEW_COMPLAINT event');
-            global.io.emit('NEW_COMPLAINT', newComplaint);
+            global.io.emit('NEW_COMPLAINT', publicEvent(newComplaint));
         }
 
         console.log(`✅ Complaint created: ${newComplaint._id}`);
@@ -274,10 +269,10 @@ exports.createComplaint = async (req, res) => {
         res.status(500).json({
             success: false,
             error: 'Server Error',
-            details: error.message
+            details: process.env.NODE_ENV === "development" ? error.message : undefined
         });
     } finally {
-        release?.();
+        if (release) await release().catch(() => console.error('Lease cleanup deferred'));
     }
 };
 
@@ -288,10 +283,10 @@ exports.getComplaints = async (req, res) => {
         // Build query with RBAC filtering
         const query = {};
 
-        console.log('🔍 GET /complaints request');
-        console.log('User:', req.user ? `${req.user.role} (${req.user._id})` : 'Anonymous');
-        if (req.user) console.log('User Jurisdiction:', req.user.jurisdiction);
-
+        const publicView = !req.user || view === 'public';
+        if ([sortBy, ulbCode, wardNumber, status, riskLevel, view].some(v => v !== undefined && typeof v !== 'string')) {
+            return res.status(400).json({success:false, error:'Invalid filter'});
+        }
         // Role-based filtering (CRITICAL for security)
         // Bypass if view='public' (for Track Dashboard)
         if (req.user && view !== 'public') {
@@ -311,12 +306,17 @@ exports.getComplaints = async (req, res) => {
         }
 
         // Additional filters
+        if (ulbCode && query['jurisdiction.ulbCode'] && query['jurisdiction.ulbCode'] !== ulbCode) {
+            return res.status(403).json({success:false, error:'Outside jurisdiction'});
+        }
         if (ulbCode) query['jurisdiction.ulbCode'] = ulbCode;
         if (wardNumber) query.wardNumber = wardNumber;
         if (status) query.status = status;
         if (riskLevel) query.riskLevel = riskLevel;
 
-        let complaints = await Complaint.find(query)
+        const publicFields = 'category createdAt department location locationText riskLevel slaDeadline status';
+        let complaints = publicView ? await Complaint.find(query)
+            .select(publicFields + ' breachProbability trustScore publicSafetyImpact') : await Complaint.find(query)
             .populate('userId', 'name phone')
             .populate('assignedTo', 'name phone role')
             .populate('assignedBy', 'name');
@@ -339,6 +339,10 @@ exports.getComplaints = async (req, res) => {
             );
         }
 
+        if (publicView) {
+            const fields = ['_id', ...publicFields.split(' '), 'priorityScore'];
+            complaints = complaints.map(row => Object.fromEntries(fields.map(k => [k, row[k]])));
+        }
         res.status(200).json({
             success: true,
             count: complaints.length,
@@ -487,7 +491,7 @@ exports.uploadCommunityMedia = async (req, res) => {
         }
 
         // ── EXIF Stripping for Community Media — FR-42 / VULN-005 ──
-        const strippedImageBuffer = await sharp(req.file.path)
+        const strippedImageBuffer = await sharp(req.file.path, { limitInputPixels: 50000000 })
             .rotate()
             .resize(1920, 1080, { fit: 'inside', withoutEnlargement: true })
             .jpeg({ quality: 80 })
@@ -615,7 +619,7 @@ exports.submitHumanReview = async (req, res) => {
         await complaint.save();
         
         if (req.app.get('io') || global.io) {
-            (req.app.get('io') || global.io).emit('COMPLAINT_UPDATED', complaint);
+            (req.app.get('io') || global.io).emit('COMPLAINT_UPDATED', publicEvent(complaint));
         }
 
         res.status(200).json({ success: true, data: complaint });

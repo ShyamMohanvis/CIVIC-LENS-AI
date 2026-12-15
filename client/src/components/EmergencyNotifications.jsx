@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '@/apiOrigin';
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import io from 'socket.io-client';
@@ -12,7 +13,7 @@ export default function EmergencyNotifications() {
 
     useEffect(() => {
         // Connect to Socket.IO
-        const socket = io('http://localhost:5000');
+        const socket = io(API_ORIGIN);
         socketRef.current = socket;
 
         socket.on('connect', () => {

@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '@/apiOrigin';
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -207,7 +208,7 @@ export default function TrackComplaint() {
     }, []);
 
     const connectToSocket = () => {
-        const socket = io("http://localhost:5000");
+        const socket = io(API_ORIGIN);
         socketRef.current = socket;
 
         socket.on("connect", () => {
@@ -244,7 +245,7 @@ export default function TrackComplaint() {
     const fetchComplaints = async () => {
         setLoading(true);
         try {
-            const res = await axios.get("http://localhost:5000/api/complaints?sortBy=priority&view=public");
+            const res = await axios.get(API_ORIGIN + '/api/complaints?sortBy=priority&view=public');
             if (res.data.success) setComplaints(res.data.data);
         } catch (error) {
             console.error("Failed to fetch complaints", error);
@@ -255,7 +256,7 @@ export default function TrackComplaint() {
 
     const fetchEmergencies = async () => {
         try {
-            const res = await axios.get("http://localhost:5000/api/emergencies");
+            const res = await axios.get(API_ORIGIN + '/api/emergencies');
             if (res.data.success) setEmergencies(res.data.data || []);
         } catch (error) {
             console.error("Failed to fetch emergencies", error);

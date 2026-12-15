@@ -1,6 +1,7 @@
+import { API_ORIGIN } from '@/apiOrigin';
 import React, { useState, useEffect } from 'react';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const API_URL = API_ORIGIN;
 
 /**
  * AIPulseWidget — A compact widget that shows the Live Urban Risk Score and AI brief.

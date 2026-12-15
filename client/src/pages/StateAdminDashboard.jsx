@@ -90,7 +90,7 @@ export default function StateAdminDashboard() {
 
 
                     {/* Header */}
-                    <div className="mb-8 flex items-center justify-between">
+                    <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-center justify-between">
                         <div>
                             <h1 className="text-3xl md:text-4xl font-bold text-slate-800 flex items-center gap-2">
                                 <Globe className="w-8 h-8 text-blue-600" />
@@ -100,7 +100,7 @@ export default function StateAdminDashboard() {
                                 {user?.jurisdiction?.state || 'State'} — State-wide Intelligence Overview
                             </p>
                         </div>
-                        <div className="flex items-center gap-3">
+                        <div className="flex flex-wrap items-center gap-3">
                             {lastUpdated && (
                                 <span className="text-xs text-slate-400">
                                     Updated {lastUpdated.toLocaleTimeString()}

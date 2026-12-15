@@ -1,3 +1,4 @@
+import { API_ORIGIN } from '@/apiOrigin';
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -113,7 +114,7 @@ export default function RegisterComplaint() {
                 retry.current = { file, signature, key: crypto.randomUUID ? crypto.randomUUID() : Date.now().toString() };
             }
             const idempotencyKey = retry.current.key;
-            const res = await axios.post("http://localhost:5000/api/complaints", formData, {
+            const res = await axios.post(API_ORIGIN + '/api/complaints', formData, {
                 headers: { 
                     "Content-Type": "multipart/form-data",
                     "Idempotency-Key": idempotencyKey
@@ -340,7 +341,8 @@ export default function RegisterComplaint() {
                                     <SelectTrigger className="w-full h-14 bg-white shadow-sm border-slate-200">
                                         <SelectValue placeholder="Select a category" />
                                     </SelectTrigger>
-                                    <SelectContent>
+                                    <SelectContent collisionPadding={12} sideOffset={4}
+                                        style={{ maxHeight: 'min(50dvh, var(--radix-select-content-available-height))', maxWidth: 'calc(100vw - 24px)' }}>
                                         {categories.map((cat) => (
                                             <SelectItem key={cat.value} value={cat.value}>
                                                 <div className="flex items-center gap-3 py-1">

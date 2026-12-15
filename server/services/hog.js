@@ -36,7 +36,7 @@ function worker() {
   return slot;
 }
 
-module.exports = async file => {
+async function classify(file) {
   if (!file) return manual();
   try {
     const slot = [...pool].find(s => !s.resolve) || (pool.size < 2 && worker());
@@ -48,4 +48,32 @@ module.exports = async file => {
       slot.child.stdin.write(JSON.stringify(path.resolve(file))+'\n');
     });
   } catch { return manual(); }
+};
+
+// Bound both worker count and queue lifetime. Keep the manual path under overload.
+let running = 0;
+const waiting = [];
+function dispatch() {
+  while (running < 2 && waiting.length) {
+    const job = waiting.shift();
+    clearTimeout(job.timer);
+    running++;
+    classify(job.file).then(job.resolve, () => job.resolve(manual())).finally(() => {
+      running--;
+      dispatch();
+    });
+  }
+}
+module.exports = file => {
+  if (!file || waiting.length >= 8) return Promise.resolve(manual());
+  return new Promise(resolve => {
+    const job = {file, resolve};
+    job.timer = setTimeout(() => {
+      const index = waiting.indexOf(job);
+      if (index >= 0) waiting.splice(index, 1);
+      resolve(manual());
+    }, 5000);
+    waiting.push(job);
+    dispatch();
+  });
 };
