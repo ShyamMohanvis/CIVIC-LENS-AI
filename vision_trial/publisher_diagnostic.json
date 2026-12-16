@@ -1,0 +1,579 @@
+[
+  {
+    "id": "qr:1886",
+    "expected": "garbage",
+    "base": "garbage",
+    "result": "garbage",
+    "reason": null,
+    "regions": []
+  },
+  {
+    "id": "IRDID:9686",
+    "expected": "not_leakage",
+    "base": "water",
+    "result": "water",
+    "reason": null,
+    "regions": []
+  },
+  {
+    "id": "qr:1931",
+    "expected": "garbage",
+    "base": "garbage",
+    "result": "garbage",
+    "reason": null,
+    "regions": []
+  },
+  {
+    "id": "qr:1928",
+    "expected": "garbage",
+    "base": "garbage",
+    "result": "garbage",
+    "reason": null,
+    "regions": []
+  },
+  {
+    "id": "IRDID:9710",
+    "expected": "not_leakage",
+    "base": null,
+    "result": null,
+    "reason": "manual",
+    "regions": []
+  },
+  {
+    "id": "IRDID:9461",
+    "expected": "pothole",
+    "base": "pothole",
+    "result": "pothole",
+    "reason": null,
+    "regions": []
+  },
+  {
+    "id": "qr:1942",
+    "expected": "garbage",
+    "base": "garbage",
+    "result": "garbage",
+    "reason": null,
+    "regions": []
+  },
+  {
+    "id": "qr:1656",
+    "expected": "garbage",
+    "base": "garbage",
+    "result": "garbage",
+    "reason": null,
+    "regions": []
+  },
+  {
+    "id": "IRDID:9517",
+    "expected": "pothole",
+    "base": "pothole",
+    "result": "pothole",
+    "reason": null,
+    "regions": []
+  },
+  {
+    "id": "qr:1955",
+    "expected": "garbage",
+    "base": "garbage",
+    "result": "garbage",
+    "reason": null,
+    "regions": []
+  },
+  {
+    "id": "IRDID:9668",
+    "expected": "not_leakage",
+    "base": null,
+    "result": null,
+    "reason": "manual",
+    "regions": []
+  },
+  {
+    "id": "qr:1657",
+    "expected": "garbage",
+    "base": "garbage",
+    "result": "garbage",
+    "reason": null,
+    "regions": []
+  },
+  {
+    "id": "IRDID:9464",
+    "expected": "pothole",
+    "base": "pothole",
+    "result": "pothole",
+    "reason": null,
+    "regions": []
+  },
+  {
+    "id": "qr:1574",
+    "expected": "garbage",
+    "base": "garbage",
+    "result": "garbage",
+    "reason": null,
+    "regions": []
+  },
+  {
+    "id": "qr:1939",
+    "expected": "garbage",
+    "base": "garbage",
+    "result": "garbage",
+    "reason": null,
+    "regions": []
+  },
+  {
+    "id": "qr:1598",
+    "expected": "garbage",
+    "base": "garbage",
+    "result": "garbage",
+    "reason": null,
+    "regions": []
+  },
+  {
+    "id": "IRDID:9510",
+    "expected": "pothole",
+    "base": "pothole",
+    "result": "pothole",
+    "reason": null,
+    "regions": []
+  },
+  {
+    "id": "IRDID:9469",
+    "expected": "pothole",
+    "base": "pothole",
+    "result": "pothole",
+    "reason": null,
+    "regions": []
+  },
+  {
+    "id": "IRDID:9294",
+    "expected": "open_manhole",
+    "base": "open_manhole",
+    "result": "open_manhole",
+    "reason": null,
+    "regions": []
+  },
+  {
+    "id": "IRDID:9704",
+    "expected": "not_leakage",
+    "base": null,
+    "result": null,
+    "reason": "manual",
+    "regions": []
+  },
+  {
+    "id": "IRDID:9685",
+    "expected": "not_leakage",
+    "base": null,
+    "result": null,
+    "reason": "manual",
+    "regions": []
+  },
+  {
+    "id": "IRDID:9483",
+    "expected": "pothole",
+    "base": "pothole",
+    "result": "pothole",
+    "reason": null,
+    "regions": []
+  },
+  {
+    "id": "IRDID:9318",
+    "expected": "open_manhole",
+    "base": "open_manhole",
+    "result": "open_manhole",
+    "reason": null,
+    "regions": []
+  },
+  {
+    "id": "IRDID:9716",
+    "expected": "not_leakage",
+    "base": null,
+    "result": null,
+    "reason": "manual",
+    "regions": []
+  },
+  {
+    "id": "IRDID:9713",
+    "expected": "not_leakage",
+    "base": null,
+    "result": null,
+    "reason": "manual",
+    "regions": [
+      {
+        "target": "pothole",
+        "box": [
+          53.0174560546875,
+          188.7127227783203,
+          127.08421325683594,
+          245.1927947998047
+        ],
+        "score": 0.09972599893808365,
+        "votes": [
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            3
+          ]
+        ],
+        "accepted": false
+      },
+      {
+        "target": "infrastructure",
+        "box": [
+          3.5936203002929688,
+          153.6986846923828,
+          255.93557739257812,
+          256.0
+        ],
+        "score": 0.0814971774816513,
+        "votes": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "accepted": false
+      },
+      {
+        "target": "infrastructure",
+        "box": [
+          191.06973266601562,
+          132.83364868164062,
+          245.62161254882812,
+          151.71652221679688
+        ],
+        "score": 0.06514666974544525,
+        "votes": [
+          [
+            7,
+            7
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "accepted": false
+      }
+    ]
+  },
+  {
+    "id": "IRDID:9292",
+    "expected": "open_manhole",
+    "base": "open_manhole",
+    "result": "open_manhole",
+    "reason": null,
+    "regions": []
+  },
+  {
+    "id": "IRDID:9484",
+    "expected": "pothole",
+    "base": "pothole",
+    "result": "pothole",
+    "reason": null,
+    "regions": []
+  },
+  {
+    "id": "IRDID:9679",
+    "expected": "not_leakage",
+    "base": null,
+    "result": null,
+    "reason": "manual",
+    "regions": [
+      {
+        "target": "infrastructure",
+        "box": [
+          51.885475158691406,
+          133.72259521484375,
+          255.70794677734375,
+          255.931396484375
+        ],
+        "score": 0.03449096530675888,
+        "votes": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "accepted": false
+      },
+      {
+        "target": "water",
+        "box": [
+          214.68797302246094,
+          210.98655700683594,
+          236.9772186279297,
+          256.0
+        ],
+        "score": 0.03137043118476868,
+        "votes": [
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            7
+          ]
+        ],
+        "accepted": false
+      }
+    ]
+  },
+  {
+    "id": "IRDID:9670",
+    "expected": "not_leakage",
+    "base": null,
+    "result": null,
+    "reason": "manual",
+    "regions": []
+  },
+  {
+    "id": "IRDID:9512",
+    "expected": "pothole",
+    "base": "pothole",
+    "result": "pothole",
+    "reason": null,
+    "regions": []
+  },
+  {
+    "id": "IRDID:9701",
+    "expected": "not_leakage",
+    "base": null,
+    "result": null,
+    "reason": "manual",
+    "regions": []
+  },
+  {
+    "id": "IRDID:9477",
+    "expected": "pothole",
+    "base": null,
+    "result": null,
+    "reason": "manual",
+    "regions": []
+  },
+  {
+    "id": "IRDID:9463",
+    "expected": "pothole",
+    "base": null,
+    "result": null,
+    "reason": "manual",
+    "regions": [
+      {
+        "target": "water",
+        "box": [
+          208.2949676513672,
+          68.50981903076172,
+          237.5885467529297,
+          113.81023406982422
+        ],
+        "score": 0.04752699285745621,
+        "votes": [
+          [
+            7,
+            0
+          ],
+          [
+            7,
+            7
+          ]
+        ],
+        "accepted": false
+      },
+      {
+        "target": "infrastructure",
+        "box": [
+          1.9666671752929688,
+          60.54911804199219,
+          256.0,
+          255.1577606201172
+        ],
+        "score": 0.04710781201720238,
+        "votes": [
+          [
+            7,
+            7
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "accepted": false
+      },
+      {
+        "target": "pothole",
+        "box": [
+          78.35908508300781,
+          176.82176208496094,
+          143.0,
+          218.58875274658203
+        ],
+        "score": 0.03529679402709007,
+        "votes": [
+          [
+            7,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "accepted": false
+      }
+    ]
+  },
+  {
+    "id": "IRDID:9314",
+    "expected": "open_manhole",
+    "base": null,
+    "result": null,
+    "reason": "manual",
+    "regions": [
+      {
+        "target": "infrastructure",
+        "box": [
+          0.0445404052734375,
+          163.1453857421875,
+          190.76194763183594,
+          256.0
+        ],
+        "score": 0.035915713757276535,
+        "votes": [
+          [
+            7,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "accepted": false
+      },
+      {
+        "target": "infrastructure",
+        "box": [
+          0.0,
+          69.6593017578125,
+          252.45835876464844,
+          254.6669921875
+        ],
+        "score": 0.03448351472616196,
+        "votes": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "accepted": false
+      },
+      {
+        "target": "infrastructure",
+        "box": [
+          131.13162231445312,
+          115.68869018554688,
+          225.794921875,
+          173.41241455078125
+        ],
+        "score": 0.03126705810427666,
+        "votes": [
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            6
+          ]
+        ],
+        "accepted": false
+      }
+    ]
+  },
+  {
+    "id": "IRDID:9319",
+    "expected": "open_manhole",
+    "base": "open_manhole",
+    "result": "open_manhole",
+    "reason": null,
+    "regions": []
+  },
+  {
+    "id": "IRDID:9291",
+    "expected": "open_manhole",
+    "base": null,
+    "result": null,
+    "reason": "manual",
+    "regions": []
+  },
+  {
+    "id": "IRDID:9298",
+    "expected": "open_manhole",
+    "base": null,
+    "result": null,
+    "reason": "manual",
+    "regions": []
+  },
+  {
+    "id": "IRDID:9315",
+    "expected": "open_manhole",
+    "base": null,
+    "result": null,
+    "reason": "manual",
+    "regions": []
+  },
+  {
+    "id": "IRDID:9311",
+    "expected": "open_manhole",
+    "base": "open_manhole",
+    "result": "open_manhole",
+    "reason": null,
+    "regions": []
+  },
+  {
+    "id": "IRDID:9313",
+    "expected": "open_manhole",
+    "base": null,
+    "result": null,
+    "reason": "manual",
+    "regions": [
+      {
+        "target": "pothole",
+        "box": [
+          59.20025634765625,
+          77.6691665649414,
+          256.0,
+          181.67111206054688
+        ],
+        "score": 0.031061945483088493,
+        "votes": [
+          [
+            7,
+            7
+          ],
+          [
+            7,
+            5
+          ]
+        ],
+        "accepted": false
+      }
+    ]
+  }
+]
