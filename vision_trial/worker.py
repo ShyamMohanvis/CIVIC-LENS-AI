@@ -49,7 +49,7 @@ def fixture_check(im,model,vectors,trace):
  evidence=(damage>=.30)&(damage-intact>=.015)&(context>=.27)&(context-distractor>=.02)
  return bool(evidence[0] and np.any(evidence[1:] & (damage[1:]-intact[1:]>=.02)))
 
-def predict(raw,cfg,models,trace=None):
+def predict(raw,cfg,models,trace=None,shadow=None):
  result=dict(status='ok',model_id='clip-b32-mobileclip-s0-test',checkpoint_sha256=digest(root/'trial.json'),
   suggested_category=None,raw_score=None,review_required=True,experimental=True)
  try:im=prep(raw)
@@ -58,6 +58,7 @@ def predict(raw,cfg,models,trace=None):
  gray=np.asarray(im.convert('L').resize((256,256)),dtype=float)
  lap=4*gray[1:-1,1:-1]-gray[2:,1:-1]-gray[:-2,1:-1]-gray[1:-1,2:]-gray[1:-1,:-2]
  if lap.std()<2:return dict(result,error_code='image_quality')
+ if shadow is not None:result["shadow"]=shadow(im)
  features={}
  def run(name):
   m=models[name];c=cfg[name]
@@ -117,11 +118,18 @@ def predict(raw,cfg,models,trace=None):
 
 if __name__=='__main__':
  cfg,models=load()
+ shadow=None
+ if (root/'supervised_lock.json').is_file():
+  try:
+   from supervised_shadow import optional
+   shadow=optional(models['clip'])
+  except Exception:
+   pass
  print(json.dumps({'ready':True,'devices':{n:m.device for n,m in models.items()}}),flush=True)
  for line in sys.stdin:
   try:
    raw=Path(json.loads(line)).read_bytes()
-   response=predict(raw,cfg,models)
+   response=predict(raw,cfg,models,shadow=shadow)
   except Exception:
    response=dict(status='unavailable',raw_score=None,review_required=True,suggested_category=None)
   print(json.dumps(response,allow_nan=False),flush=True)

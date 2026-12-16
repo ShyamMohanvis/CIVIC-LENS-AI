@@ -60,3 +60,10 @@
 !publisher_diagnostic.json
 !oracle_diagnostic.json
 !DETECTOR_RESULTS.md
+!SUPERVISED.md
+!supervised_data.json
+!supervised_expanded.json
+!supervised_lock.json
+!supervised_results.json
+!supervised_regression.json
+!.gitattributes

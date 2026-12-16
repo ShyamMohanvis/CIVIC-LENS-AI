@@ -1,0 +1,6 @@
+# Preserve the bytes bound by the local checkpoint and review digests.
+supervised_model.py -text whitespace=cr-at-eol
+supervised_data.json text eol=crlf
+supervised_expanded.json text eol=crlf
+supervised_lock.json text eol=lf
+pending17.json text eol=crlf
