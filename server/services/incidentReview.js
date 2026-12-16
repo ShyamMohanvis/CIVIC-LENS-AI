@@ -5,10 +5,10 @@ const Complaint = require('../models/Complaint');
 // Review hints only. Matching an asset cannot establish incident identity.
 const concepts = new Map();
 for (const group of [
-    ['light','streetlight','lamp','lamppost','बत्ती'],
-    ['damage','broken','damaged','collapsed','cracked','टूटा'],
-    ['leak','leaking','leakage','burst','रिसाव'],
-    ['trash','rubbish','garbage','waste','कचरा'],
+    ['light','streetlight','streetlamp','lighting','lamp','lamppost','बत्ती'],
+    ['damage','faulty','malfunctioning','broken','damaged','collapsed','cracked','टूटा'],
+    ['leak','leaking','leakage','burst','leaks','ruptured','रिसाव'],
+    ['trash','litter','refuse','rubbish','garbage','waste','कचरा'],
     ['manhole','sewer','मैनहोल'], ['water','पानी'], ['pothole','गड्ढा'],
     ['railing','railings','guardrail'], ['open','uncovered','missing']
 ]) for (const word of group) concepts.set(word,group[0]);
@@ -16,6 +16,11 @@ for (const group of [
 function terms(text) {
     const words=String(text||'').normalize('NFC').toLowerCase().replace(/street[ -]+light/g,'streetlight')
         .match(/[\p{L}\p{M}\p{N}]+/gu)||[];
+    // Interpret outages only in a lighting context. Never infer an incident
+    // from a shared asset number or a matching address alone.
+    if(words.some(t=>concepts.get(t)==='light') && words.includes('out')) {
+        words[words.indexOf('out')]='faulty';
+    }
     return new Set(words.filter(t=>!['the','is','a','at','on','of','and','near'].includes(t))
         .map(t=>concepts.get(t)||t));
 }
@@ -41,9 +46,11 @@ function compare(a,b) {
     const meters=calculateDistance(a,b);
     const hours=Math.abs(a.time-b.time)/3600000;
     const left=terms(a.text),right=terms(b.text);
-    const conflict=[...left,...right].some(x=>['no','not','never','fixed','resolved','नहीं'].includes(x));
+    const conflict=[...left,...right].some(x=>['no','not','never','fixed','repaired','restored','resolved','different','another','again','recurring','दुबारा','नहीं'].includes(x));
     const numbers=set=>[...set].filter(x=>/\p{N}/u.test(x)).sort().join(',');
-    const shared=[...left].filter(x=>right.has(x)).length;
+    const common=[...left].filter(x=>right.has(x));
+    const shared=common.length;
+    if (shared<4 && !common.some(x=>['damage','trash','leak','open','pothole'].includes(x))) return null;
     const semantic=2*shared/Math.max(1,left.size+right.size);
     if(!a.hash || !b.hash || conflict || numbers(left)!==numbers(right) ||
        !(meters<=60 && hours<=168) || shared<2) return null;

@@ -376,7 +376,7 @@ export default function Admin() {
                                                             <p className="text-slate-500 text-sm mt-2">ID: {e._id}</p>
                                                         </div>
                                                         <div className="flex flex-col gap-2">
-                                                            {e.isNew && !isResolved && <Button size="sm" onClick={() => acknowledgeEmergency(e._id)}>✅ Acknowledge</Button>}
+                                                            {!isResolved && <Button size="sm" onClick={() => acknowledgeEmergency(e._id)}>{e.isNew ? 'Acknowledge' : 'Send new code'}</Button>}
                                                         </div>
                                                     </div>
                                                 </CardContent>

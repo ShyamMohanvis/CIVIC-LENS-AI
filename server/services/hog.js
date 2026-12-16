@@ -79,7 +79,10 @@ async function validateManual(file) {
     return {...manual(),status:'invalid_input',error_code:'invalid_photo'};
   }
 }
+const trialVision = require('./visionTrial');
 module.exports = file => {
+  if (trialVision.trial && file) return validateManual(file).then(result =>
+    result.status==='invalid_input' ? result : trialVision.predict(file));
   if (process.env.NODE_ENV!=='test' || process.env.HOG_DIAGNOSTIC!=='true') return validateManual(file);
   if (!file || waiting.length >= 8) return Promise.resolve(manual());
   return new Promise(resolve => {

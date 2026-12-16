@@ -167,6 +167,7 @@ const updateEmergencyStatus = async (req, res) => {
             return res.status(404).json({ success: false, error: 'Emergency not found' });
         }
 
+        if (status && !['pending','dispatched','on_site','resolved'].includes(status)) return res.sendStatus(422);
         const oldStatus = emergency.status;
 
         // Only update status if explicitly provided
@@ -191,7 +192,8 @@ const updateEmergencyStatus = async (req, res) => {
         if (verificationCode) {
             emergency.codeExpiresAt = new Date(Date.now()+5*60000);
             emergency.codeAttempts = 0;
-            emergency.verificationCode = String(require('node:crypto').randomInt(1000, 10000));
+            emergency.verificationCode = require('../services/emergencyCode').seal(emergency._id,
+                String(require('node:crypto').randomInt(1000, 10000)));
         }
         if (status === 'resolved' && emergency.verificationCode) {
             return res.status(409).json({error:'Verify the active code to resolve'});
@@ -229,6 +231,8 @@ const updateEmergencyStatus = async (req, res) => {
         }
         const result = emergency.toObject();
         delete result.verificationCode;
+        delete result.codeAttempts;
+        delete result.codeExpiresAt;
         res.status(200).json({success:true, data:result});
     } catch (error) {
         if(error.name==='VersionError') return res.status(409).json({error:'Refresh the emergency status'});
@@ -251,7 +255,7 @@ const verifyEmergencyOtp = async (req, res) => {
         const active = {_id:id, status:{$ne:'resolved'}, verificationCode:emergency.verificationCode,
             codeExpiresAt:{$gt:now},codeAttempts:{$lt:5}};
         if (!emergency.verificationCode || !(emergency.codeExpiresAt>now) || !(emergency.codeAttempts<5) ||
-            !['string','number'].includes(typeof otp) || String(otp)!==emergency.verificationCode) {
+            !['string','number'].includes(typeof otp) || String(otp)!==require('../services/emergencyCode').open(emergency._id,emergency.verificationCode)) {
             if (emergency.verificationCode) await EmergencyComplaint.updateOne(active,{$inc:{codeAttempts:1}});
             return res.status(400).json({success:false,error:'Invalid or expired OTP'});
         }

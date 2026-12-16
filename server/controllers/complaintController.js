@@ -53,20 +53,23 @@ exports.createComplaint = async (req, res) => {
             const mimeType = 'image/jpeg';
             imageUrl = `data:${mimeType};base64,${base64Image}`;
 
-            console.log('📸 Image uploaded & EXIF stripped:', req.file.originalname, `(${(base64Image.length / 1024).toFixed(2)} KB)`);
+            console.log('📸 Image uploaded & EXIF stripped:', `(${(base64Image.length / 1024).toFixed(2)} KB)`);
 
             // Clean up temp file
             try { fs.unlinkSync(req.file.path); } catch (e) { console.warn('Could not delete temp file', e.message); }
         }
 
         const autoDetectedCategory = advisory.suggested_category;
+        if (advisory.experimental && !categoryOverride) {
+            return res.status(422).json({error:'Confirm a category before submitting.'});
+        }
         const finalCategory = categoryOverride || autoDetectedCategory || 'other';
         const classificationSource = categoryOverride || !autoDetectedCategory ? 'manual' : 'ai_vision';
         const classificationConfidence = advisory.raw_score;
         const requiresManualReview = true;
         const classificationMetadata = {rule:advisory.model_id,reason:advisory.error_code || advisory.status,
             checkpoint:advisory.checkpoint_sha256, timestamp:new Date()};
-        const userOverrideCategory = !!categoryOverride;
+        const userOverrideCategory = !!categoryOverride && categoryOverride !== autoDetectedCategory;
 
         console.log(`🎯 Final Category: ${finalCategory}`);
         console.log(`   ├─ Source: ${classificationSource}`);
@@ -313,9 +316,11 @@ exports.getComplaints = async (req, res) => {
 exports.updateComplaintStatus = async (req, res) => {
     try {
         const { id } = req.params;
-        const { status, resolutionImage, evidenceMetadata, actor = 'admin', actorRole = 'admin' } = req.body;
+        const { status, resolutionImage, evidenceMetadata } = req.body;
+        const actor=String(req.user._id);
+        const actorRole=req.user.role==='MUNICIPAL_OPERATOR'?'engineer':'admin';
 
-        const complaint = await Complaint.findById(id);
+        const complaint = await Complaint.findOne({_id:id,...reviewScope(req.user)});
         if (!complaint) {
             return res.status(404).json({ success: false, error: 'Complaint not found' });
         }
@@ -534,6 +539,7 @@ function reviewScope(user) {
     if (user.jurisdiction?.ulbCode) return {'jurisdiction.ulbCode':user.jurisdiction.ulbCode};
     return {_id:null};
 }
+exports.reviewScope = reviewScope;
 exports.getHumanReviewQueue = async (req, res) => {
     try {
         const complaints = await Complaint.find({ ...reviewScope(req.user), requiresManualReview: true, status: 'pending' })

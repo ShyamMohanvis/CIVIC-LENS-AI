@@ -133,6 +133,7 @@ app.get('/health', (req, res) => {
   if (mongoose.connection.readyState !== 1) res.status(503);
   res.json({
     status: mongoose.connection.readyState === 1 ? 'healthy' : 'unavailable',
+    visionTrial: require('./services/visionTrial').status(),
     version: 'Gen-6.0',
     security: 'Hardened (Phase B)',
     features: [
@@ -221,9 +222,11 @@ io.on('connection', (socket) => {
           }
           if (row.verificationCode && row.codeExpiresAt>new Date() && row.codeAttempts<5 &&
               lastExpiry!==+row.codeExpiresAt) {
+            const code=require('./services/emergencyCode').open(row._id,row.verificationCode);
+            if (!code) return;
             lastExpiry=+row.codeExpiresAt;
             socket.emit('EMERGENCY_ACKNOWLEDGED',{emergencyId:sos,expiresAt:row.codeExpiresAt,
-                verificationCode:row.verificationCode,timestamp:new Date()});
+                verificationCode:code,timestamp:new Date()});
           }
         } catch { /* Retry transient database failures at the next interval. */ }
         finally {busy=false;}

@@ -104,10 +104,10 @@ const UserSchema = new mongoose.Schema({
 });
 
 // Indexes for performance
-UserSchema.index({ employeeId: 1 });
+
 UserSchema.index({ role: 1, 'jurisdiction.ulbCode': 1 });
 UserSchema.index({ 'jurisdiction.state': 1 });
-UserSchema.index({ isActive: 1 });
+
 
 // Hash password before saving — bcrypt cost ≥ 12 per §12.2
 UserSchema.pre('save', async function () {

@@ -14,13 +14,20 @@ import {
 import axios from "axios";
 import Navbar from "@/components/Navbar";
 
-async function classifyImage(file) {
+const trial = import.meta.env.VITE_CIVIC_TRIAL === 'true';
+async function classifyImage(file,signal) {
     const data = new FormData();
     data.append('image',file);
-    const {data: result} = await axios.post('/api/complaints/classify',data);
-    const suggested = result.status === 'ok' && result.suggested_category === 'pothole';
-    return suggested ? 'Possible pothole' : 'Select a category manually';
-
+    if (trial) {
+        const deadline=Date.now()+7500;
+        while (Date.now()<deadline) {
+            const {data:status}=await axios.get('/health',{signal,timeout:1800});
+            if(status.visionTrial!=='warming') break;
+            await new Promise(resolve=>setTimeout(resolve,500));
+        }
+    }
+    const {data: result} = await axios.post('/api/complaints/classify',data,{signal,timeout:10000});
+    return result;
 }
 
 export default function RegisterComplaint() {
@@ -39,6 +46,8 @@ export default function RegisterComplaint() {
     const [aiAnalysis, setAiAnalysis] = useState(null);
     const [isLocating, setIsLocating] = useState(false);
     const retry = useRef(null);
+    const analysis = useRef(null);
+    useEffect(() => () => analysis.current?.abort(), []);
     const {user} = useAuth();
     const [submitting, setSubmitting] = useState(false);
     const [submittedData, setSubmittedData] = useState(null);
@@ -60,26 +69,39 @@ export default function RegisterComplaint() {
         const selectedFile = e.target.files[0];
         if (!selectedFile) return;
 
+        analysis.current?.abort();
+        const task = new AbortController();
+        analysis.current = task;
         setFile(selectedFile);
-        
-        // Image preview
-        const reader = new FileReader();
-        reader.onloadend = () => {
-            setImage(reader.result);
-        };
-        reader.readAsDataURL(selectedFile);
-        
-        // Trigger AI Analysis instantly for Step 1
+        setSelectedCategory('');
         setIsAnalyzing(true);
         setAiAnalysis(null);
-        
+        setImage(null);
+        const reader = new FileReader();
+        reader.onloadend = () => { if (!task.signal.aborted) setImage(reader.result); };
+        reader.readAsDataURL(selectedFile);
         try {
-            setAiAnalysis({display: await classifyImage(selectedFile)});
-        } catch {
-            setAiAnalysis({display: "Select a category manually"});
+            const result = await classifyImage(selectedFile,task.signal);
+            if (task.signal.aborted) return;
+            const match = trial && result.experimental && result.status==='ok'
+                ? categories.find(c => c.value===result.suggested_category) : null;
+            if (match) setSelectedCategory(match.value);
+            setAiAnalysis({
+                suggestion: match?.value,
+                display: match ? 'Suggested: '+match.label :
+                    result.error_code==='warming' ? 'Model warming up. Select manually or try the photo again.' :
+                    'Select a category manually'
+            });
+        } catch (error) {
+            if (!task.signal.aborted) {
+                if(error.response?.status===422) {
+                    setFile(null);
+                    setAiAnalysis({display:'Choose a valid JPEG, PNG or WebP under 5 MB.'});
+                } else setAiAnalysis({display:'Select a category manually'});
+            }
+        } finally {
+            if (!task.signal.aborted) setIsAnalyzing(false);
         }
-        setSelectedCategory("");
-        setIsAnalyzing(false);
     };
 
     const fetchLocation = () => {
@@ -144,6 +166,9 @@ export default function RegisterComplaint() {
         }
     };
 
+    useEffect(() => {
+        window.scrollTo({top:0,behavior:'instant'});
+    }, [step]);
     const nextStep = () => setStep(s => Math.min(4, s + 1));
     const prevStep = () => setStep(s => Math.max(1, s - 1));
 
@@ -155,10 +180,10 @@ export default function RegisterComplaint() {
     ];
 
     return (
-        <div className="flex-1 flex flex-col bg-slate-50">
+        <div className="flex-1 min-w-0 flex flex-col bg-slate-50 overflow-x-clip">
             
             {/* Header / Stepper Container */}
-            <div className="pt-8 pb-8 bg-white border-b shadow-sm sticky top-0 z-30">
+            <div className="py-3 sm:py-8 bg-white border-b shadow-sm sm:sticky sm:top-0 z-30">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6">
                     <div className="register-header text-teal-700">
                         <Link to="/" className="hover:text-teal-900 transition flex items-center gap-1">
@@ -181,7 +206,7 @@ export default function RegisterComplaint() {
                             const Icon = s.icon;
                             
                             return (
-                                <div key={s.id} className="flex flex-col items-center gap-2 bg-white px-4">
+                                <div key={s.id} className="flex flex-col items-center gap-2 bg-white min-w-0 px-1 sm:px-4">
                                     <div className={`w-10 h-10 rounded-full flex items-center justify-center border-2 transition-colors duration-300 ${isActive ? 'border-teal-600 bg-teal-50 text-teal-700' : isPast ? 'border-teal-500 bg-teal-500 text-white' : 'border-slate-200 bg-white text-slate-400'}`}>
                                         {isPast ? <Check className="w-5 h-5" /> : <Icon className="w-5 h-5" />}
                                     </div>
@@ -196,14 +221,14 @@ export default function RegisterComplaint() {
             </div>
 
             {/* Main Wizard Area */}
-            <main className="register-complaint-container flex flex-col">
+            <main className="register-complaint-container min-w-0 flex flex-col overflow-x-clip">
                 
                 {/* STEP 1: PHOTO */}
                 {step === 1 && (
                     <div className="space-y-6 animate-in slide-in-from-right-8 duration-300">
                         <div className="text-center space-y-2 mb-8">
                             <h2 className="text-2xl font-bold text-slate-800">Capture the Issue</h2>
-                            <p className="text-slate-500">Upload a clear photo and select the category manually.</p>
+                            <p className="text-slate-500">{trial ? 'Upload a photo for a suggestion. Confirm or change it before submitting.' : 'Upload a clear photo and select the category manually.'}</p>
                         </div>
 
                         {!image ? (
@@ -226,7 +251,7 @@ export default function RegisterComplaint() {
                                 <div className="photo-preview group shadow-lg border border-slate-200 bg-slate-100">
                                     <img src={image} alt="Preview" className="w-full h-full object-contain" />
                                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-                                        <Button variant="secondary" onClick={() => { setImage(null); setFile(null); setAiAnalysis(null); }} className="shadow-lg">
+                                        <Button variant="secondary" onClick={() => { analysis.current?.abort(); setIsAnalyzing(false); setImage(null); setFile(null); setSelectedCategory(''); setAiAnalysis(null); if(fileInputRef.current) fileInputRef.current.value=''; }} className="shadow-lg">
                                             <Camera className="mr-2 h-4 w-4" /> Retake Photo
                                         </Button>
                                     </div>
@@ -240,7 +265,7 @@ export default function RegisterComplaint() {
                                     <Card className="bg-slate-50 border-dashed border-2 animate-pulse mt-6">
                                         <CardContent className="p-6 flex flex-col items-center justify-center text-slate-500 space-y-4">
                                             <Loader2 className="w-8 h-8 animate-spin text-teal-500" />
-                                            <p className="font-medium text-sm">AI Engine analyzing visual data...</p>
+                                            <p className="font-medium text-sm">{trial ? 'Checking photo for a category…' : 'Checking photo…'}</p>
                                         </CardContent>
                                     </Card>
                                 ) : aiAnalysis ? (
@@ -250,7 +275,7 @@ export default function RegisterComplaint() {
                                                 <Sparkles className="w-6 h-6" />
                                             </div>
                                             <div>
-                                                <p className="text-xs font-semibold uppercase tracking-wider text-teal-600 mb-1">Experimental suggestion</p>
+                                                <p className="text-xs font-semibold uppercase tracking-wider text-teal-600 mb-1">{aiAnalysis.suggestion ? 'Experimental suggestion' : 'Manual review'}</p>
                                                 <h4 className="detection-issue text-slate-800">{aiAnalysis.display || "Issue Detected"}</h4>
                                             </div>
                                         </div>
@@ -363,6 +388,9 @@ export default function RegisterComplaint() {
                                         ))}
                                     </SelectContent>
                                 </Select>
+                                {aiAnalysis?.suggestion && <p className="text-sm text-teal-800" role="status">
+                                    {selectedCategory===aiAnalysis.suggestion ? 'AI suggestion selected. Check it or choose another category.' : 'Your selection replaces the suggestion.'}
+                                </p>}
                             </div>
 
                             <div className="space-y-3">
@@ -480,7 +508,7 @@ export default function RegisterComplaint() {
                                     onClick={nextStep} 
                                     size="lg"
                                     disabled={
-                                        (step === 1 && (!image || isAnalyzing)) || 
+                                        (step === 1 && (!image || !file || isAnalyzing)) ||
                                         (step === 2 && !location) || (step === 3 && !selectedCategory)
                                     }
                                     className="px-10 bg-teal-600 hover:bg-teal-700 shadow-md transition-all text-base min-w-[140px]"

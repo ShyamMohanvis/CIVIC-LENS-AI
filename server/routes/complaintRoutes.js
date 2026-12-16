@@ -90,9 +90,14 @@ router.post('/:id/resolve',
     authenticate,
     authorize('MUNICIPAL_OPERATOR', 'MUNICIPAL_ADMIN', 'STATE_ADMIN'),
     upload.single('evidenceImage'),
+    (req,res,next) => {
+        const file=req.file?.path;
+        if(file) res.once('close',()=>require('fs').promises.unlink(file).catch(()=>{}));
+        next();
+    },
     async (req, res) => {
         try {
-            const complaint = await Complaint.findById(req.params.id);
+            const complaint = await Complaint.findOne({_id:req.params.id,...complaintController.reviewScope(req.user)});
             if (!complaint) {
                 return res.status(404).json({ success: false, error: 'Complaint not found.' });
             }
