@@ -1,0 +1,170 @@
+{
+  "selected_examples": [
+    [
+      "open_manhole",
+      200,
+      181.3,
+      {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9102c81dcbee326001d9f9cc1c318af2f1b7403b801b724dc52f04c0f87d218e",
+        "suggested_category": "open_manhole",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    ],
+    [
+      null,
+      200,
+      112.1,
+      {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9102c81dcbee326001d9f9cc1c318af2f1b7403b801b724dc52f04c0f87d218e",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    ],
+    [
+      "water",
+      200,
+      121.0,
+      {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9102c81dcbee326001d9f9cc1c318af2f1b7403b801b724dc52f04c0f87d218e",
+        "suggested_category": "water",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    ],
+    [
+      "infrastructure",
+      200,
+      106.3,
+      {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9102c81dcbee326001d9f9cc1c318af2f1b7403b801b724dc52f04c0f87d218e",
+        "suggested_category": "infrastructure",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    ],
+    [
+      "pothole",
+      200,
+      132.6,
+      {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9102c81dcbee326001d9f9cc1c318af2f1b7403b801b724dc52f04c0f87d218e",
+        "suggested_category": "pothole",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    ],
+    [
+      "electricity",
+      200,
+      169.3,
+      {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9102c81dcbee326001d9f9cc1c318af2f1b7403b801b724dc52f04c0f87d218e",
+        "suggested_category": "electricity",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    ],
+    [
+      "garbage",
+      200,
+      153.0,
+      {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9102c81dcbee326001d9f9cc1c318af2f1b7403b801b724dc52f04c0f87d218e",
+        "suggested_category": "garbage",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    ]
+  ],
+  "burst": [
+    [
+      200,
+      90.9,
+      {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9102c81dcbee326001d9f9cc1c318af2f1b7403b801b724dc52f04c0f87d218e",
+        "suggested_category": "pothole",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    ],
+    [
+      200,
+      82.2,
+      {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9102c81dcbee326001d9f9cc1c318af2f1b7403b801b724dc52f04c0f87d218e",
+        "suggested_category": "pothole",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    ],
+    [
+      200,
+      88.8,
+      {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9102c81dcbee326001d9f9cc1c318af2f1b7403b801b724dc52f04c0f87d218e",
+        "suggested_category": "pothole",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    ],
+    [
+      200,
+      116.7,
+      {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9102c81dcbee326001d9f9cc1c318af2f1b7403b801b724dc52f04c0f87d218e",
+        "suggested_category": "pothole",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    ],
+    [
+      200,
+      84.2,
+      {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9102c81dcbee326001d9f9cc1c318af2f1b7403b801b724dc52f04c0f87d218e",
+        "suggested_category": "pothole",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    ]
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "clip": {
+    "model": "clip",
+    "expanded": true,
+    "alpha": 0.6,
+    "offset": [
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      0.0
+    ],
+    "floor": 0.19,
+    "margin": 0.02,
+    "text_sha": "94ab694b32c1e266af639235604a06d192eda0d606a510d2e8bfa8427d753e65",
+    "checkpoint": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+    "approved": false
+  },
+  "mobile": {
+    "model": "mobile",
+    "expanded": true,
+    "alpha": 0.6,
+    "offset": [
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      0.0
+    ],
+    "floor": 0.24,
+    "margin": 0.012,
+    "text_sha": "255c8f8084d956daa897d4d7c38c459b0a5f391cc7c509c7303a9d37c605ea4c",
+    "checkpoint": "809b408eff74f8058843e86a1f92967097d42ba782450e85b8f4867b7f0ca0b7",
+    "approved": false
+  },
+  "policy": "confirm_uncertain_top_only",
+  "approved": false,
+  "probes": {
+    "lamp": "26c7a745d274e85903a7bda3541638f19b567bd94a8d5b46b680b4f41065203f",
+    "neg": "b5c08fc202bd9e9497082db51c759e097dcf7a66667e1493835648b180fb2096"
+  }
+}

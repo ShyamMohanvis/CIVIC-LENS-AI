@@ -1,0 +1,268 @@
+[
+  {
+    "id": "n2",
+    "split": "val",
+    "ms": 212.6,
+    "provisional": "open_manhole",
+    "decision": "open_manhole"
+  },
+  {
+    "id": "n34",
+    "split": "val",
+    "ms": 237.9,
+    "provisional": "broken_streetlight",
+    "decision": "abstain"
+  },
+  {
+    "id": "n53",
+    "split": "val",
+    "ms": 214.9,
+    "provisional": "unknown",
+    "decision": "unknown"
+  },
+  {
+    "id": "n57",
+    "split": "val",
+    "ms": 200.6,
+    "provisional": "unknown",
+    "decision": "unknown"
+  },
+  {
+    "id": "n69",
+    "split": "val",
+    "ms": 173.6,
+    "provisional": "unknown",
+    "decision": "unknown"
+  },
+  {
+    "id": "n72",
+    "split": "val",
+    "ms": 55.8,
+    "provisional": "damaged_infrastructure",
+    "decision": "damaged_infrastructure"
+  },
+  {
+    "id": "n109",
+    "split": "val",
+    "ms": 173.2,
+    "provisional": "unknown",
+    "decision": "unknown"
+  },
+  {
+    "id": "n134",
+    "split": "val",
+    "ms": 221.6,
+    "provisional": "water_leakage",
+    "decision": "water_leakage"
+  },
+  {
+    "id": "x11",
+    "split": "val",
+    "ms": 229.2,
+    "provisional": "garbage_accumulation",
+    "decision": "garbage_accumulation"
+  },
+  {
+    "id": "x25",
+    "split": "val",
+    "ms": 219.4,
+    "provisional": "garbage_accumulation",
+    "decision": "garbage_accumulation"
+  },
+  {
+    "id": "x29",
+    "split": "val",
+    "ms": 156.3,
+    "provisional": "unknown",
+    "decision": "unknown"
+  },
+  {
+    "id": "x42",
+    "split": "val",
+    "ms": 201.3,
+    "provisional": "pothole",
+    "decision": "pothole"
+  },
+  {
+    "id": "x95",
+    "split": "val",
+    "ms": 218.2,
+    "provisional": "unknown",
+    "decision": "abstain"
+  },
+  {
+    "id": "x117",
+    "split": "val",
+    "ms": 177.0,
+    "provisional": "unknown",
+    "decision": "unknown"
+  },
+  {
+    "id": "x150",
+    "split": "val",
+    "ms": 210.9,
+    "provisional": "garbage_accumulation",
+    "decision": "garbage_accumulation"
+  },
+  {
+    "id": "x159",
+    "split": "val",
+    "ms": 158.8,
+    "provisional": "garbage_accumulation",
+    "decision": "garbage_accumulation"
+  },
+  {
+    "id": "x193",
+    "split": "val",
+    "ms": 120.5,
+    "provisional": "unknown",
+    "decision": "unknown"
+  },
+  {
+    "id": "v5-3",
+    "split": "val",
+    "ms": 146.3,
+    "provisional": "broken_streetlight",
+    "decision": "abstain"
+  },
+  {
+    "id": "v5-45",
+    "split": "val",
+    "ms": 150.0,
+    "provisional": "damaged_infrastructure",
+    "decision": "damaged_infrastructure"
+  },
+  {
+    "id": "v5-79",
+    "split": "val",
+    "ms": 154.0,
+    "provisional": "unknown",
+    "decision": "abstain"
+  },
+  {
+    "id": "v5-83",
+    "split": "val",
+    "ms": 137.5,
+    "provisional": "unknown",
+    "decision": "unknown"
+  },
+  {
+    "id": "v5-88",
+    "split": "val",
+    "ms": 140.6,
+    "provisional": "unknown",
+    "decision": "unknown"
+  },
+  {
+    "id": "v5-91",
+    "split": "val",
+    "ms": 147.7,
+    "provisional": "unknown",
+    "decision": "unknown"
+  },
+  {
+    "id": "v5-103",
+    "split": "val",
+    "ms": 113.6,
+    "provisional": "unknown",
+    "decision": "unknown"
+  },
+  {
+    "id": "v5-112",
+    "split": "val",
+    "ms": 144.0,
+    "provisional": "unknown",
+    "decision": "unknown"
+  },
+  {
+    "id": "v5-114",
+    "split": "val",
+    "ms": 132.0,
+    "provisional": "unknown",
+    "decision": "unknown"
+  },
+  {
+    "id": "v5-152",
+    "split": "val",
+    "ms": 207.8,
+    "provisional": "garbage_accumulation",
+    "decision": "garbage_accumulation"
+  },
+  {
+    "id": "v5-184",
+    "split": "val",
+    "ms": 156.4,
+    "provisional": "unknown",
+    "decision": "unknown"
+  },
+  {
+    "id": "v5-208",
+    "split": "val",
+    "ms": 143.7,
+    "provisional": "unknown",
+    "decision": "unknown"
+  },
+  {
+    "id": "v5-270",
+    "split": "val",
+    "ms": 182.0,
+    "provisional": "unknown",
+    "decision": "unknown"
+  },
+  {
+    "id": "v5-294",
+    "split": "val",
+    "ms": 181.9,
+    "provisional": "unknown",
+    "decision": "unknown"
+  },
+  {
+    "id": "v6-29",
+    "split": "challenge",
+    "ms": 233.4,
+    "provisional": "damaged_infrastructure",
+    "decision": "damaged_infrastructure"
+  },
+  {
+    "id": "v6-49",
+    "split": "challenge",
+    "ms": 153.0,
+    "provisional": "unknown",
+    "decision": "unknown"
+  },
+  {
+    "id": "v6-55",
+    "split": "challenge",
+    "ms": 200.7,
+    "provisional": "water_leakage",
+    "decision": "unknown"
+  },
+  {
+    "id": "v6-99",
+    "split": "challenge",
+    "ms": 222.0,
+    "provisional": "unknown",
+    "decision": "abstain"
+  },
+  {
+    "id": "v6-102",
+    "split": "challenge",
+    "ms": 124.7,
+    "provisional": "unknown",
+    "decision": "unknown"
+  },
+  {
+    "id": "v6-110",
+    "split": "challenge",
+    "ms": 108.5,
+    "provisional": "unknown",
+    "decision": "unknown"
+  },
+  {
+    "id": "v6-111",
+    "split": "challenge",
+    "ms": 115.6,
+    "provisional": "unknown",
+    "decision": "unknown"
+  }
+]
