@@ -1,3 +1,4 @@
+const {publish}=require('../services/liveEvents');
 const EmergencyComplaint = require('../models/EmergencyComplaint');
 const { assessEmergencyRisk } = require('../services/riskAssessmentService');
 const { logAction } = require('../services/auditLoggingService');
@@ -13,11 +14,16 @@ const createEmergencyComplaint = async (req, res) => {
 
         // Handle Image Upload
         if (req.file) {
-            const imageBuffer = fs.readFileSync(req.file.path);
-            const base64Image = imageBuffer.toString('base64');
-            const mimeType = req.file.mimetype;
-            imageUrl = `data:${mimeType};base64,${base64Image}`;
-            fs.unlinkSync(req.file.path);
+            try {
+                const imageBuffer=await require('sharp')(req.file.path,{limitInputPixels:35000000})
+                    .rotate().resize(1920,1920,{fit:'inside',withoutEnlargement:true})
+                    .jpeg({quality:82}).toBuffer();
+                imageUrl='data:image/jpeg;base64,'+imageBuffer.toString('base64');
+            } catch {
+                return res.status(422).json({error:'Invalid image. Retry without a photo.'});
+            } finally {
+                await fs.promises.unlink(req.file.path).catch(()=>{});
+            }
         }
 
         // Map emergency type to category
@@ -89,14 +95,14 @@ const createEmergencyComplaint = async (req, res) => {
             };
 
             // Emit to main emergency alerts room
-            global.io.to('emergency_alerts').emit('NEW_SOS_ALERT', alertPayload);
-            global.io.to('public_emergencies').emit('NEW_SOS_ALERT', {
+            publish('STAFF_ALERT', alertPayload);
+            publish('PUBLIC_ALERT', {
                 ...alertPayload,location:{coordinates:emergency.location.coordinates.map(v=>Number(v.toFixed(2)))}
             });
 
             // Emit to dedicated emergency namespace
             if (global.emergencyNamespace) {
-                global.emergencyNamespace.emit('NEW_SOS', alertPayload);
+                publish('NEW_SOS', alertPayload);
             }
 
             console.log(`🚨 REAL-TIME ALERT SENT: ${emergency._id} | Severity: ${riskAssessment.severity}`);
@@ -208,7 +214,7 @@ const updateEmergencyStatus = async (req, res) => {
 
             // 📡 BROADCAST STATUS UPDATE to all connected clients (for Track page live updates)
             if (global.io) {
-                global.io.to('emergency_alerts').to('public_emergencies').emit('EMERGENCY_STATUS_UPDATE', {
+                publish('EMERGENCY_STATUS_UPDATE', {
                     emergencyId: id,
                     status: status,
                     oldStatus: oldStatus,
@@ -219,7 +225,7 @@ const updateEmergencyStatus = async (req, res) => {
         }
 
         if (verificationCode && global.io) {
-            global.io.to('emergency_alerts').emit('emergency_acknowledged', {emergencyId:id});
+            publish('emergency_acknowledged', {emergencyId:id});
         }
         const result = emergency.toObject();
         delete result.verificationCode;
@@ -258,8 +264,8 @@ const verifyEmergencyOtp = async (req, res) => {
         console.log(`✅ Emergency RESOLVED via OTP: ${id}`);
 
         if (global.io) {
-            global.io.to('public_emergencies').emit('EMERGENCY_STATUS_UPDATE',{emergencyId:id,status:'resolved'});
-            global.io.to('emergency_alerts').emit('EMERGENCY_RESOLVED', {
+            publish('EMERGENCY_STATUS_UPDATE',{emergencyId:id,status:'resolved'});
+            publish('EMERGENCY_RESOLVED', {
                 emergencyId: id,
                 resolvedAt: new Date()
             });

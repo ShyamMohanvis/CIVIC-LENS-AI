@@ -1,3 +1,4 @@
+const {publish}=require('../services/liveEvents');
 const Complaint = require('../models/Complaint');
 // Removed: unused aiService import (was never called)
 const cloudinary = require('cloudinary').v2;
@@ -207,7 +208,7 @@ exports.createComplaint = async (req, res) => {
         // Broadcast to real-time clients
         if (global.io) {
             console.log('📡 Broadcasting NEW_COMPLAINT event');
-            global.io.emit('NEW_COMPLAINT', publicEvent(newComplaint));
+            publish('NEW_COMPLAINT', publicEvent(newComplaint));
         }
 
         console.log(`✅ Complaint created: ${newComplaint._id}`);
@@ -579,7 +580,7 @@ exports.submitHumanReview = async (req, res) => {
         await complaint.save();
         
         if (req.app.get('io') || global.io) {
-            (req.app.get('io') || global.io).emit('COMPLAINT_UPDATED', publicEvent(complaint));
+            publish('COMPLAINT_UPDATED', publicEvent(complaint));
         }
 
         res.status(200).json({ success: true, data: complaint });

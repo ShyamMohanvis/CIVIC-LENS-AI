@@ -79,6 +79,8 @@ const connectDB = async () => {
   try {
     await mongoose.connect(uri, { serverSelectionTimeoutMS: 15000 });
     await require('./services/submissionGuards').initializeGuards();
+    await require('./services/rateWindows').initialize();
+    await require('./services/liveEvents').initialize(io);
     console.log('MongoDB connected');
   } catch (err) {
     console.error('MongoDB startup failed', err.name, err.code);
@@ -180,8 +182,11 @@ io.on('connection', (socket) => {
   socket.on('subscribe_public_emergencies', () => socket.join('public_emergencies'));
   // Subscribe to emergency alerts (Admin only)
   socket.on('subscribe_emergency_alerts', token => {
-    staffAction(token, () => socket.join('emergency_alerts'));
-    console.log('🚨 Admin subscribed to emergency alerts');
+    staffAction(token, () => {
+      socket.staffToken=token;
+      socket.join('emergency_alerts');
+    });
+
   });
 
   // Only the HTTP status endpoint may issue codes. The receipt has its own JWT audience.
@@ -239,17 +244,17 @@ io.on('connection', (socket) => {
   };
   socket.on('acknowledge_emergency', (emergencyId, token) => {
     if (typeof emergencyId !== 'string') return;
-    staffAction(token, () => io.to('emergency_alerts').emit('emergency_acknowledged', {emergencyId}));
+    staffAction(token, () => require('./services/liveEvents').publish('emergency_acknowledged', {emergencyId}));
   });
   socket.on('START_SOS_TIMER', (data, token) => {
     if (typeof data?.emergencyId !== 'string' || typeof data.status !== 'string') return;
-    staffAction(token, () => io.emit('START_SOS_TIMER', {
+    staffAction(token, () => require('./services/liveEvents').publish('START_SOS_TIMER', {
       emergencyId:data.emergencyId, status:data.status, timestamp:new Date()
     }));
   });
   socket.on('ESCALATE_EMERGENCY', data => {
     if (typeof data?.emergencyId !== 'string' || !socket.rooms.has('reporter:' + data.emergencyId)) return;
-    io.to('emergency_alerts').emit('EMERGENCY_ESCALATED',{emergencyId:data.emergencyId,timestamp:new Date()});
+    require('./services/liveEvents').publish('EMERGENCY_ESCALATED',{emergencyId:data.emergencyId,timestamp:new Date()});
   });
 
   socket.on('disconnect', () => {
@@ -263,7 +268,10 @@ emergencyNamespace.use((socket,next) => {
   const token=socket.handshake.auth?.token;
   const request={headers:{authorization:'Bearer '+(typeof token==='string'?token:'')}};
   require('./middleware/authMiddleware').optionalAuth(request,null,()=>{
-    if (['MUNICIPAL_OPERATOR','MUNICIPAL_ADMIN','STATE_ADMIN'].includes(request.user?.role)) return next();
+    if (['MUNICIPAL_OPERATOR','MUNICIPAL_ADMIN','STATE_ADMIN'].includes(request.user?.role)) {
+      socket.staffToken=token;
+      return next();
+    }
     next(new Error('Staff sign-in required'));
   });
 });

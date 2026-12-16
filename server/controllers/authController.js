@@ -55,7 +55,6 @@ exports.register = async (req, res) => {
 
         const token = generateToken(user);
 
-        console.log(`✅ Citizen registered: ${employeeId}`);
 
         res.status(201).json({
             success: true,
@@ -169,7 +168,6 @@ exports.login = async (req, res) => {
         user.loginCount = (user.loginCount || 0) + 1;
         await user.save();
 
-        console.log(`✅ User logged in: ${user.employeeId} (${user.role})`);
 
         res.status(200).json({
             success: true,
@@ -310,7 +308,6 @@ exports.createStaffUser = async (req, res) => {
 
         await user.save();
 
-        console.log(`✅ New staff user created: ${employeeId} - ${role} by ${req.user.employeeId}`);
 
         res.status(201).json({
             success: true,

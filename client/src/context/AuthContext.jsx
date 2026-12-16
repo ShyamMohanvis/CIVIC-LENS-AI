@@ -61,7 +61,7 @@ export const AuthProvider = ({ children }) => {
 
     const login = async (employeeId, password, proof) => {
         try {
-            console.log('Attempting login with:', employeeId);
+
             const response = proof ? await axios.post('/api/auth/mfa/verify',proof) : await axios.post('/api/auth/login', { employeeId, password });
             if(response.data.mfaRequired)return response.data;
             if(response.data.refreshToken)localStorage.setItem('refresh',response.data.refreshToken);

@@ -198,14 +198,15 @@ const optionalAuth = async (req, res, next) => {
                 req.token = decoded;
             }
         } catch (err) {
-            // Invalid token, but continue anyway
+            // Public reads can continue with the public projection.
             req.user = null;
         }
 
+        if (!req.user && res && req.method!=='GET') return res.status(401).json({error:'Sign in again'});
         next();
     } catch (error) {
-        console.error('Optional auth error:', error);
         req.user = null;
+        if (res && req.method!=='GET') return res.status(503).json({error:'Authentication unavailable'});
         next();
     }
 };

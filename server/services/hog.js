@@ -64,7 +64,23 @@ function dispatch() {
     });
   }
 }
+// Retain the historical binary adapter for isolated evaluation only.
+async function validateManual(file) {
+  if (!file) return manual();
+  try {
+    const {size} = await require('node:fs/promises').stat(file);
+    if (size > 5*1024*1024) throw Error('size');
+    const image = require('sharp')(file,{limitInputPixels:35000000,failOn:'error'});
+    const meta = await image.metadata();
+    if (!['jpeg','png','webp'].includes(meta.format) || meta.pages>1) throw Error('format');
+    await image.resize(32,32,{fit:'inside'}).raw().toBuffer();
+    return {...manual(),error_code:'manual_selection'};
+  } catch {
+    return {...manual(),status:'invalid_input',error_code:'invalid_photo'};
+  }
+}
 module.exports = file => {
+  if (process.env.NODE_ENV!=='test' || process.env.HOG_DIAGNOSTIC!=='true') return validateManual(file);
   if (!file || waiting.length >= 8) return Promise.resolve(manual());
   return new Promise(resolve => {
     const job = {file, resolve};

@@ -23,6 +23,11 @@ router.get('/', optionalAuth, emergencyController.getEmergencyComplaints);
 router.post('/',
     sosLimiter,
     upload.single('image'),
+    (req,res,next)=>{
+        const path=req.file?.path;
+        if(path) res.once('close',()=>require('fs').promises.unlink(path).catch(()=>{}));
+        next();
+    },
     validate(schemas.createEmergency),
     emergencyController.createEmergencyComplaint
 );

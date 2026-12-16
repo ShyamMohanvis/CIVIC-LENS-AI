@@ -1,3 +1,5 @@
+import { pendingSubmission, completeSubmission } from '../submissionRetry';
+import { useAuth } from '../context/AuthContext';
 import { API_ORIGIN } from '@/apiOrigin';
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -37,6 +39,7 @@ export default function RegisterComplaint() {
     const [aiAnalysis, setAiAnalysis] = useState(null);
     const [isLocating, setIsLocating] = useState(false);
     const retry = useRef(null);
+    const {user} = useAuth();
     const [submitting, setSubmitting] = useState(false);
     const [submittedData, setSubmittedData] = useState(null);
     
@@ -109,9 +112,11 @@ export default function RegisterComplaint() {
 
         try {
             // A transport retry of this same form must replay the original response.
-            const signature = JSON.stringify([description, selectedCategory, location]);
-            if (retry.current?.file !== file || retry.current?.signature !== signature) {
-                retry.current = { file, signature, key: crypto.randomUUID ? crypto.randomUUID() : Date.now().toString() };
+            const fields=[...formData.entries()].filter(([k])=>k!=='image');
+            const owner=user?._id || user?.id || user?.employeeId || 'guest';
+            const signature=JSON.stringify([owner,fields]);
+            if (retry.current?.file!==file || retry.current?.signature!==signature) {
+                retry.current={file,signature,...await pendingSubmission(file,fields,owner)};
             }
             const idempotencyKey = retry.current.key;
             const res = await axios.post(API_ORIGIN + '/api/complaints', formData, {
@@ -122,6 +127,8 @@ export default function RegisterComplaint() {
             });
 
             if (res.data.success) {
+                completeSubmission(retry.current);
+                retry.current=null;
                 setSubmittedData({
                     id: res.data.data._id.substring(0, 8).toUpperCase(),
                     department: res.data.data.department || "General Administration"
@@ -196,7 +203,7 @@ export default function RegisterComplaint() {
                     <div className="space-y-6 animate-in slide-in-from-right-8 duration-300">
                         <div className="text-center space-y-2 mb-8">
                             <h2 className="text-2xl font-bold text-slate-800">Capture the Issue</h2>
-                            <p className="text-slate-500">Experimental pothole check only. Select the category manually.</p>
+                            <p className="text-slate-500">Upload a clear photo and select the category manually.</p>
                         </div>
 
                         {!image ? (

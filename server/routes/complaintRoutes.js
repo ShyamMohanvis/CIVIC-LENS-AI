@@ -34,7 +34,6 @@ router.post('/classify', optionalAuth, upload.single('image'), async (req,res)=>
 // Rate-limited (10/day), Idempotency-Key required (FR-16-A), DTO validated (VULN-006)
 router.post('/',
     optionalAuth,
-    complaintSubmitLimiter,
     upload.single('image'),
     (req, res, next) => {
         const path = req.file?.path;
@@ -43,6 +42,7 @@ router.post('/',
     },
     validate(schemas.createComplaint),
     requireIdempotencyKey,
+    complaintSubmitLimiter,
     complaintController.createComplaint
 );
 
