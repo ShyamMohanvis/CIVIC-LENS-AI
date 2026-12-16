@@ -1,0 +1,1493 @@
+{
+  "before": {
+    "http": 200,
+    "reason": "uncertain",
+    "suggestion": null
+  },
+  "score_order": [
+    "pothole",
+    "garbage",
+    "electricity",
+    "water",
+    "open_manhole",
+    "infrastructure",
+    "unknown"
+  ],
+  "replay": {
+    "id": "user",
+    "sha256": "4f9e324496c63eef7ff1b24bf5b36b526bb62b3ad5adf8ac02e687e622566aa8",
+    "suggestion": "electricity",
+    "reason": null,
+    "trace": {
+      "size": [
+        551,
+        362
+      ],
+      "mean": 222.42881944444446,
+      "std": 39.47874244708804,
+      "clip": {
+        "scores": [
+          0.1745566427707672,
+          0.21149209141731262,
+          0.30214327573776245,
+          0.21456047892570496,
+          0.20002801716327667,
+          0.22484815120697021,
+          0.28661370277404785
+        ],
+        "gap": 0.0155295729637146,
+        "decision": 7
+      },
+      "mobile": {
+        "scores": [
+          0.1244191825389862,
+          0.12048117071390152,
+          0.2785247564315796,
+          0.16268253326416016,
+          0.13793867826461792,
+          0.1725650131702423,
+          0.27864816784858704
+        ],
+        "gap": 0.0001234114170074463,
+        "decision": 6
+      },
+      "signal_margin": -0.024944454431533813,
+      "full_left_right": [
+        {
+          "damage": 0.33766764402389526,
+          "intact": 0.31903624534606934,
+          "lamp": 0.3145752549171448,
+          "other": 0.289855420589447
+        },
+        {
+          "damage": 0.3348357081413269,
+          "intact": 0.29849347472190857,
+          "lamp": 0.308658242225647,
+          "other": 0.2786150574684143
+        },
+        {
+          "damage": 0.3230070173740387,
+          "intact": 0.31047675013542175,
+          "lamp": 0.32466885447502136,
+          "other": 0.30692848563194275
+        }
+      ]
+    }
+  },
+  "browser": [
+    {
+      "kind": "user",
+      "sha256": "4f9e324496c63eef7ff1b24bf5b36b526bb62b3ad5adf8ac02e687e622566aa8",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Suggested: Streetlight Issue",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": "electricity",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    },
+    {
+      "kind": "damage",
+      "index": 1,
+      "source": "https://www.flickr.com/photos/27298961@N00/8138641383",
+      "creator": "Marianne O'Leary",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "19f483319b0fae1d219439daaff685659a2f1b9bc3195cd912658f3e5f64ef3e",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Suggested: Streetlight Issue",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": "electricity",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    },
+    {
+      "kind": "damage",
+      "index": 2,
+      "source": "https://www.flickr.com/photos/42391519@N02/5986370793",
+      "creator": "momentcaptured1",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "1530ea4a48d2860f499cd4cb569de1d7cee8ed155599a5653f94e5f7b58a6f2e",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Suggested: Streetlight Issue",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": "electricity",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    },
+    {
+      "kind": "intact",
+      "index": 22,
+      "source": "https://www.flickr.com/photos/49694447@N00/5491772232",
+      "creator": "Kumaravel",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "9f5f7ecf63a847944ff564fc58f62f21a89668b13039cbfe503453e617d1f51d",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "intact",
+      "index": 23,
+      "source": "https://www.flickr.com/photos/7941044@N06/9419154294",
+      "creator": "jenny downing",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "eac0dca755d96619a8dae75a8bdfb9e440bb68d5a5a00b5a107b0a17665e1e57",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "intact",
+      "index": 24,
+      "source": "https://www.flickr.com/photos/31598591@N03/3937150845",
+      "creator": "mustetahra",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "fa59efe742554ee43899610c322816ac723eeb46ac3afa5522b8faf35c93a770",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "intact",
+      "index": 25,
+      "source": "https://www.flickr.com/photos/28442317@N06/2652536994",
+      "creator": "Sheffield Tiger",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "a7b68862e9d973767d2eaa36c06bf6fb796f0e7c59386b9027e296e5e6d1dd61",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "intact",
+      "index": 26,
+      "source": "https://www.flickr.com/photos/72821066@N04/15912655021",
+      "creator": "Travels with Kathleen",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "1527779ba1830b43a39290e00bc6b63e4003be9d6ce07e3d86e50b690fab216e",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "intact",
+      "index": 29,
+      "source": "https://www.flickr.com/photos/7941044@N06/4056478386",
+      "creator": "jenny downing",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "dba894aee00381ec88aeb39e7fd028363d397ec9885ed1104978fe19c13998f2",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "uncertain"
+      }
+    },
+    {
+      "kind": "intact",
+      "index": 32,
+      "source": "https://www.flickr.com/photos/7941044@N06/7793586314",
+      "creator": "jenny downing",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "7ce77504ed9e38dc8db0b79ecd4e819b2b56edd78975e4c501c62bf4bb6132a3",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "other",
+      "index": 14,
+      "source": "https://www.flickr.com/photos/82947612@N00/369811716",
+      "creator": "bixentro",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "41a1307035dabec8f640491f144eb63d9da028e302f505baad47bc6080f65d65",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "uncertain"
+      }
+    },
+    {
+      "kind": "other",
+      "index": 15,
+      "source": "https://www.flickr.com/photos/61098690@N00/4491299041",
+      "creator": "Digital Sextant",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "503b10a1cf8c40c7e4d83562a37bc29cb8e3fc1267b9084cfc1f6385b1aa55c0",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "other",
+      "index": 33,
+      "source": "https://www.flickr.com/photos/31917220@N07/7247538048",
+      "creator": "lydia_shiningbrightly",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "a6bd1e429412c0d0ee64fe616c5150bcecf607a55a65e044e6bc49f26fe3585c",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "other",
+      "index": 43,
+      "source": "https://www.flickr.com/photos/22799676@N03/8264445359",
+      "creator": "Peter Alfred Hess",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "e747191854a30a768ef49b1ccdd867c98054ddbf963f0c6afe19ab096c6fb054",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "uncertain"
+      }
+    },
+    {
+      "kind": "other",
+      "index": 44,
+      "source": "https://www.flickr.com/photos/15527198@N00/7926010024",
+      "creator": "Noise 'n Kisses",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "8c0114c723d8f9febd099132d02e85940c32e57ac4db814036f7d3c27b0147d5",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "other",
+      "index": 47,
+      "source": "https://www.flickr.com/photos/8489692@N03/6919352910",
+      "creator": "katerha",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "1d43ee71a295342e7c6b94d1a41da011bfdc3d4f2cc280aa9b147acb1b21438a",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "uncertain"
+      }
+    },
+    {
+      "kind": "fresh",
+      "index": 48,
+      "source": "https://www.flickr.com/photos/64379474@N00/2788591239",
+      "creator": "Tilemahos Efthimiadis",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "9d194a08ce127643a671d6cac2537c86524c9cdb6d6282de87d882b75c825a55",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "fresh",
+      "index": 50,
+      "source": "https://www.flickr.com/photos/60174743@N02/14411447439",
+      "creator": "dr-scott",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "55e3fe4cf0c1c8bab47e2d5ad4e30fb782a9376f62e26619b099c88fdfeb5f91",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "fresh",
+      "index": 52,
+      "source": "https://www.flickr.com/photos/13684545@N00/722634166",
+      "creator": "DDFic",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "51af2be30d45fd56905345446db07434ba00050b807c0a8c7c9c154fbfc44dcf",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "uncertain"
+      }
+    },
+    {
+      "kind": "fresh",
+      "index": 57,
+      "source": "https://www.flickr.com/photos/40422902@N00/2168839676",
+      "creator": "skyseeker",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "836865f8affac16501b22bad353e49746f17070246518828f168415264b7769a",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "fresh",
+      "index": 60,
+      "source": "https://www.flickr.com/photos/32889716@N04/5568549954",
+      "creator": "motiqua",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "1f878a28d6f8a630a26d5791d73e165f0b05cdb22a4f829acfa9f70acac3873b",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "ambiguous",
+      "index": 0,
+      "source": "https://www.flickr.com/photos/33917831@N00/309000505",
+      "creator": "Orin Zebest",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "641e889b6bea4ab377dc7eb53b146c2298519fcc34fdbba623fefb210599330a",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "uncertain"
+      }
+    },
+    {
+      "kind": "archive",
+      "index": 2,
+      "sha256": "6c92432c864e95ca4c2e055e08db5be7758c0a9c7acc8c6f255bbea52364858d",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Suggested: Streetlight Issue",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": "electricity",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    },
+    {
+      "kind": "archive",
+      "index": 3,
+      "sha256": "2e8ba11e31b512888e3850b5e4b8a4b58dd680ff173f4fbcfba0b3bc76baccf0",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Suggested: Streetlight Issue",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": "electricity",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    },
+    {
+      "kind": "archive",
+      "index": 7,
+      "sha256": "27e7a44ec2e12930e9dd9049bfa15ec378b7d374d4b85a7327e35df7eab813cc",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "uncertain"
+      }
+    },
+    {
+      "kind": "archive",
+      "index": 22,
+      "sha256": "b50b5e2516107bb779abb745929a9f86367f3e3c050b30d4003b82f5fb2f6342",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Suggested: Streetlight Issue",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": "electricity",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    },
+    {
+      "kind": "archive",
+      "index": 23,
+      "sha256": "fbd362bc614c19e372e3f1e96023afcf75fe7a43094be606b261bca3560ab48a",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Suggested: Streetlight Issue",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": "electricity",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    },
+    {
+      "kind": "archive",
+      "index": 25,
+      "sha256": "a08f119472b094044b8205d69611a8da24585e7141659e25c08585469008652f",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "archive",
+      "index": 26,
+      "sha256": "60b00a2932821d0ed9167f388c9e93f50d1e1d90384c07bcbd1e7b27e86f8fed",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "archive",
+      "index": 27,
+      "sha256": "24dcc97b34d20a995b6c2802865319a1d18d1132110317857c7f3227e41b0fa7",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Suggested: Streetlight Issue",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": "electricity",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    },
+    {
+      "kind": "archive",
+      "index": 28,
+      "sha256": "c3a7baaecbea468f99893f5035b5f1a314e2547cfeac63a72348b1603ccfd46d",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Suggested: Streetlight Issue",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": "electricity",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    },
+    {
+      "kind": "archive",
+      "index": 29,
+      "sha256": "4cc5fa289dfadc36abfb28621b23e6671d1bc7cce4a1fee3454d8bee779462fc",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Suggested: Streetlight Issue",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": "electricity",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    },
+    {
+      "kind": "archive",
+      "index": 30,
+      "sha256": "cbf851a991e8eea436be6928260078ca5ce4b57c70971b0ed3225f1af3c276f9",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "uncertain"
+      }
+    },
+    {
+      "kind": "archive",
+      "index": 32,
+      "sha256": "9e272f2055d48bcac44aec96545245d02568a8de816e855a015d8effd6606f6e",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "archive",
+      "index": 33,
+      "sha256": "d63bb270bd941fe8f6af560863cbe6124ccdc40c205cd0c534e8d3840a8da134",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Suggested: Streetlight Issue",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": "electricity",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    },
+    {
+      "kind": "archive",
+      "index": 39,
+      "sha256": "1a69327bf978d71a1a1269815fac640834c6912cba562648ce61522ba0a204f7",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "archive",
+      "index": 40,
+      "sha256": "14c8618ba5a5bc4bab22a871e284042129bdff0d81dc69efbe293149e8287298",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "archive",
+      "index": 41,
+      "sha256": "a01e6abb620e168491ac6d20182872e6d0205e16ecca6730793c610ee36f20f9",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "9eb180fe8ce8b41b6941acfd33cb570b33357fdc5e9d4838318376caea750b35",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "uncertain"
+      }
+    }
+  ],
+  "initial_probe_browser": [
+    {
+      "kind": "user",
+      "sha256": "4f9e324496c63eef7ff1b24bf5b36b526bb62b3ad5adf8ac02e687e622566aa8",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Suggested: Streetlight Issue",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "eb5289074175460c02e372b7afd7582645b72228f3366401b66cd2f7b838c39b",
+        "suggested_category": "electricity",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    },
+    {
+      "kind": "damage",
+      "index": 1,
+      "source": "https://www.flickr.com/photos/27298961@N00/8138641383",
+      "creator": "Marianne O'Leary",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "19f483319b0fae1d219439daaff685659a2f1b9bc3195cd912658f3e5f64ef3e",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "eb5289074175460c02e372b7afd7582645b72228f3366401b66cd2f7b838c39b",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "uncertain"
+      }
+    },
+    {
+      "kind": "damage",
+      "index": 2,
+      "source": "https://www.flickr.com/photos/42391519@N02/5986370793",
+      "creator": "momentcaptured1",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "1530ea4a48d2860f499cd4cb569de1d7cee8ed155599a5653f94e5f7b58a6f2e",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "eb5289074175460c02e372b7afd7582645b72228f3366401b66cd2f7b838c39b",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "uncertain"
+      }
+    },
+    {
+      "kind": "intact",
+      "index": 22,
+      "source": "https://www.flickr.com/photos/49694447@N00/5491772232",
+      "creator": "Kumaravel",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "9f5f7ecf63a847944ff564fc58f62f21a89668b13039cbfe503453e617d1f51d",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "eb5289074175460c02e372b7afd7582645b72228f3366401b66cd2f7b838c39b",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "intact",
+      "index": 23,
+      "source": "https://www.flickr.com/photos/7941044@N06/9419154294",
+      "creator": "jenny downing",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "eac0dca755d96619a8dae75a8bdfb9e440bb68d5a5a00b5a107b0a17665e1e57",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "eb5289074175460c02e372b7afd7582645b72228f3366401b66cd2f7b838c39b",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "intact",
+      "index": 24,
+      "source": "https://www.flickr.com/photos/31598591@N03/3937150845",
+      "creator": "mustetahra",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "fa59efe742554ee43899610c322816ac723eeb46ac3afa5522b8faf35c93a770",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "eb5289074175460c02e372b7afd7582645b72228f3366401b66cd2f7b838c39b",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "intact",
+      "index": 25,
+      "source": "https://www.flickr.com/photos/28442317@N06/2652536994",
+      "creator": "Sheffield Tiger",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "a7b68862e9d973767d2eaa36c06bf6fb796f0e7c59386b9027e296e5e6d1dd61",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "eb5289074175460c02e372b7afd7582645b72228f3366401b66cd2f7b838c39b",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "intact",
+      "index": 26,
+      "source": "https://www.flickr.com/photos/72821066@N04/15912655021",
+      "creator": "Travels with Kathleen",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "1527779ba1830b43a39290e00bc6b63e4003be9d6ce07e3d86e50b690fab216e",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "eb5289074175460c02e372b7afd7582645b72228f3366401b66cd2f7b838c39b",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "intact",
+      "index": 29,
+      "source": "https://www.flickr.com/photos/7941044@N06/4056478386",
+      "creator": "jenny downing",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "dba894aee00381ec88aeb39e7fd028363d397ec9885ed1104978fe19c13998f2",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "eb5289074175460c02e372b7afd7582645b72228f3366401b66cd2f7b838c39b",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "uncertain"
+      }
+    },
+    {
+      "kind": "intact",
+      "index": 32,
+      "source": "https://www.flickr.com/photos/7941044@N06/7793586314",
+      "creator": "jenny downing",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "7ce77504ed9e38dc8db0b79ecd4e819b2b56edd78975e4c501c62bf4bb6132a3",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "eb5289074175460c02e372b7afd7582645b72228f3366401b66cd2f7b838c39b",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "other",
+      "index": 14,
+      "source": "https://www.flickr.com/photos/82947612@N00/369811716",
+      "creator": "bixentro",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "41a1307035dabec8f640491f144eb63d9da028e302f505baad47bc6080f65d65",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Suggested: Streetlight Issue",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "eb5289074175460c02e372b7afd7582645b72228f3366401b66cd2f7b838c39b",
+        "suggested_category": "electricity",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    },
+    {
+      "kind": "other",
+      "index": 15,
+      "source": "https://www.flickr.com/photos/61098690@N00/4491299041",
+      "creator": "Digital Sextant",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "503b10a1cf8c40c7e4d83562a37bc29cb8e3fc1267b9084cfc1f6385b1aa55c0",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "eb5289074175460c02e372b7afd7582645b72228f3366401b66cd2f7b838c39b",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "other",
+      "index": 33,
+      "source": "https://www.flickr.com/photos/31917220@N07/7247538048",
+      "creator": "lydia_shiningbrightly",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "a6bd1e429412c0d0ee64fe616c5150bcecf607a55a65e044e6bc49f26fe3585c",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "eb5289074175460c02e372b7afd7582645b72228f3366401b66cd2f7b838c39b",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "other",
+      "index": 43,
+      "source": "https://www.flickr.com/photos/22799676@N03/8264445359",
+      "creator": "Peter Alfred Hess",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "e747191854a30a768ef49b1ccdd867c98054ddbf963f0c6afe19ab096c6fb054",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Suggested: Streetlight Issue",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "eb5289074175460c02e372b7afd7582645b72228f3366401b66cd2f7b838c39b",
+        "suggested_category": "electricity",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    },
+    {
+      "kind": "other",
+      "index": 44,
+      "source": "https://www.flickr.com/photos/15527198@N00/7926010024",
+      "creator": "Noise 'n Kisses",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "8c0114c723d8f9febd099132d02e85940c32e57ac4db814036f7d3c27b0147d5",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "eb5289074175460c02e372b7afd7582645b72228f3366401b66cd2f7b838c39b",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "other",
+      "index": 47,
+      "source": "https://www.flickr.com/photos/8489692@N03/6919352910",
+      "creator": "katerha",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "1d43ee71a295342e7c6b94d1a41da011bfdc3d4f2cc280aa9b147acb1b21438a",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "eb5289074175460c02e372b7afd7582645b72228f3366401b66cd2f7b838c39b",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "uncertain"
+      }
+    },
+    {
+      "kind": "ambiguous",
+      "index": 0,
+      "source": "https://www.flickr.com/photos/33917831@N00/309000505",
+      "creator": "Orin Zebest",
+      "license": "https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "641e889b6bea4ab377dc7eb53b146c2298519fcc34fdbba623fefb210599330a",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Suggested: Streetlight Issue",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "eb5289074175460c02e372b7afd7582645b72228f3366401b66cd2f7b838c39b",
+        "suggested_category": "electricity",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    },
+    {
+      "kind": "archive",
+      "index": 2,
+      "sha256": "6c92432c864e95ca4c2e055e08db5be7758c0a9c7acc8c6f255bbea52364858d",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Suggested: Streetlight Issue",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "eb5289074175460c02e372b7afd7582645b72228f3366401b66cd2f7b838c39b",
+        "suggested_category": "electricity",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    },
+    {
+      "kind": "archive",
+      "index": 3,
+      "sha256": "2e8ba11e31b512888e3850b5e4b8a4b58dd680ff173f4fbcfba0b3bc76baccf0",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Suggested: Streetlight Issue",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "eb5289074175460c02e372b7afd7582645b72228f3366401b66cd2f7b838c39b",
+        "suggested_category": "electricity",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    },
+    {
+      "kind": "archive",
+      "index": 7,
+      "sha256": "27e7a44ec2e12930e9dd9049bfa15ec378b7d374d4b85a7327e35df7eab813cc",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "eb5289074175460c02e372b7afd7582645b72228f3366401b66cd2f7b838c39b",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "uncertain"
+      }
+    },
+    {
+      "kind": "archive",
+      "index": 22,
+      "sha256": "b50b5e2516107bb779abb745929a9f86367f3e3c050b30d4003b82f5fb2f6342",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Suggested: Streetlight Issue",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "eb5289074175460c02e372b7afd7582645b72228f3366401b66cd2f7b838c39b",
+        "suggested_category": "electricity",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    },
+    {
+      "kind": "archive",
+      "index": 23,
+      "sha256": "fbd362bc614c19e372e3f1e96023afcf75fe7a43094be606b261bca3560ab48a",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Suggested: Streetlight Issue",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "eb5289074175460c02e372b7afd7582645b72228f3366401b66cd2f7b838c39b",
+        "suggested_category": "electricity",
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true
+      }
+    },
+    {
+      "kind": "archive",
+      "index": 25,
+      "sha256": "a08f119472b094044b8205d69611a8da24585e7141659e25c08585469008652f",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "eb5289074175460c02e372b7afd7582645b72228f3366401b66cd2f7b838c39b",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    },
+    {
+      "kind": "archive",
+      "index": 26,
+      "sha256": "60b00a2932821d0ed9167f388c9e93f50d1e1d90384c07bcbd1e7b27e86f8fed",
+      "url": "http://127.0.0.1:5074/api/complaints/classify",
+      "display": "Select a category manually",
+      "response": {
+        "status": "ok",
+        "model_id": "clip-b32-mobileclip-s0-test",
+        "checkpoint_sha256": "eb5289074175460c02e372b7afd7582645b72228f3366401b66cd2f7b838c39b",
+        "suggested_category": null,
+        "raw_score": null,
+        "review_required": true,
+        "experimental": true,
+        "error_code": "unknown"
+      }
+    }
+  ],
+  "regression": [
+    {
+      "id": "n2",
+      "split": "val",
+      "ms": 73.7,
+      "provisional": "open_manhole",
+      "decision": "open_manhole"
+    },
+    {
+      "id": "n34",
+      "split": "val",
+      "ms": 43.4,
+      "provisional": "broken_streetlight",
+      "decision": "abstain"
+    },
+    {
+      "id": "n53",
+      "split": "val",
+      "ms": 48.2,
+      "provisional": "unknown",
+      "decision": "unknown"
+    },
+    {
+      "id": "n57",
+      "split": "val",
+      "ms": 44.0,
+      "provisional": "unknown",
+      "decision": "unknown"
+    },
+    {
+      "id": "n69",
+      "split": "val",
+      "ms": 61.6,
+      "provisional": "unknown",
+      "decision": "unknown"
+    },
+    {
+      "id": "n72",
+      "split": "val",
+      "ms": 52.0,
+      "provisional": "damaged_infrastructure",
+      "decision": "damaged_infrastructure"
+    },
+    {
+      "id": "n109",
+      "split": "val",
+      "ms": 42.6,
+      "provisional": "unknown",
+      "decision": "unknown"
+    },
+    {
+      "id": "n134",
+      "split": "val",
+      "ms": 19.8,
+      "provisional": "water_leakage",
+      "decision": "water_leakage"
+    },
+    {
+      "id": "x11",
+      "split": "val",
+      "ms": 58.1,
+      "provisional": "garbage_accumulation",
+      "decision": "garbage_accumulation"
+    },
+    {
+      "id": "x25",
+      "split": "val",
+      "ms": 39.3,
+      "provisional": "garbage_accumulation",
+      "decision": "garbage_accumulation"
+    },
+    {
+      "id": "x29",
+      "split": "val",
+      "ms": 51.6,
+      "provisional": "unknown",
+      "decision": "unknown"
+    },
+    {
+      "id": "x42",
+      "split": "val",
+      "ms": 34.7,
+      "provisional": "pothole",
+      "decision": "pothole"
+    },
+    {
+      "id": "x95",
+      "split": "val",
+      "ms": 30.1,
+      "provisional": "unknown",
+      "decision": "abstain"
+    },
+    {
+      "id": "x117",
+      "split": "val",
+      "ms": 47.0,
+      "provisional": "unknown",
+      "decision": "unknown"
+    },
+    {
+      "id": "x150",
+      "split": "val",
+      "ms": 51.0,
+      "provisional": "garbage_accumulation",
+      "decision": "garbage_accumulation"
+    },
+    {
+      "id": "x159",
+      "split": "val",
+      "ms": 57.2,
+      "provisional": "garbage_accumulation",
+      "decision": "garbage_accumulation"
+    },
+    {
+      "id": "x193",
+      "split": "val",
+      "ms": 39.1,
+      "provisional": "unknown",
+      "decision": "unknown"
+    },
+    {
+      "id": "v5-3",
+      "split": "val",
+      "ms": 191.3,
+      "provisional": "broken_streetlight",
+      "decision": "abstain"
+    },
+    {
+      "id": "v5-45",
+      "split": "val",
+      "ms": 28.7,
+      "provisional": "damaged_infrastructure",
+      "decision": "damaged_infrastructure"
+    },
+    {
+      "id": "v5-79",
+      "split": "val",
+      "ms": 42.9,
+      "provisional": "unknown",
+      "decision": "abstain"
+    },
+    {
+      "id": "v5-83",
+      "split": "val",
+      "ms": 37.6,
+      "provisional": "unknown",
+      "decision": "unknown"
+    },
+    {
+      "id": "v5-88",
+      "split": "val",
+      "ms": 49.8,
+      "provisional": "unknown",
+      "decision": "unknown"
+    },
+    {
+      "id": "v5-91",
+      "split": "val",
+      "ms": 51.6,
+      "provisional": "unknown",
+      "decision": "unknown"
+    },
+    {
+      "id": "v5-103",
+      "split": "val",
+      "ms": 38.9,
+      "provisional": "unknown",
+      "decision": "unknown"
+    },
+    {
+      "id": "v5-112",
+      "split": "val",
+      "ms": 50.9,
+      "provisional": "unknown",
+      "decision": "unknown"
+    },
+    {
+      "id": "v5-114",
+      "split": "val",
+      "ms": 29.5,
+      "provisional": "unknown",
+      "decision": "unknown"
+    },
+    {
+      "id": "v5-152",
+      "split": "val",
+      "ms": 53.8,
+      "provisional": "garbage_accumulation",
+      "decision": "garbage_accumulation"
+    },
+    {
+      "id": "v5-184",
+      "split": "val",
+      "ms": 31.0,
+      "provisional": "unknown",
+      "decision": "unknown"
+    },
+    {
+      "id": "v5-208",
+      "split": "val",
+      "ms": 23.0,
+      "provisional": "unknown",
+      "decision": "unknown"
+    },
+    {
+      "id": "v5-270",
+      "split": "val",
+      "ms": 52.8,
+      "provisional": "unknown",
+      "decision": "unknown"
+    },
+    {
+      "id": "v5-294",
+      "split": "val",
+      "ms": 70.7,
+      "provisional": "unknown",
+      "decision": "unknown"
+    },
+    {
+      "id": "v6-29",
+      "split": "challenge",
+      "ms": 60.5,
+      "provisional": "damaged_infrastructure",
+      "decision": "damaged_infrastructure"
+    },
+    {
+      "id": "v6-49",
+      "split": "challenge",
+      "ms": 50.3,
+      "provisional": "unknown",
+      "decision": "unknown"
+    },
+    {
+      "id": "v6-55",
+      "split": "challenge",
+      "ms": 158.2,
+      "provisional": "water_leakage",
+      "decision": "unknown"
+    },
+    {
+      "id": "v6-99",
+      "split": "challenge",
+      "ms": 204.3,
+      "provisional": "unknown",
+      "decision": "abstain"
+    },
+    {
+      "id": "v6-102",
+      "split": "challenge",
+      "ms": 135.9,
+      "provisional": "unknown",
+      "decision": "unknown"
+    },
+    {
+      "id": "v6-110",
+      "split": "challenge",
+      "ms": 118.0,
+      "provisional": "unknown",
+      "decision": "unknown"
+    },
+    {
+      "id": "v6-111",
+      "split": "challenge",
+      "ms": 100.1,
+      "provisional": "unknown",
+      "decision": "unknown"
+    }
+  ]
+}

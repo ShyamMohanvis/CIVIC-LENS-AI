@@ -22,26 +22,73 @@ def load():
   path=root/(k+'.npy')
   if digest(path)!=cfg['probes'][k]:raise ValueError('prompt checksum')
   cfg['vectors'][i]=np.load(path,allow_pickle=False)
+ path=root/'context.npy'
+ if digest(path)!=cfg['probes']['context']:raise ValueError('fixture checksum')
+ cfg['fixture']=np.load(path,allow_pickle=False)
  return cfg,models
 
-def predict(raw,cfg,models):
+def fixture_check(im,model,vectors,trace):
+ # Retain both arm tips. Also require confirmation in a native-aspect detail.
+ full=ImageOps.pad(im,(336,336),color=im.resize((1,1)).getpixel((0,0)))
+ ends=[ImageOps.fit(im,(336,336),centering=(z,z)) for z in (0,1)]
+ z=model.encode([full,*ends])@vectors.T
+ if not np.isfinite(z).all():return False
+ damage=z[:,:5].max(1)
+ intact=z[:,5:10].max(1)
+ context=z[:,10:13].max(1)
+ distractor=z[:,13:24].max(1)
+ if trace is not None:
+  trace['full_left_right']=[dict(damage=float(d),intact=float(i),lamp=float(l),other=float(o))
+   for d,i,l,o in zip(damage,intact,context,distractor)]
+ evidence=(damage>=.30)&(damage-intact>=.015)&(context>=.27)&(context-distractor>=.02)
+ return bool(evidence[0] and np.any(evidence[1:] & (damage[1:]-intact[1:]>=.02)))
+
+def predict(raw,cfg,models,trace=None):
  result=dict(status='ok',model_id='clip-b32-mobileclip-s0-test',checkpoint_sha256=digest(root/'trial.json'),
   suggested_category=None,raw_score=None,review_required=True,experimental=True)
  try:im=prep(raw)
  except ValueError:return dict(result,error_code='image_quality')
+ features={}
  def run(name):
   m=models[name];c=cfg[name]
   x=m.encode([im])
+  features[name]=x
   s=scores(x,m.text,c['expanded'],c['alpha'])
   if name=='clip':s=supplement(s,x,cfg['vectors'])
   if not np.isfinite(s).all():raise ValueError('invalid scores')
   pred,gaps=decide(s,c)
-  return int(pred[0]),int((s-np.array(c['offset'])).argmax())
- a,top=run('clip')
+  adjusted=s[0]-np.array(c['offset'])
+  if trace is not None:
+   trace[name]=dict(scores=adjusted.tolist(),gap=float(gaps[0]),decision=int(pred[0]))
+  return int(pred[0]),int(adjusted.argmax()),adjusted
+ a,top,first=run('clip')
  if a==6:return dict(result,error_code='unknown')
- b,_=run('mobile')
+ b,_,second=run('mobile')
+ if top==2:
+  # Distinguish traffic signals and fallen trees from street lighting.
+  probes=cfg['fixture']
+  center=features['clip'][0]@probes.T
+  signal=center[18:24].max()-center[:13].max()
+  if trace is not None:trace['signal_margin']=float(signal)
+  if signal>=.015:return dict(result,error_code='uncertain')
+  if a==7 and b==7 and first[2]>=cfg['clip']['floor'] and center[24:28].max()>=.30:
+   full=ImageOps.pad(im,(336,336),color=im.resize((1,1)).getpixel((0,0)))
+   pair=np.stack([center,models['clip'].encode([full])[0]@probes.T])
+   storm=pair[:,24:28].max(1)
+   margin=storm-np.maximum(pair[:,28:].max(1),pair[:,5:24].max(1))
+   if trace is not None:trace['storm_margin']=margin.tolist()
+   if np.all((storm>=.30)&(margin>=.02)):
+    return dict(result,suggested_category=keys[2])
  if a==7:
-  if b!=top:return dict(result,error_code='uncertain')
+  if b!=top:
+   # Only resolve a margin abstention with streetlight ranked first.
+   # Never overrule another civic prediction or a confident rejection.
+   if (top==2 and b>=6 and first[2]>=cfg['clip']['floor']
+       and second[2]>=cfg['mobile']['floor']
+       and second.max()-second[2]<cfg['mobile']['margin']
+       and fixture_check(im,models['clip'],cfg['fixture'],trace)):
+    return dict(result,suggested_category=keys[2])
+   return dict(result,error_code='uncertain')
   a=b
  if b<6 and b!=a:return dict(result,error_code='disagreement')
  return dict(result,suggested_category=keys[a])
