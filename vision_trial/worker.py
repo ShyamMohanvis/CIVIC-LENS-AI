@@ -1,5 +1,6 @@
 """Local test worker. One request in flight, no images or paths in output."""
 from calibrate import decide
+import specialist
 from vision import *
 
 def load():
@@ -25,6 +26,11 @@ def load():
  path=root/'context.npy'
  if digest(path)!=cfg['probes']['context']:raise ValueError('fixture checksum')
  cfg['fixture']=np.load(path,allow_pickle=False)
+ for key in ('contrast','contrast_mobile','housing_clip','housing_mobile','flow_clip','flow_mobile','outdoor_clip','outdoor_mobile'):
+  path=root/(key+'.npy')
+  if digest(path)!=cfg['probes'][key]:raise ValueError('specialist checksum')
+  cfg[key]=np.load(path,allow_pickle=False)
+ cfg['paired']={'clip':cfg['contrast'],'mobile':cfg['contrast_mobile']}
  return cfg,models
 
 def fixture_check(im,model,vectors,trace):
@@ -48,6 +54,10 @@ def predict(raw,cfg,models,trace=None):
   suggested_category=None,raw_score=None,review_required=True,experimental=True)
  try:im=prep(raw)
  except ValueError:return dict(result,error_code='image_quality')
+ # Reject extreme loss of detail independently of semantic scores.
+ gray=np.asarray(im.convert('L').resize((256,256)),dtype=float)
+ lap=4*gray[1:-1,1:-1]-gray[2:,1:-1]-gray[:-2,1:-1]-gray[1:-1,2:]-gray[1:-1,:-2]
+ if lap.std()<2:return dict(result,error_code='image_quality')
  features={}
  def run(name):
   m=models[name];c=cfg[name]
@@ -62,9 +72,17 @@ def predict(raw,cfg,models,trace=None):
    trace[name]=dict(scores=adjusted.tolist(),gap=float(gaps[0]),decision=int(pred[0]))
   return int(pred[0]),int(adjusted.argmax()),adjusted
  a,top,first=run('clip')
- if a==6:return dict(result,error_code='unknown')
+ target=int(first[:6].argmax())
+ if a==6 and target not in (3,4,5):return dict(result,error_code='unknown')
  b,_,second=run('mobile')
+ def unresolved(reason):
+  if first[target]>=cfg['clip']['floor'] and (b>=6 or b==target or (target==2 and b==5)):
+   if specialist.resolve(im,features,cfg,models,target,trace,b):
+    return dict(result,suggested_category=keys[target])
+  return dict(result,error_code=reason)
+ if a==6:return unresolved('unknown')
  if top==2:
+  if b!=2 and specialist.utility(features,cfg):return dict(result,error_code='uncertain')
   # Distinguish traffic signals and fallen trees from street lighting.
   probes=cfg['fixture']
   center=features['clip'][0]@probes.T
@@ -88,7 +106,7 @@ def predict(raw,cfg,models,trace=None):
        and second.max()-second[2]<cfg['mobile']['margin']
        and fixture_check(im,models['clip'],cfg['fixture'],trace)):
     return dict(result,suggested_category=keys[2])
-   return dict(result,error_code='uncertain')
+   return unresolved('uncertain')
   a=b
  if b<6 and b!=a:return dict(result,error_code='disagreement')
  return dict(result,suggested_category=keys[a])

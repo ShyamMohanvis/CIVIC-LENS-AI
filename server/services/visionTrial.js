@@ -27,6 +27,7 @@ function start(){
     const s=instance={child,ready:false,job:null};
     function stop(){
         if(instance!==s)return;
+        cache.clear();
         instance=null;backoff=Date.now()+15000;
         clearTimeout(s.startup);
         child.kill();
@@ -65,19 +66,21 @@ function predict(file){
         queue.push(j);pump();
     });
 }
-if(trial)start();
+
 // Keep only a process-local digest and the validated suggestion. Avoid retrying
 // the same GPU pass at submission and coalesce concurrent identical uploads.
 const cache = new Map();
+if(trial)start();
 async function cached(file) {
     const bytes=await require('node:fs/promises').readFile(file);
     const id=require('node:crypto').createHash('sha256').update(bytes).digest('hex');
     const now=Date.now();
     for (const [key,row] of cache) if(row.until<=now) cache.delete(key);
+    if(!instance?.ready)return predict(file);
     if(cache.has(id))return cache.get(id).result;
     if(cache.size>=32)cache.delete(cache.keys().next().value);
     const result=predict(file).then(r=>{
-        if(r.status!=='ok')cache.delete(id);
+        if(r.status!=='ok' && cache.get(id)?.result===result)cache.delete(id);
         return r;
     });
     cache.set(id,{until:now+120000,result});

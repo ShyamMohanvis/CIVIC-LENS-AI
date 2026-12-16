@@ -1,0 +1,781 @@
+[
+  {
+    "case": 1,
+    "name": "Road pothole",
+    "id": "n96",
+    "expect": "pothole",
+    "inputs": [
+      {
+        "path": "..\\classifier_v3\\photos\\cd61ce63ba2c40440b1ac675cadfaff8e478eb9bb0d95585f720fa6a2238a542",
+        "sha256": "cd61ce63ba2c40440b1ac675cadfaff8e478eb9bb0d95585f720fa6a2238a542",
+        "source": "https://www.flickr.com/photos/48722259@N02/6988249013",
+        "creator": "TireZoo",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 1,
+    "name": "Road pothole",
+    "id": "x42",
+    "expect": "pothole",
+    "inputs": [
+      {
+        "path": "..\\classifier_v4\\photos\\48e14ac70af5147cbbcc1219844c55d955e4e41818b7c34edce8dd2c59bc4c34",
+        "sha256": "48e14ac70af5147cbbcc1219844c55d955e4e41818b7c34edce8dd2c59bc4c34",
+        "source": "https://www.flickr.com/photos/30098694@N02/4334374791",
+        "creator": "Spree2010",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 2,
+    "name": "Water-filled pothole",
+    "id": "x45",
+    "expect": "pothole",
+    "inputs": [
+      {
+        "path": "..\\classifier_v4\\photos\\8d59b06258eb85ced60f14d5ae6bcc3186b6def7d5e76be343b79fec76063f96",
+        "sha256": "8d59b06258eb85ced60f14d5ae6bcc3186b6def7d5e76be343b79fec76063f96",
+        "source": "https://www.flickr.com/photos/62518311@N00/3038436394",
+        "creator": "Daquella manera",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 2,
+    "name": "Water-filled pothole",
+    "id": "v5-140",
+    "expect": "pothole",
+    "inputs": [
+      {
+        "path": "..\\classifier_v5\\photos\\aee2d54165f56ad0e97846265076177af22551696fbf8b0a93c80cea51edd040",
+        "sha256": "aee2d54165f56ad0e97846265076177af22551696fbf8b0a93c80cea51edd040",
+        "source": "https://www.flickr.com/photos/39160147@N03/13955470893",
+        "creator": "JeepersMedia",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 3,
+    "name": "Patched road",
+    "id": "v5-207",
+    "expect": "-",
+    "inputs": [
+      {
+        "path": "..\\classifier_v5\\photos\\4ec1cfb9679d694d7fff55513d8d2be5c2218f34fb349b47971a1b8dc60a71e6",
+        "sha256": "4ec1cfb9679d694d7fff55513d8d2be5c2218f34fb349b47971a1b8dc60a71e6",
+        "source": "https://www.flickr.com/photos/23206546@N04/6292331515",
+        "creator": "Rusty Clark ~ 100K Photos",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 3,
+    "name": "Patched road",
+    "id": "c204",
+    "expect": "-",
+    "inputs": [
+      {
+        "path": "..\\classifier_v5\\photos\\daa27ab7dfbaa270ba16dd821be894463da9326b67302cf4995db72325727698",
+        "sha256": "daa27ab7dfbaa270ba16dd821be894463da9326b67302cf4995db72325727698",
+        "source": "https://www.flickr.com/photos/38041294@N05/14986103979",
+        "creator": "Decorative Concrete Kingdom",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 4,
+    "name": "Garbage accumulation",
+    "id": "x11",
+    "expect": "garbage",
+    "inputs": [
+      {
+        "path": "..\\classifier_v4\\photos\\45d23ee6401df6a4e46f88d299dde1442b04cd2d26442679a19af3ed3aa4a1e0",
+        "sha256": "45d23ee6401df6a4e46f88d299dde1442b04cd2d26442679a19af3ed3aa4a1e0",
+        "source": "https://www.flickr.com/photos/50169152@N06/19185316671",
+        "creator": "BLM Oregon & Washington",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 4,
+    "name": "Garbage accumulation",
+    "id": "x19",
+    "expect": "garbage",
+    "inputs": [
+      {
+        "path": "..\\classifier_v4\\photos\\898e165296f978bf79309f9eeb5c356e209aec77263cb050e41da06aad904d8c",
+        "sha256": "898e165296f978bf79309f9eeb5c356e209aec77263cb050e41da06aad904d8c",
+        "source": "https://www.flickr.com/photos/90525319@N07/23036632353",
+        "creator": "BLMIdaho",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 5,
+    "name": "Empty dustbin",
+    "id": "g32",
+    "expect": "-",
+    "inputs": [
+      {
+        "path": "photos\\e3bd52f0da2a8ed3f998e6833e363e1b0e67c071a4fe8720d74380c352f563b0",
+        "sha256": "e3bd52f0da2a8ed3f998e6833e363e1b0e67c071a4fe8720d74380c352f563b0",
+        "source": "https://www.flickr.com/photos/9250445@N02/6266766894",
+        "creator": "funcrush28",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 5,
+    "name": "Empty dustbin",
+    "id": "g117",
+    "expect": "-",
+    "inputs": [
+      {
+        "path": "photos\\4422068c2a4fca83186f555e166814cd20ffd77bc7958fda7176cae92e13b152",
+        "sha256": "4422068c2a4fca83186f555e166814cd20ffd77bc7958fda7176cae92e13b152",
+        "source": "https://www.flickr.com/photos/28712960@N00/1433663770",
+        "creator": "djprybyl",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 6,
+    "name": "Overflowing dustbin",
+    "id": "x5",
+    "expect": "garbage",
+    "inputs": [
+      {
+        "path": "..\\classifier_v4\\photos\\6dc4a16f52d98df19ccc9f17314f8617190f37d5e2ed0750363fb2b7b9a2c785",
+        "sha256": "6dc4a16f52d98df19ccc9f17314f8617190f37d5e2ed0750363fb2b7b9a2c785",
+        "source": "https://www.flickr.com/photos/39351850@N00/538674174",
+        "creator": "Chiara Marra",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 6,
+    "name": "Overflowing dustbin",
+    "id": "x87",
+    "expect": "garbage",
+    "inputs": [
+      {
+        "path": "..\\classifier_v4\\photos\\4a55ac509e45bcb13be2bf4e0c756b9732d7c7b621866733b5d4779f2084054d",
+        "sha256": "4a55ac509e45bcb13be2bf4e0c756b9732d7c7b621866733b5d4779f2084054d",
+        "source": "https://www.flickr.com/photos/36101697408@N01/441228090",
+        "creator": "Dano",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 7,
+    "name": "Hanging light fixture",
+    "id": "original",
+    "expect": "electricity",
+    "inputs": [
+      {
+        "path": "original.jpg",
+        "sha256": "4f9e324496c63eef7ff1b24bf5b36b526bb62b3ad5adf8ac02e687e622566aa8",
+        "source": null,
+        "creator": null,
+        "license": null
+      }
+    ]
+  },
+  {
+    "case": 7,
+    "name": "Hanging light fixture",
+    "id": "g70",
+    "expect": "electricity",
+    "inputs": [
+      {
+        "path": "photos\\9d25bfd2f80d113dda81f1a704ccf7e51362cb0787fba3faec9d40eee03d8077",
+        "sha256": "9d25bfd2f80d113dda81f1a704ccf7e51362cb0787fba3faec9d40eee03d8077",
+        "source": "https://www.flickr.com/photos/44124284226@N01/4211457279",
+        "creator": "mlinksva",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ]
+  },
+  {
+    "case": 8,
+    "name": "Broken light pole",
+    "id": "e0",
+    "expect": "electricity",
+    "inputs": [
+      {
+        "path": "..\\product_qa\\photos\\b50b5e2516107bb779abb745929a9f86367f3e3c050b30d4003b82f5fb2f6342",
+        "sha256": "b50b5e2516107bb779abb745929a9f86367f3e3c050b30d4003b82f5fb2f6342",
+        "source": "https://www.flickr.com/photos/11018968@N00/135954131",
+        "creator": "Editor B",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 8,
+    "name": "Broken light pole",
+    "id": "d7",
+    "expect": "electricity",
+    "inputs": [
+      {
+        "path": "..\\classifier_v6\\photos\\be5cdd56d38e21c92fd47dafe3264565cd772a922ccbdb2e34c434f3b6529654",
+        "sha256": "be5cdd56d38e21c92fd47dafe3264565cd772a922ccbdb2e34c434f3b6529654",
+        "source": "https://www.flickr.com/photos/59081381@N03/49674200866",
+        "creator": "w_lemay",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ]
+  },
+  {
+    "case": 9,
+    "name": "Intact light",
+    "id": "f25",
+    "expect": "-",
+    "inputs": [
+      {
+        "path": "photos\\a7b68862e9d973767d2eaa36c06bf6fb796f0e7c59386b9027e296e5e6d1dd61",
+        "sha256": "a7b68862e9d973767d2eaa36c06bf6fb796f0e7c59386b9027e296e5e6d1dd61",
+        "source": "https://www.flickr.com/photos/28442317@N06/2652536994",
+        "creator": "Sheffield Tiger",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 9,
+    "name": "Intact light",
+    "id": "e159",
+    "expect": "-",
+    "inputs": [
+      {
+        "path": "..\\product_qa\\photos\\60b00a2932821d0ed9167f388c9e93f50d1e1d90384c07bcbd1e7b27e86f8fed",
+        "sha256": "60b00a2932821d0ed9167f388c9e93f50d1e1d90384c07bcbd1e7b27e86f8fed",
+        "source": "https://www.flickr.com/photos/64097751@N00/4572181499",
+        "creator": "Dominic's pics",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 10,
+    "name": "Utility pole",
+    "id": "g96",
+    "expect": "-",
+    "inputs": [
+      {
+        "path": "photos\\6df7ad6762151932c54b0947b361aa224ccf18d19689ec729bd32cca93fff879",
+        "sha256": "6df7ad6762151932c54b0947b361aa224ccf18d19689ec729bd32cca93fff879",
+        "source": "https://www.flickr.com/photos/41506934@N03/3827212914",
+        "creator": "nayukim",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 10,
+    "name": "Utility pole",
+    "id": "c5",
+    "expect": "-",
+    "inputs": [
+      {
+        "path": "..\\classifier_v5\\photos\\d63bb270bd941fe8f6af560863cbe6124ccdc40c205cd0c534e8d3840a8da134",
+        "sha256": "d63bb270bd941fe8f6af560863cbe6124ccdc40c205cd0c534e8d3840a8da134",
+        "source": "https://www.flickr.com/photos/28208534@N07/8185675280",
+        "creator": "mikemol",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 11,
+    "name": "Broken leaking pipe",
+    "id": "g45",
+    "expect": "water",
+    "inputs": [
+      {
+        "path": "photos\\2ebdcecc585cfd0c8b6dce8142fa847360da657867ddfe2a4b109176a636c0d3",
+        "sha256": "2ebdcecc585cfd0c8b6dce8142fa847360da657867ddfe2a4b109176a636c0d3",
+        "source": "https://www.flickr.com/photos/110829077@N08/26345008250",
+        "creator": "Lars Schoebitz",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ]
+  },
+  {
+    "case": 11,
+    "name": "Broken leaking pipe",
+    "id": "d46",
+    "expect": "water",
+    "inputs": [
+      {
+        "path": "..\\classifier_v6\\photos\\f72db281164ac70fae3a69b401137ffb83919dd90d090e31a3fbe36b50a20f47",
+        "sha256": "f72db281164ac70fae3a69b401137ffb83919dd90d090e31a3fbe36b50a20f47",
+        "source": "https://www.flickr.com/photos/143925215@N04/37089543312",
+        "creator": "water.alternatives",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 11,
+    "name": "Broken leaking pipe",
+    "id": "a132",
+    "expect": "water",
+    "inputs": [
+      {
+        "path": "..\\classifier_v3\\photos\\1a347eb8844f9ccbc7c3127a3d367aae7d259a22467cd3721a95b584fc1382ce",
+        "sha256": "1a347eb8844f9ccbc7c3127a3d367aae7d259a22467cd3721a95b584fc1382ce",
+        "source": "https://www.flickr.com/photos/15376240@N00/3478651734",
+        "creator": "holisticmonkey",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 12,
+    "name": "Active water leakage",
+    "id": "n134",
+    "expect": "water",
+    "inputs": [
+      {
+        "path": "..\\classifier_v3\\photos\\5355ce301e1f09f8305edc26e03cf6259776172ad9d176256ba3a973b2d16098",
+        "sha256": "5355ce301e1f09f8305edc26e03cf6259776172ad9d176256ba3a973b2d16098",
+        "source": "https://www.flickr.com/photos/72092002@N00/6385512087",
+        "creator": "Magnus D",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 12,
+    "name": "Active water leakage",
+    "id": "v5-118",
+    "expect": "water",
+    "inputs": [
+      {
+        "path": "..\\classifier_v5\\photos\\7c6c7ed55b46c83808dddb256c81c13b6a64ad581090f6912116dc6d0d900c86",
+        "sha256": "7c6c7ed55b46c83808dddb256c81c13b6a64ad581090f6912116dc6d0d900c86",
+        "source": "https://www.flickr.com/photos/57307210@N00/37290090",
+        "creator": "ericrichardson",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 13,
+    "name": "Rainwater puddle",
+    "id": "v5-184",
+    "expect": "-",
+    "inputs": [
+      {
+        "path": "..\\classifier_v5\\photos\\3b850d912191de10c05ee0ee489323cd401edb7372039102117177fa4bade079",
+        "sha256": "3b850d912191de10c05ee0ee489323cd401edb7372039102117177fa4bade079",
+        "source": "https://www.flickr.com/photos/191211375@N03/50663022498",
+        "creator": "cosmicwindblown1",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ]
+  },
+  {
+    "case": 13,
+    "name": "Rainwater puddle",
+    "id": "v5-196",
+    "expect": "-",
+    "inputs": [
+      {
+        "path": "..\\classifier_v5\\photos\\b22184a7cbcc0672f5a70e4aef7b829789c50228ba58ad56a3e0ea31715e6d0a",
+        "sha256": "b22184a7cbcc0672f5a70e4aef7b829789c50228ba58ad56a3e0ea31715e6d0a",
+        "source": "https://www.flickr.com/photos/72859409@N07/19614854191",
+        "creator": "Jack Wallsten",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 14,
+    "name": "Uncovered manhole",
+    "id": "n1",
+    "expect": "open_manhole",
+    "inputs": [
+      {
+        "path": "..\\classifier_v3\\photos\\f66cecd882628725dd711ef090ed463136c845f0aee8d6ab50c4b3be12e699a8",
+        "sha256": "f66cecd882628725dd711ef090ed463136c845f0aee8d6ab50c4b3be12e699a8",
+        "source": "https://www.flickr.com/photos/53301297@N00/14300033203",
+        "creator": "pasa47",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 14,
+    "name": "Uncovered manhole",
+    "id": "n4",
+    "expect": "open_manhole",
+    "inputs": [
+      {
+        "path": "..\\classifier_v3\\photos\\30a5d319ca62b0e6b789fea45b0701b9bdcbb1b657d96524e7bcd90cd64d53b9",
+        "sha256": "30a5d319ca62b0e6b789fea45b0701b9bdcbb1b657d96524e7bcd90cd64d53b9",
+        "source": "https://www.flickr.com/photos/11018968@N00/48728796337",
+        "creator": "Editor B",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 15,
+    "name": "Closed manhole",
+    "id": "n55",
+    "expect": "-",
+    "inputs": [
+      {
+        "path": "..\\classifier_v3\\photos\\7dd19769c47f5674ef3cf6306bec430567f3784a097ae1e37b701d494bcaca74",
+        "sha256": "7dd19769c47f5674ef3cf6306bec430567f3784a097ae1e37b701d494bcaca74",
+        "source": "https://www.flickr.com/photos/92899351@N08/17689721733",
+        "creator": "Martin Cooper Ipswich",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 15,
+    "name": "Closed manhole",
+    "id": "n67",
+    "expect": "-",
+    "inputs": [
+      {
+        "path": "..\\classifier_v3\\photos\\4f77558416b09322211716baf5586f160d0ead38d0b248b6e9e4648206c59ee6",
+        "sha256": "4f77558416b09322211716baf5586f160d0ead38d0b248b6e9e4648206c59ee6",
+        "source": "https://www.flickr.com/photos/10058483@N00/1815005177",
+        "creator": "puroticorico",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 16,
+    "name": "Damaged steps",
+    "id": "g0",
+    "expect": "infrastructure",
+    "inputs": [
+      {
+        "path": "photos\\142b4230b69270d163f387ad50d6c50e71b3929c2ebf8320e44b0b813df4bb05",
+        "sha256": "142b4230b69270d163f387ad50d6c50e71b3929c2ebf8320e44b0b813df4bb05",
+        "source": "https://www.flickr.com/photos/32334994@N00/4887833375",
+        "creator": "lilivanili",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 16,
+    "name": "Damaged steps",
+    "id": "g1",
+    "expect": "infrastructure",
+    "inputs": [
+      {
+        "path": "photos\\673f61af95f04a51ccaf4edb750a04955ee2063f7c14d17964b43723e80ab70e",
+        "sha256": "673f61af95f04a51ccaf4edb750a04955ee2063f7c14d17964b43723e80ab70e",
+        "source": "https://www.flickr.com/photos/41216460@N00/6140653940",
+        "creator": "rileyroxx",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 17,
+    "name": "Collapsed wall",
+    "id": "n72",
+    "expect": "infrastructure",
+    "inputs": [
+      {
+        "path": "..\\classifier_v3\\photos\\52a9e016c17dd204f185929707c04da21a43873a5c2fd336cc1748eed0cb5982",
+        "sha256": "52a9e016c17dd204f185929707c04da21a43873a5c2fd336cc1748eed0cb5982",
+        "source": "https://www.flickr.com/photos/22650385@N03/2490857509",
+        "creator": "Grebnarts",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 17,
+    "name": "Collapsed wall",
+    "id": "n75",
+    "expect": "infrastructure",
+    "inputs": [
+      {
+        "path": "..\\classifier_v3\\photos\\20265fe28f9b6bb0495e7b88488ad0239b19bcd62c57247fa0408df149c985bf",
+        "sha256": "20265fe28f9b6bb0495e7b88488ad0239b19bcd62c57247fa0408df149c985bf",
+        "source": "https://www.flickr.com/photos/53301297@N00/8488078056",
+        "creator": "pasa47",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 18,
+    "name": "Intact structure",
+    "id": "v5-9",
+    "expect": "-",
+    "inputs": [
+      {
+        "path": "..\\classifier_v5\\photos\\02d865ddb50d6778351615a2db9a90040db45e1dcf430c97ff73a42ab205dc02",
+        "sha256": "02d865ddb50d6778351615a2db9a90040db45e1dcf430c97ff73a42ab205dc02",
+        "source": "https://www.flickr.com/photos/45776673@N04/21671263251",
+        "creator": "Steven Pisano",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 18,
+    "name": "Intact structure",
+    "id": "v6-14",
+    "expect": "-",
+    "inputs": [
+      {
+        "path": "..\\classifier_v6\\photos\\80be6d47d21c039b52e37516c5bc24ef78e78d6b271566b09b9a0588de993b5a",
+        "sha256": "80be6d47d21c039b52e37516c5bc24ef78e78d6b271566b09b9a0588de993b5a",
+        "source": "https://www.flickr.com/photos/28364885@N02/50142178481",
+        "creator": "OregonDOT",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 19,
+    "name": "Unrelated",
+    "id": "n7",
+    "expect": "-",
+    "inputs": [
+      {
+        "path": "..\\classifier_v3\\photos\\8dcb8b5678801f2db8a00669654bb2304e117ec54e1641dc25afd2651d33c5b8",
+        "sha256": "8dcb8b5678801f2db8a00669654bb2304e117ec54e1641dc25afd2651d33c5b8",
+        "source": "https://www.flickr.com/photos/43145783@N00/2423464715",
+        "creator": "foxypar4",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 19,
+    "name": "Unrelated",
+    "id": "x157",
+    "expect": "-",
+    "inputs": [
+      {
+        "path": "..\\classifier_v4\\photos\\6fcf1cc018fc851ab727ff47953959810e159f512a63f8c0ab9c79c02ba6b3f0",
+        "sha256": "6fcf1cc018fc851ab727ff47953959810e159f512a63f8c0ab9c79c02ba6b3f0",
+        "source": "https://www.flickr.com/photos/78428166@N00/8706583668",
+        "creator": "Tobyotter",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 20,
+    "name": "Corruption",
+    "id": "x12",
+    "expect": "reject",
+    "inputs": [
+      {
+        "path": "..\\classifier_v4\\photos\\cf3f6daed7ee8ae97cee85b4a29eba9b6904ad28047b3e3603914a4ec90ce9f6",
+        "sha256": "cf3f6daed7ee8ae97cee85b4a29eba9b6904ad28047b3e3603914a4ec90ce9f6",
+        "source": "https://www.flickr.com/photos/90384027@N00/6294565823",
+        "creator": "Gene Hunt",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 20,
+    "name": "Corruption",
+    "id": "n2",
+    "expect": "reject",
+    "inputs": [
+      {
+        "path": "..\\classifier_v3\\photos\\83fa510a93238a1a31b854f99a60f40971c102955de2c4934fd46bc6e090dbe5",
+        "sha256": "83fa510a93238a1a31b854f99a60f40971c102955de2c4934fd46bc6e090dbe5",
+        "source": "https://www.flickr.com/photos/32557421@N03/5666279436",
+        "creator": "itdp",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 21,
+    "name": "Extreme blur",
+    "id": "x153",
+    "expect": "-",
+    "inputs": [
+      {
+        "path": "..\\classifier_v4\\photos\\5270555c5f2d1099d8d08f7fa15ba4ba235eb136bfea75a10a1de3a13598235f",
+        "sha256": "5270555c5f2d1099d8d08f7fa15ba4ba235eb136bfea75a10a1de3a13598235f",
+        "source": "https://www.flickr.com/photos/80044857@N00/5452665319",
+        "creator": "Michael Cory",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 21,
+    "name": "Extreme blur",
+    "id": "n103",
+    "expect": "-",
+    "inputs": [
+      {
+        "path": "..\\classifier_v3\\photos\\129c892ede9aab0123e3758b114e2286cfff1d655672cd85ba6cd03fa5fd4ba6",
+        "sha256": "129c892ede9aab0123e3758b114e2286cfff1d655672cd85ba6cd03fa5fd4ba6",
+        "source": "https://www.flickr.com/photos/55497864@N00/8465007686",
+        "creator": "Brett Jordan",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 22,
+    "name": "Multiple issues",
+    "id": "x37",
+    "expect": "garbage -",
+    "inputs": [
+      {
+        "path": "..\\classifier_v4\\photos\\ef05c1d86f9950313618904470cfc61e044da1d16e45e788a58385d7fab85c97",
+        "sha256": "ef05c1d86f9950313618904470cfc61e044da1d16e45e788a58385d7fab85c97",
+        "source": "https://www.flickr.com/photos/11018968@N00/517912061",
+        "creator": "Editor B",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 22,
+    "name": "Multiple issues",
+    "id": "g127",
+    "expect": "infrastructure -",
+    "inputs": [
+      {
+        "path": "photos\\8b89fac36fafee7647bf40121285228577fc2a790623178b39ff6c459dbc59fc",
+        "sha256": "8b89fac36fafee7647bf40121285228577fc2a790623178b39ff6c459dbc59fc",
+        "source": "https://www.flickr.com/photos/12738795@N00/6104680203",
+        "creator": "tracilawson",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 22,
+    "name": "Multiple issues",
+    "id": "x11+n96",
+    "expect": "garbage pothole -",
+    "inputs": [
+      {
+        "path": "..\\classifier_v4\\photos\\45d23ee6401df6a4e46f88d299dde1442b04cd2d26442679a19af3ed3aa4a1e0",
+        "sha256": "45d23ee6401df6a4e46f88d299dde1442b04cd2d26442679a19af3ed3aa4a1e0",
+        "source": "https://www.flickr.com/photos/50169152@N06/19185316671",
+        "creator": "BLM Oregon & Washington",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      {
+        "path": "..\\classifier_v3\\photos\\cd61ce63ba2c40440b1ac675cadfaff8e478eb9bb0d95585f720fa6a2238a542",
+        "sha256": "cd61ce63ba2c40440b1ac675cadfaff8e478eb9bb0d95585f720fa6a2238a542",
+        "source": "https://www.flickr.com/photos/48722259@N02/6988249013",
+        "creator": "TireZoo",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 22,
+    "name": "Multiple issues",
+    "id": "n4+x87",
+    "expect": "open_manhole garbage -",
+    "inputs": [
+      {
+        "path": "..\\classifier_v3\\photos\\30a5d319ca62b0e6b789fea45b0701b9bdcbb1b657d96524e7bcd90cd64d53b9",
+        "sha256": "30a5d319ca62b0e6b789fea45b0701b9bdcbb1b657d96524e7bcd90cd64d53b9",
+        "source": "https://www.flickr.com/photos/11018968@N00/48728796337",
+        "creator": "Editor B",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      {
+        "path": "..\\classifier_v4\\photos\\4a55ac509e45bcb13be2bf4e0c756b9732d7c7b621866733b5d4779f2084054d",
+        "sha256": "4a55ac509e45bcb13be2bf4e0c756b9732d7c7b621866733b5d4779f2084054d",
+        "source": "https://www.flickr.com/photos/36101697408@N01/441228090",
+        "creator": "Dano",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 23,
+    "name": "Unavailable",
+    "id": "n1",
+    "expect": "-",
+    "inputs": [
+      {
+        "path": "..\\classifier_v3\\photos\\f66cecd882628725dd711ef090ed463136c845f0aee8d6ab50c4b3be12e699a8",
+        "sha256": "f66cecd882628725dd711ef090ed463136c845f0aee8d6ab50c4b3be12e699a8",
+        "source": "https://www.flickr.com/photos/53301297@N00/14300033203",
+        "creator": "pasa47",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 23,
+    "name": "Unavailable",
+    "id": "x5",
+    "expect": "-",
+    "inputs": [
+      {
+        "path": "..\\classifier_v4\\photos\\6dc4a16f52d98df19ccc9f17314f8617190f37d5e2ed0750363fb2b7b9a2c785",
+        "sha256": "6dc4a16f52d98df19ccc9f17314f8617190f37d5e2ed0750363fb2b7b9a2c785",
+        "source": "https://www.flickr.com/photos/39351850@N00/538674174",
+        "creator": "Chiara Marra",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  },
+  {
+    "case": 24,
+    "name": "Correction",
+    "id": "original",
+    "expect": "override",
+    "inputs": [
+      {
+        "path": "original.jpg",
+        "sha256": "4f9e324496c63eef7ff1b24bf5b36b526bb62b3ad5adf8ac02e687e622566aa8",
+        "source": null,
+        "creator": null,
+        "license": null
+      }
+    ]
+  },
+  {
+    "case": 24,
+    "name": "Correction",
+    "id": "n96",
+    "expect": "override",
+    "inputs": [
+      {
+        "path": "..\\classifier_v3\\photos\\cd61ce63ba2c40440b1ac675cadfaff8e478eb9bb0d95585f720fa6a2238a542",
+        "sha256": "cd61ce63ba2c40440b1ac675cadfaff8e478eb9bb0d95585f720fa6a2238a542",
+        "source": "https://www.flickr.com/photos/48722259@N02/6988249013",
+        "creator": "TireZoo",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ]
+  }
+]
