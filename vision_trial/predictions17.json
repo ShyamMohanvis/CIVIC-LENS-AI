@@ -1,0 +1,642 @@
+[
+  {
+    "id": "qr:1865",
+    "expected": "garbage",
+    "observed": "garbage",
+    "reason": null,
+    "ms": 493.4,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "qr:1878",
+    "expected": "garbage",
+    "observed": "garbage",
+    "reason": null,
+    "ms": 432.7,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "qr:1911",
+    "expected": "garbage",
+    "observed": "garbage",
+    "reason": null,
+    "ms": 266.1,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0422",
+    "expected": null,
+    "observed": null,
+    "reason": "unknown",
+    "ms": 218.2,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0464",
+    "expected": null,
+    "observed": null,
+    "reason": "unknown",
+    "ms": 195.3,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "rdd:Czech_003560",
+    "expected": "pothole",
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 168.2,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "qr:1898",
+    "expected": "garbage",
+    "observed": "garbage",
+    "reason": null,
+    "ms": 209.8,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0479",
+    "expected": null,
+    "observed": null,
+    "reason": "unknown",
+    "ms": 155.0,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "rdd:Czech_002013",
+    "expected": "pothole",
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 122.9,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "rdd:Czech_003120",
+    "expected": "pothole",
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 115.2,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "rdd:Czech_001940",
+    "expected": "pothole",
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 125.6,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "qr:1874",
+    "expected": "garbage",
+    "observed": "garbage",
+    "reason": null,
+    "ms": 483.7,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "rdd:Czech_002634",
+    "expected": "pothole",
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 131.4,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "rdd:Czech_002444",
+    "expected": "pothole",
+    "observed": null,
+    "reason": "unknown",
+    "ms": 114.4,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0502",
+    "expected": null,
+    "observed": null,
+    "reason": "unknown",
+    "ms": 168.1,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "rdd:Czech_000755",
+    "expected": "pothole",
+    "observed": null,
+    "reason": "unknown",
+    "ms": 125.4,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "qr:1940",
+    "expected": "garbage",
+    "observed": "garbage",
+    "reason": null,
+    "ms": 160.8,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "qr:1893",
+    "expected": "garbage",
+    "observed": "garbage",
+    "reason": null,
+    "ms": 341.9,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0132",
+    "expected": null,
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 122.0,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0248",
+    "expected": "electricity",
+    "observed": null,
+    "reason": "unknown",
+    "ms": 247.5,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "qr:1924",
+    "expected": "garbage",
+    "observed": "garbage",
+    "reason": null,
+    "ms": 223.0,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "IRDID:9069",
+    "expected": "infrastructure",
+    "observed": "pothole",
+    "reason": null,
+    "ms": 148.7,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0159",
+    "expected": null,
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 140.9,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "IRDID:9279",
+    "expected": "open_manhole",
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 106.4,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "qr:1867",
+    "expected": "garbage",
+    "observed": "garbage",
+    "reason": null,
+    "ms": 217.4,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "rdd:Czech_000582",
+    "expected": "pothole",
+    "observed": null,
+    "reason": "unknown",
+    "ms": 148.1,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0124",
+    "expected": null,
+    "observed": null,
+    "reason": "unknown",
+    "ms": 165.7,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "rdd:Czech_001437",
+    "expected": "pothole",
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 109.5,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "qr:1949",
+    "expected": "garbage",
+    "observed": "garbage",
+    "reason": null,
+    "ms": 150.4,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "rdd:Czech_002244",
+    "expected": "pothole",
+    "observed": null,
+    "reason": "unknown",
+    "ms": 145.2,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0145",
+    "expected": null,
+    "observed": null,
+    "reason": "unknown",
+    "ms": 178.9,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0266",
+    "expected": "electricity",
+    "observed": "electricity",
+    "reason": null,
+    "ms": 174.3,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0301",
+    "expected": "electricity",
+    "observed": null,
+    "reason": "unknown",
+    "ms": 136.4,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0255",
+    "expected": "electricity",
+    "observed": "electricity",
+    "reason": null,
+    "ms": 173.4,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0229",
+    "expected": null,
+    "observed": null,
+    "reason": "unknown",
+    "ms": 146.9,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0216",
+    "expected": null,
+    "observed": "water",
+    "reason": null,
+    "ms": 468.5,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0034",
+    "expected": "water",
+    "observed": "water",
+    "reason": null,
+    "ms": 282.6,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0112",
+    "expected": "electricity",
+    "observed": null,
+    "reason": "unknown",
+    "ms": 132.6,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0260",
+    "expected": "electricity",
+    "observed": "electricity",
+    "reason": null,
+    "ms": 133.2,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0059",
+    "expected": "water",
+    "observed": "water",
+    "reason": null,
+    "ms": 144.5,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0020",
+    "expected": "water",
+    "observed": "water",
+    "reason": null,
+    "ms": 172.6,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0181",
+    "expected": null,
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 151.6,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0039",
+    "expected": "water",
+    "observed": "water",
+    "reason": null,
+    "ms": 220.9,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0355",
+    "expected": null,
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 132.0,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "IRDID:9068",
+    "expected": "infrastructure",
+    "observed": "pothole",
+    "reason": null,
+    "ms": 115.4,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0169",
+    "expected": null,
+    "observed": "open_manhole",
+    "reason": null,
+    "ms": 150.0,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0247",
+    "expected": "electricity",
+    "observed": "electricity",
+    "reason": null,
+    "ms": 148.9,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "IRDID:9087",
+    "expected": "infrastructure",
+    "observed": "pothole",
+    "reason": null,
+    "ms": 126.5,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0043",
+    "expected": "water",
+    "observed": null,
+    "reason": "unknown",
+    "ms": 115.0,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0224",
+    "expected": null,
+    "observed": "infrastructure",
+    "reason": null,
+    "ms": 188.8,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "IRDID:9084",
+    "expected": "infrastructure",
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 116.4,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0168",
+    "expected": null,
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 154.4,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0040",
+    "expected": "water",
+    "observed": "water",
+    "reason": null,
+    "ms": 90.2,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0244",
+    "expected": "electricity",
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 172.9,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0377",
+    "expected": null,
+    "observed": null,
+    "reason": "unknown",
+    "ms": 181.1,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0261",
+    "expected": "electricity",
+    "observed": null,
+    "reason": "unknown",
+    "ms": 103.7,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "IRDID:9283",
+    "expected": "open_manhole",
+    "observed": "open_manhole",
+    "reason": null,
+    "ms": 85.8,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "IRDID:9286",
+    "expected": "open_manhole",
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 78.9,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "IRDID:8794",
+    "expected": "infrastructure",
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 106.4,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "IRDID:9088",
+    "expected": "infrastructure",
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 115.8,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0263",
+    "expected": "electricity",
+    "observed": null,
+    "reason": "unknown",
+    "ms": 169.3,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "IRDID:9063",
+    "expected": "infrastructure",
+    "observed": null,
+    "reason": "unknown",
+    "ms": 113.3,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0230",
+    "expected": null,
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 162.6,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0192",
+    "expected": null,
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 153.3,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0077",
+    "expected": "water",
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 627.5,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "IRDID:9281",
+    "expected": "open_manhole",
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 92.9,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "IRDID:9080",
+    "expected": "infrastructure",
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 95.5,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "IRDID:9090",
+    "expected": "infrastructure",
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 120.7,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "IRDID:9274",
+    "expected": "open_manhole",
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 67.2,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "IRDID:9067",
+    "expected": "infrastructure",
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 46.0,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0361",
+    "expected": null,
+    "observed": null,
+    "reason": "unknown",
+    "ms": 116.8,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "IRDID:9284",
+    "expected": "open_manhole",
+    "observed": "open_manhole",
+    "reason": null,
+    "ms": 73.1,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0042",
+    "expected": "water",
+    "observed": "water",
+    "reason": null,
+    "ms": 90.8,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "IRDID:9288",
+    "expected": "open_manhole",
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 57.4,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0075",
+    "expected": "water",
+    "observed": null,
+    "reason": "disagreement",
+    "ms": 321.8,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0380",
+    "expected": null,
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 121.5,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "WIKI_0069",
+    "expected": "water",
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 555.3,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "IRDID:9290",
+    "expected": "open_manhole",
+    "observed": "open_manhole",
+    "reason": null,
+    "ms": 98.8,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "IRDID:9278",
+    "expected": "open_manhole",
+    "observed": null,
+    "reason": "uncertain",
+    "ms": 83.0,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  },
+  {
+    "id": "IRDID:9271",
+    "expected": "open_manhole",
+    "observed": null,
+    "reason": "unknown",
+    "ms": 75.6,
+    "config": "edcb846730e4d8c8bed2f7046e1b2dcb601948f644800494e5d09108889b54e7"
+  }
+]

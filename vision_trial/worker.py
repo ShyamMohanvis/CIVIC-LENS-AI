@@ -1,6 +1,6 @@
 """Local test worker. One request in flight, no images or paths in output."""
 from calibrate import decide
-import specialist
+import specialist,regional
 from vision import *
 
 def load():
@@ -26,7 +26,7 @@ def load():
  path=root/'context.npy'
  if digest(path)!=cfg['probes']['context']:raise ValueError('fixture checksum')
  cfg['fixture']=np.load(path,allow_pickle=False)
- for key in ('contrast','contrast_mobile','housing_clip','housing_mobile','flow_clip','flow_mobile','outdoor_clip','outdoor_mobile'):
+ for key in ('contrast','contrast_mobile','housing_clip','housing_mobile','flow_clip','flow_mobile','outdoor_clip','outdoor_mobile','context24_clip','context24_mobile','detail_clip','detail_mobile'):
   path=root/(key+'.npy')
   if digest(path)!=cfg['probes'][key]:raise ValueError('specialist checksum')
   cfg[key]=np.load(path,allow_pickle=False)
@@ -73,8 +73,12 @@ def predict(raw,cfg,models,trace=None):
   return int(pred[0]),int(adjusted.argmax()),adjusted
  a,top,first=run('clip')
  target=int(first[:6].argmax())
- if a==6 and target not in (3,4,5):return dict(result,error_code='unknown')
+
  b,_,second=run('mobile')
+ decision=regional.check(im,models,features,cfg,first,second,a,b,target,trace)
+ if trace is not None:trace['regional_verdict']=decision
+ if isinstance(decision,str):return dict(result,error_code='unknown')
+ if decision is not None:return dict(result,suggested_category=keys[decision])
  def unresolved(reason):
   if first[target]>=cfg['clip']['floor'] and (b>=6 or b==target or (target==2 and b==5)):
    if specialist.resolve(im,features,cfg,models,target,trace,b):

@@ -18,7 +18,7 @@ for policy,q in [('primary',a),('agreement_backoff',np.where((a==7)&(b==aa),b,a)
 out={k:report[k]['config'] for k in ['clip','mobile']}
 out['policy']='confirm_uncertain_top_only'
 out['approved']=False
-out['probes']={k:digest(Path(k+'.npy')) for k in ['lamp','neg','context','contrast','contrast_mobile','housing_clip','housing_mobile','flow_clip','flow_mobile','outdoor_clip','outdoor_mobile']}
+out['probes']={k:digest(Path(k+'.npy')) for k in ['lamp','neg','context','contrast','contrast_mobile','housing_clip','housing_mobile','flow_clip','flow_mobile','outdoor_clip','outdoor_mobile','context24_clip','context24_mobile','detail_clip','detail_mobile']}
 Path('trial.json').write_text(json.dumps(out,indent=2))
 result={}
 for k in ['train','cal','val','challenge']:

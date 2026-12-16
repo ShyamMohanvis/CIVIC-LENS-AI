@@ -1,0 +1,1658 @@
+[
+  {
+    "id": "n1",
+    "was": "open_manhole",
+    "now": "open_manhole",
+    "expected": "open_manhole",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "n2",
+    "was": "open_manhole",
+    "now": "open_manhole",
+    "expected": "open_manhole",
+    "reason": null,
+    "split": "val"
+  },
+  {
+    "id": "n4",
+    "was": null,
+    "now": "open_manhole",
+    "expected": "open_manhole",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "n7",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "n22",
+    "was": "water",
+    "now": "water",
+    "expected": "water",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "n34",
+    "was": null,
+    "now": null,
+    "expected": "electricity",
+    "reason": "uncertain",
+    "split": "val"
+  },
+  {
+    "id": "n43",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "n50",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "train"
+  },
+  {
+    "id": "n53",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "val"
+  },
+  {
+    "id": "n54",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "cal"
+  },
+  {
+    "id": "n55",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "n57",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "val"
+  },
+  {
+    "id": "n58",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "cal"
+  },
+  {
+    "id": "n59",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "n61",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "cal"
+  },
+  {
+    "id": "n67",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "train"
+  },
+  {
+    "id": "n69",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "val"
+  },
+  {
+    "id": "n70",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "n72",
+    "was": "infrastructure",
+    "now": "infrastructure",
+    "expected": "infrastructure",
+    "reason": null,
+    "split": "val"
+  },
+  {
+    "id": "n75",
+    "was": null,
+    "now": "infrastructure",
+    "expected": "infrastructure",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "n90",
+    "was": "pothole",
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "n96",
+    "was": "pothole",
+    "now": "pothole",
+    "expected": "pothole",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "n103",
+    "was": "pothole",
+    "now": "pothole",
+    "expected": "pothole",
+    "reason": null,
+    "split": "cal"
+  },
+  {
+    "id": "n109",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "val"
+  },
+  {
+    "id": "n113",
+    "was": "electricity",
+    "now": "electricity",
+    "expected": "electricity",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "n117",
+    "was": "electricity",
+    "now": "electricity",
+    "expected": "electricity",
+    "reason": null,
+    "split": "cal"
+  },
+  {
+    "id": "n134",
+    "was": "water",
+    "now": "water",
+    "expected": "water",
+    "reason": null,
+    "split": "val"
+  },
+  {
+    "id": "n140",
+    "was": "water",
+    "now": "water",
+    "expected": "water",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "n163",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "cal"
+  },
+  {
+    "id": "n165",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "cal"
+  },
+  {
+    "id": "n167",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "n189",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "cal"
+  },
+  {
+    "id": "n190",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "x5",
+    "was": "garbage",
+    "now": "garbage",
+    "expected": "garbage",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "x6",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "cal"
+  },
+  {
+    "id": "x11",
+    "was": "garbage",
+    "now": "garbage",
+    "expected": "garbage",
+    "reason": null,
+    "split": "val"
+  },
+  {
+    "id": "x12",
+    "was": "garbage",
+    "now": "garbage",
+    "expected": "garbage",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "x19",
+    "was": "garbage",
+    "now": "garbage",
+    "expected": "garbage",
+    "reason": null,
+    "split": "cal"
+  },
+  {
+    "id": "x20",
+    "was": "garbage",
+    "now": "garbage",
+    "expected": "garbage",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "x25",
+    "was": "garbage",
+    "now": "garbage",
+    "expected": "garbage",
+    "reason": null,
+    "split": "val"
+  },
+  {
+    "id": "x29",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "val"
+  },
+  {
+    "id": "x37",
+    "was": "garbage",
+    "now": "garbage",
+    "expected": "garbage",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "x42",
+    "was": "pothole",
+    "now": "pothole",
+    "expected": "pothole",
+    "reason": null,
+    "split": "val"
+  },
+  {
+    "id": "x45",
+    "was": "pothole",
+    "now": "pothole",
+    "expected": "pothole",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "x48",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "cal"
+  },
+  {
+    "id": "x49",
+    "was": "pothole",
+    "now": "pothole",
+    "expected": "pothole",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "x53",
+    "was": null,
+    "now": null,
+    "expected": "open_manhole",
+    "reason": "unknown",
+    "split": "cal"
+  },
+  {
+    "id": "x55",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "x56",
+    "was": "electricity",
+    "now": "electricity",
+    "expected": "electricity",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "x59",
+    "was": "electricity",
+    "now": "electricity",
+    "expected": "electricity",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "x72",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "cal"
+  },
+  {
+    "id": "x74",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "x76",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "x87",
+    "was": "garbage",
+    "now": "garbage",
+    "expected": "garbage",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "x95",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "val"
+  },
+  {
+    "id": "x96",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "x112",
+    "was": "water",
+    "now": "water",
+    "expected": "water",
+    "reason": null,
+    "split": "cal"
+  },
+  {
+    "id": "x114",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "cal"
+  },
+  {
+    "id": "x117",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "val"
+  },
+  {
+    "id": "x121",
+    "was": "pothole",
+    "now": "pothole",
+    "expected": "pothole",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "x126",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "x150",
+    "was": "garbage",
+    "now": "garbage",
+    "expected": "garbage",
+    "reason": null,
+    "split": "val"
+  },
+  {
+    "id": "x152",
+    "was": "garbage",
+    "now": "garbage",
+    "expected": "garbage",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "x153",
+    "was": "garbage",
+    "now": "garbage",
+    "expected": "garbage",
+    "reason": null,
+    "split": "cal"
+  },
+  {
+    "id": "x154",
+    "was": "garbage",
+    "now": "garbage",
+    "expected": "garbage",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "x157",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "x159",
+    "was": "garbage",
+    "now": "garbage",
+    "expected": "garbage",
+    "reason": null,
+    "split": "val"
+  },
+  {
+    "id": "x171",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "train"
+  },
+  {
+    "id": "x183",
+    "was": null,
+    "now": null,
+    "expected": "infrastructure",
+    "reason": "uncertain",
+    "split": "train"
+  },
+  {
+    "id": "x188",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "cal"
+  },
+  {
+    "id": "x193",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "val"
+  },
+  {
+    "id": "x203",
+    "was": "water",
+    "now": "water",
+    "expected": "water",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "v5-0",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-1",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-2",
+    "was": null,
+    "now": null,
+    "expected": "electricity",
+    "reason": "uncertain",
+    "split": "train"
+  },
+  {
+    "id": "v5-3",
+    "was": null,
+    "now": null,
+    "expected": "electricity",
+    "reason": "unknown",
+    "split": "val"
+  },
+  {
+    "id": "v5-8",
+    "was": null,
+    "now": null,
+    "expected": "infrastructure",
+    "reason": "uncertain",
+    "split": "train"
+  },
+  {
+    "id": "v5-9",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "train"
+  },
+  {
+    "id": "v5-12",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-31",
+    "was": null,
+    "now": null,
+    "expected": "infrastructure",
+    "reason": "uncertain",
+    "split": "cal"
+  },
+  {
+    "id": "v5-33",
+    "was": "infrastructure",
+    "now": "infrastructure",
+    "expected": "infrastructure",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "v5-42",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "train"
+  },
+  {
+    "id": "v5-45",
+    "was": "infrastructure",
+    "now": "infrastructure",
+    "expected": "infrastructure",
+    "reason": null,
+    "split": "val"
+  },
+  {
+    "id": "v5-46",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-56",
+    "was": null,
+    "now": null,
+    "expected": "infrastructure",
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-58",
+    "was": "infrastructure",
+    "now": "infrastructure",
+    "expected": "infrastructure",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "v5-66",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-77",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-79",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "val"
+  },
+  {
+    "id": "v5-82",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "cal"
+  },
+  {
+    "id": "v5-83",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "val"
+  },
+  {
+    "id": "v5-84",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-86",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-87",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-88",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "val"
+  },
+  {
+    "id": "v5-89",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-91",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "val"
+  },
+  {
+    "id": "v5-92",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-93",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "train"
+  },
+  {
+    "id": "v5-94",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "train"
+  },
+  {
+    "id": "v5-98",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "train"
+  },
+  {
+    "id": "v5-102",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-103",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "val"
+  },
+  {
+    "id": "v5-104",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-106",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-109",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "cal"
+  },
+  {
+    "id": "v5-110",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-111",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "train"
+  },
+  {
+    "id": "v5-112",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "val"
+  },
+  {
+    "id": "v5-114",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "val"
+  },
+  {
+    "id": "v5-118",
+    "was": "water",
+    "now": "water",
+    "expected": "water",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "v5-138",
+    "was": null,
+    "now": null,
+    "expected": "pothole",
+    "reason": "uncertain",
+    "split": "train"
+  },
+  {
+    "id": "v5-140",
+    "was": "pothole",
+    "now": "pothole",
+    "expected": "pothole",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "v5-151",
+    "was": "garbage",
+    "now": "garbage",
+    "expected": "garbage",
+    "reason": null,
+    "split": "cal"
+  },
+  {
+    "id": "v5-152",
+    "was": "garbage",
+    "now": "garbage",
+    "expected": "garbage",
+    "reason": null,
+    "split": "val"
+  },
+  {
+    "id": "v5-160",
+    "was": "garbage",
+    "now": "garbage",
+    "expected": "garbage",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "v5-164",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-171",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "cal"
+  },
+  {
+    "id": "v5-175",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-184",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "val"
+  },
+  {
+    "id": "v5-188",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-192",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "train"
+  },
+  {
+    "id": "v5-196",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-207",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-208",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "val"
+  },
+  {
+    "id": "v5-209",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-218",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "cal"
+  },
+  {
+    "id": "v5-224",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-228",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-243",
+    "was": null,
+    "now": null,
+    "expected": "infrastructure",
+    "reason": "uncertain",
+    "split": "train"
+  },
+  {
+    "id": "v5-253",
+    "was": null,
+    "now": null,
+    "expected": "infrastructure",
+    "reason": "uncertain",
+    "split": "train"
+  },
+  {
+    "id": "v5-268",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "cal"
+  },
+  {
+    "id": "v5-270",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "val"
+  },
+  {
+    "id": "v5-276",
+    "was": null,
+    "now": null,
+    "expected": "electricity",
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-278",
+    "was": "electricity",
+    "now": "electricity",
+    "expected": "electricity",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "v5-281",
+    "was": null,
+    "now": null,
+    "expected": "electricity",
+    "reason": "uncertain",
+    "split": "train"
+  },
+  {
+    "id": "v5-285",
+    "was": null,
+    "now": null,
+    "expected": "electricity",
+    "reason": "disagreement",
+    "split": "train"
+  },
+  {
+    "id": "v5-286",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-288",
+    "was": "electricity",
+    "now": "electricity",
+    "expected": "electricity",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "v5-292",
+    "was": "open_manhole",
+    "now": "open_manhole",
+    "expected": "open_manhole",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "v5-294",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "val"
+  },
+  {
+    "id": "v5-314",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-316",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-320",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "cal"
+  },
+  {
+    "id": "v5-324",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-337",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v5-345",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v6-1",
+    "was": "electricity",
+    "now": "electricity",
+    "expected": "electricity",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "v6-3",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "train"
+  },
+  {
+    "id": "v6-5",
+    "was": null,
+    "now": "electricity",
+    "expected": "electricity",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "v6-7",
+    "was": null,
+    "now": "electricity",
+    "expected": "electricity",
+    "reason": null,
+    "split": "train"
+  },
+  {
+    "id": "v6-10",
+    "was": "electricity",
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v6-11",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "train"
+  },
+  {
+    "id": "v6-14",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v6-29",
+    "was": "infrastructure",
+    "now": "infrastructure",
+    "expected": "infrastructure",
+    "reason": null,
+    "split": "challenge"
+  },
+  {
+    "id": "v6-30",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v6-31",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v6-49",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "challenge"
+  },
+  {
+    "id": "v6-55",
+    "was": null,
+    "now": null,
+    "expected": "water",
+    "reason": "unknown",
+    "split": "challenge"
+  },
+  {
+    "id": "v6-56",
+    "was": null,
+    "now": null,
+    "expected": "water",
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v6-59",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v6-94",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v6-98",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v6-99",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "challenge"
+  },
+  {
+    "id": "v6-100",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v6-102",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "challenge"
+  },
+  {
+    "id": "v6-104",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "train"
+  },
+  {
+    "id": "v6-110",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "challenge"
+  },
+  {
+    "id": "v6-111",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "challenge"
+  },
+  {
+    "id": "userNone",
+    "was": "electricity",
+    "now": "electricity",
+    "expected": "electricity",
+    "reason": null,
+    "split": "lamp"
+  },
+  {
+    "id": "damage1",
+    "was": "electricity",
+    "now": "electricity",
+    "expected": "electricity",
+    "reason": null,
+    "split": "lamp"
+  },
+  {
+    "id": "damage2",
+    "was": "electricity",
+    "now": "electricity",
+    "expected": "electricity",
+    "reason": null,
+    "split": "lamp"
+  },
+  {
+    "id": "intact22",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "lamp"
+  },
+  {
+    "id": "intact23",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "lamp"
+  },
+  {
+    "id": "intact24",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "lamp"
+  },
+  {
+    "id": "intact25",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "lamp"
+  },
+  {
+    "id": "intact26",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "lamp"
+  },
+  {
+    "id": "intact29",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "lamp"
+  },
+  {
+    "id": "intact32",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "lamp"
+  },
+  {
+    "id": "other14",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "lamp"
+  },
+  {
+    "id": "other15",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "lamp"
+  },
+  {
+    "id": "other33",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "lamp"
+  },
+  {
+    "id": "other43",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "lamp"
+  },
+  {
+    "id": "other44",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "lamp"
+  },
+  {
+    "id": "other47",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "lamp"
+  },
+  {
+    "id": "fresh48",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "lamp"
+  },
+  {
+    "id": "fresh50",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "lamp"
+  },
+  {
+    "id": "fresh52",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "lamp"
+  },
+  {
+    "id": "fresh57",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "lamp"
+  },
+  {
+    "id": "fresh60",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "unknown",
+    "split": "lamp"
+  },
+  {
+    "id": "ambiguous0",
+    "was": null,
+    "now": null,
+    "expected": null,
+    "reason": "uncertain",
+    "split": "lamp"
+  },
+  {
+    "id": "archive2",
+    "was": "electricity",
+    "now": "electricity",
+    "expected": "unverified",
+    "reason": null,
+    "split": "lamp"
+  },
+  {
+    "id": "archive3",
+    "was": "electricity",
+    "now": "electricity",
+    "expected": "unverified",
+    "reason": null,
+    "split": "lamp"
+  },
+  {
+    "id": "archive7",
+    "was": null,
+    "now": null,
+    "expected": "unverified",
+    "reason": "unknown",
+    "split": "lamp"
+  },
+  {
+    "id": "archive22",
+    "was": "electricity",
+    "now": "electricity",
+    "expected": "unverified",
+    "reason": null,
+    "split": "lamp"
+  },
+  {
+    "id": "archive23",
+    "was": "electricity",
+    "now": "electricity",
+    "expected": "unverified",
+    "reason": null,
+    "split": "lamp"
+  },
+  {
+    "id": "archive25",
+    "was": null,
+    "now": null,
+    "expected": "unverified",
+    "reason": "unknown",
+    "split": "lamp"
+  },
+  {
+    "id": "archive26",
+    "was": null,
+    "now": null,
+    "expected": "unverified",
+    "reason": "unknown",
+    "split": "lamp"
+  },
+  {
+    "id": "archive27",
+    "was": "electricity",
+    "now": "electricity",
+    "expected": "unverified",
+    "reason": null,
+    "split": "lamp"
+  },
+  {
+    "id": "archive28",
+    "was": "electricity",
+    "now": "electricity",
+    "expected": "unverified",
+    "reason": null,
+    "split": "lamp"
+  },
+  {
+    "id": "archive29",
+    "was": "electricity",
+    "now": "electricity",
+    "expected": "unverified",
+    "reason": null,
+    "split": "lamp"
+  },
+  {
+    "id": "archive30",
+    "was": null,
+    "now": null,
+    "expected": "unverified",
+    "reason": "uncertain",
+    "split": "lamp"
+  },
+  {
+    "id": "archive32",
+    "was": null,
+    "now": null,
+    "expected": "unverified",
+    "reason": "unknown",
+    "split": "lamp"
+  },
+  {
+    "id": "archive33",
+    "was": "electricity",
+    "now": null,
+    "expected": "unverified",
+    "reason": "uncertain",
+    "split": "lamp"
+  },
+  {
+    "id": "archive39",
+    "was": null,
+    "now": null,
+    "expected": "unverified",
+    "reason": "unknown",
+    "split": "lamp"
+  },
+  {
+    "id": "archive40",
+    "was": null,
+    "now": null,
+    "expected": "unverified",
+    "reason": "unknown",
+    "split": "lamp"
+  },
+  {
+    "id": "archive41",
+    "was": null,
+    "now": null,
+    "expected": "unverified",
+    "reason": "uncertain",
+    "split": "lamp"
+  }
+]
