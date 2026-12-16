@@ -1,0 +1,240 @@
+{
+  "api": [
+    "Damaged wall 201 Damaged wall low None False",
+    "Damaged wall 201 Damaged wall low True False",
+    "Damaged wall 201 Damaged wall low True False",
+    "Damaged wall 201 Damaged wall low None False",
+    "changed retry refused",
+    "Damaged wall beside gate 201 Damaged wall beside gate low None False",
+    "Unrelated event 201 Unrelated event low None False",
+    "None 201 None low None False",
+    "Historical neighbour 201 Historical neighbour low None False",
+    "Concurrent report 201 Concurrent report low None False",
+    "Concurrent report 201 Concurrent report low None False",
+    "PASS remote authorized staff, guest denied, public rounding",
+    "PASS cross-worker public SOS fanout",
+    "PASS expired, reissued, locked after 5 failures",
+    "PASS cross-worker reporter delivery and resolution",
+    "PASS SOS isolated receipt, public projection, authorization, concurrent single consumption, replay",
+    "concurrent different keys preserved",
+    "other citizen 201 {'isDuplicate': False, 'confidence': 0, 'similarComplaints': 0}",
+    "resolution 422 Evidence validation failed. Resolution rejected.",
+    "resolution 200 None",
+    "corrupt [422, 'invalid_input', 31]",
+    "parallel [[200, 'unavailable', 45], [200, 'unavailable', 41], [200, 'unavailable', 37], [200, 'unavailable', 73], [200, 'unavailable', 43]]",
+    "warm [[200, 'unavailable', 35], [200, 'unavailable', 40], [200, 'unavailable', 61], [200, 'unavailable', 34], [200, 'unavailable', 32], [200, 'unavailable', 31], [200, 'unavailable', 27], [200, 'unavailable', 42], [200, 'unavailable', 29], [200, 'unavailable', 32]]",
+    "public projection and jurisdiction passed"
+  ],
+  "qa": [
+    "register 201 None",
+    "phone 200",
+    "rotation 200 replay 401",
+    "citizen approve 403",
+    "staff password alone token False wrong MFA 401",
+    "complaints/classify 200 [None, 'unavailable', None]",
+    "complaints 201 [None, None, {'category': None, 'finalCategory': 'infrastructure', 'confidence': None, 'source': 'manual', 'userOverride': True, 'requiresReview': True}]",
+    "operator http://localhost:5173/dashboard/operator Operator Dashboard",
+    "",
+    "QA Staff - ()",
+    "",
+    "Logout",
+    "\ud83e\udde0",
+    "AI URB",
+    "width 375",
+    "admin http://localhost:5173/dashboard/admin Municipal Admin Dashboard",
+    "",
+    "Lucknow, Uttar Pradesh ",
+    "width 375",
+    "refreshed admin",
+    "state http://localhost:5173/dashboard/state State Admin Dashboard",
+    "",
+    "Uttar Pradesh \u2014 State-wide ",
+    "width 375",
+    "refreshed state",
+    "citizen http://localhost:5173/dashboard/citizen Welcome, Test Citizen",
+    "",
+    "Citizen Dashboard - View an",
+    "width 375"
+  ],
+  "upload": [
+    "register 201 None",
+    "PASS browser reload retry and owner isolation",
+    "api 200",
+    "pothole 200 Select a category manually",
+    "manual Pothole / Road Damage",
+    "api 200",
+    "streetlight 200 Select a category manually",
+    "manual Streetlight Issue",
+    "api 200",
+    "water 200 Select a category manually",
+    "manual Water Leakage",
+    "api 200",
+    "manhole 200 Select a category manually",
+    "manual Open Manhole",
+    "api 200",
+    "infrastructure 200 Select a category manually",
+    "manual Damaged Infrastructure",
+    "api 200",
+    "background 200 Select a category manually",
+    "manual Other Issue",
+    "api 200",
+    "garbage 200 Select a category manually",
+    "manual Garbage / Littering",
+    "api 200",
+    "dark 200 Select a category manually",
+    "manual Other Issue",
+    "api 200",
+    "blur 200 Select a category manually",
+    "manual Other Issue",
+    "api 200",
+    "mixed 200 Select a category manually",
+    "api 200",
+    "['\ud83d\udee3\ufe0f\\nPothole / Road Damage\\nDamaged roads', '\ud83d\uddd1\ufe0f\\nGarbage / Littering\\nWaste collection', '\ud83d\udca7\\nWater Leakage\\nPipeline leaks', '\u26a1\\nStreetlight Issue\\nPower failures', '\ud83d\udea7\\nEncroachment\\nIllegal occupation', '\u26a0\ufe0f\\nOpen Manhole\\nOpen drain', '\ud83c\udfd7\ufe0f\\nDamaged Infrastructure\\nPublic infrastructure', '\ud83d\udccb\\nOther Issue\\nMiscellaneous']",
+    "api 201",
+    "submit responses 2 201",
+    "retry matched",
+    "Cancel",
+    "Register Complaint",
+    "Photo",
+    "Location",
+    "Details",
+    "Review",
+    "Issue Reported!",
+    "",
+    "Your complaint has been logged and as"
+  ],
+  "final-suite": [
+    "[('api', 0), ('qa', 0), ('upload', 0)]"
+  ],
+  "build": [
+    "dist/assets/index-pJ7lG9XX.css                    94.35 kB \u2502 gzip:  15.06 kB",
+    "dist/assets/index-Bs1qUqjz.js                    429.91 kB \u2502 gzip: 140.20 kB",
+    "\u2713 built in 4.26s"
+  ],
+  "pools": [
+    {
+      "id": "n0",
+      "group": "11018968@N00",
+      "pool": "train_pool",
+      "provisional": "broken_streetlight"
+    },
+    {
+      "id": "n3",
+      "group": "24175071@N00",
+      "pool": "test_pool",
+      "provisional": "broken_streetlight"
+    },
+    {
+      "id": "n54",
+      "group": "95343979@N03",
+      "pool": "train_pool",
+      "provisional": "garbage_accumulation"
+    },
+    {
+      "id": "n95",
+      "group": "48739525@N05",
+      "pool": "train_pool",
+      "provisional": "unknown"
+    },
+    {
+      "id": "m30",
+      "group": "7633518@N08",
+      "pool": "train_pool",
+      "provisional": "pothole"
+    },
+    {
+      "id": "m53",
+      "group": "64097751@N00",
+      "pool": "test_pool",
+      "provisional": "unknown"
+    },
+    {
+      "id": "m62",
+      "group": "11661433@N00",
+      "pool": "test_pool",
+      "provisional": "garbage_accumulation"
+    },
+    {
+      "id": "m98",
+      "group": "69875617@N00",
+      "pool": "train_pool",
+      "provisional": "damaged_infrastructure"
+    },
+    {
+      "id": "m113",
+      "group": "84949728@N00",
+      "pool": "test_pool",
+      "provisional": "damaged_infrastructure"
+    },
+    {
+      "id": "l30",
+      "group": "9511824@N05",
+      "pool": "train_pool",
+      "provisional": "open_manhole"
+    },
+    {
+      "id": "l33",
+      "group": "57868312@N00",
+      "pool": "test_pool",
+      "provisional": "open_manhole"
+    },
+    {
+      "id": "l60",
+      "group": "21314760@N00",
+      "pool": "train_pool",
+      "provisional": "water_leakage"
+    },
+    {
+      "id": "l73",
+      "group": "51625243@N06",
+      "pool": "test_pool",
+      "provisional": "water_leakage"
+    },
+    {
+      "id": "l100",
+      "group": "94361969@N00",
+      "pool": "test_pool",
+      "provisional": "pothole"
+    }
+  ],
+  "original-dev": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 79,
+    "tn": 0,
+    "precision": null,
+    "recall": 0.0,
+    "closest_negative_m": null,
+    "verbatim_same_caption": 37
+  },
+  "revised-dev": {
+    "tp": 79,
+    "fp": 0,
+    "fn": 0,
+    "tn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "closest_negative_m": null,
+    "verbatim_same_caption": 37
+  },
+  "original-audit": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 27,
+    "tn": 21,
+    "precision": null,
+    "recall": 0.0,
+    "closest_negative_m": 1499802.2704139424,
+    "verbatim_same_caption": 27
+  },
+  "revised-audit": {
+    "tp": 18,
+    "fp": 0,
+    "fn": 9,
+    "tn": 21,
+    "precision": 1.0,
+    "recall": 0.6666666666666666,
+    "closest_negative_m": 1499802.2704139424,
+    "verbatim_same_caption": 27
+  }
+}
