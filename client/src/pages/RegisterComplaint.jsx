@@ -152,7 +152,8 @@ export default function RegisterComplaint() {
                 completeSubmission(retry.current);
                 retry.current=null;
                 setSubmittedData({
-                    id: res.data.data._id.substring(0, 8).toUpperCase(),
+                    id: 'CL-' + res.data.data._id.slice(-8).toUpperCase(),
+                    possibleMatch: res.data.duplicateInfo?.possibleMatch === true,
                     department: res.data.data.department || "General Administration"
                 });
                 setStep(5); // Success step
@@ -240,7 +241,7 @@ export default function RegisterComplaint() {
                                     <Camera className="w-10 h-10 text-white" />
                                 </div>
                                 <h3 className="font-semibold text-lg text-slate-700 mb-2">Take or upload a photo</h3>
-                                <p className="text-sm text-slate-500 mb-6">JPG, PNG or HEIC · Max 10MB</p>
+                                <p className="text-sm text-slate-500 mb-6">JPEG, PNG or WebP · Max 5 MB</p>
                                 <div className="flex gap-4 justify-center">
                                     <Button variant="outline" className="border-teal-200 text-teal-700 hover:bg-teal-100" onClick={(e) => { e.stopPropagation(); fileInputRef.current.click(); }}>Open Camera</Button>
                                     <Button variant="outline" className="border-teal-200 text-teal-700 hover:bg-teal-100" onClick={(e) => { e.stopPropagation(); fileInputRef.current.click(); }}>Upload File</Button>
@@ -459,6 +460,7 @@ export default function RegisterComplaint() {
                         </div>
                         <div className="space-y-2">
                             <h2 className="text-3xl font-bold text-slate-800">Issue Reported!</h2>
+                            {submittedData.possibleMatch && <p role="status" className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">A nearby report may describe this issue. Your ticket stays separate while staff review it.</p>}
                             <p className="text-slate-500">Your complaint has been logged and assigned.</p>
                         </div>
                         <div className="max-w-md mx-auto bg-slate-50 border border-slate-200 p-6 rounded-xl relative overflow-hidden text-left">

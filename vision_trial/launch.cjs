@@ -6,6 +6,6 @@ Object.assign(process.env,{
   JWT_SECRET:crypto.randomBytes(48).toString('hex'),
   MONGODB_URI:'mongodb://127.0.0.1:27017/civic_clip_trial',
   CORS_ORIGIN:'http://localhost:5174',GEMINI_API_KEY:'',GROQ_API_KEY:'',
-  INCIDENT_REVIEW_ENABLED:'false',HOG_DIAGNOSTIC:'false'
+  INCIDENT_REVIEW_ENABLED:'true',DUPLICATE_DETECTION_ENABLED:'true',HOG_DIAGNOSTIC:'false'
 });
 require('../server/index');

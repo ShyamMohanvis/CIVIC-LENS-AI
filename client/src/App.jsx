@@ -25,7 +25,7 @@ function App() {
     <AuthProvider>
       {import.meta.env.VITE_CIVIC_TRIAL === 'true' &&
         <div role="note" className="bg-amber-100 text-amber-950 text-center text-sm px-3 py-2">
-          Local test only · Separate records · No emergency dispatch
+          Hackathon demo · Sample records · No emergency dispatch
         </div>}
       <Suspense fallback={<div role="status" className="p-6">Loading…</div>}>
       <Routes>

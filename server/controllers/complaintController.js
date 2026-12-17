@@ -197,7 +197,8 @@ exports.createComplaint = async (req, res) => {
             duplicateInfo: {
                 isDuplicate: duplicateResult.isDuplicate,
                 confidence: duplicateResult.confidence,
-                similarComplaints: duplicateResult.duplicates.length
+                similarComplaints: duplicateResult.duplicates.length,
+                possibleMatch: review.hints.length > 0
             },
             sla: {
                 deadline: newComplaint.slaDeadline,
