@@ -64,6 +64,9 @@ const validateTimestamp = (evidenceTimestamp, complaint) => {
     }
 
     const evTs = new Date(evidenceTimestamp);
+    if (typeof evidenceTimestamp !== 'string' || !Number.isFinite(evTs.getTime()) || evTs.getTime()>Date.now()) {
+        return {valid:false, reason:'Evidence capture time is invalid or in the future'};
+    }
     const createdAt = new Date(complaint.createdAt);
 
     if (evTs <= createdAt) {
@@ -153,7 +156,10 @@ const verifyResolutionEvidence = async ({ evidenceLat, evidenceLng, evidenceTime
 
     // 3. Image duplication check
     const evidenceHash = hashImage(evidenceImageBase64);
-    const imageDuplicationCheck = checkImageDuplication(evidenceHash, complaint);
+    // Original reports use the legacy MD5 of normalized JPEG base64. Keep SHA-256 for new evidence.
+    const originalFormatHash = require('./duplicateDetectionService').calculateImageHash(evidenceImageBase64);
+    const imageDuplicationCheck = checkImageDuplication(
+        complaint.imageHash?.length === 32 ? originalFormatHash : evidenceHash, complaint);
     if (imageDuplicationCheck.suspicious) reasons.push(imageDuplicationCheck.reason);
 
     // 4. AI confidence check

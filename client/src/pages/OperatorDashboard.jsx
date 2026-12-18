@@ -55,15 +55,18 @@ export default function OperatorDashboard() {
 
     useEffect(() => {
         fetchAssignedComplaints();
-        fetchActiveEmergencies();
         fetchReviewQueue();
 
         // Socket Connection
         const socket = io(API_ORIGIN);
         socketRef.current = socket;
 
+        let firstConnection = true;
+        fetchActiveEmergencies();
         socket.on('connect', () => {
-            console.log('✅ Operator connected to socket');
+            socket.emit('subscribe_emergency_alerts',localStorage.getItem('token'));
+            if (!firstConnection) fetchActiveEmergencies();
+            firstConnection = false;
         });
 
         socket.on('EMERGENCY_ESCALATED', (data) => {
@@ -83,18 +86,8 @@ export default function OperatorDashboard() {
             });
         });
 
-        socket.on('EMERGENCY_ACKNOWLEDGED', (data) => {
-            console.log('⚠️ NEW ACTIVE ALERT:', data);
-            setActiveAlerts(prev => {
-                const idToCheck = data.emergencyId || data._id || data.id;
-                if (prev.some(e => String(e.id || e._id) === String(idToCheck))) return prev;
-                return [{
-                    ...data,
-                    id: idToCheck,
-                    isNew: true
-                }, ...prev];
-            });
-        });
+        socket.on('emergency_acknowledged', fetchActiveEmergencies);
+        socket.on('NEW_SOS_ALERT', fetchActiveEmergencies);
 
         socket.on('EMERGENCY_RESOLVED', (data) => {
             console.log('✅ EMERGENCY RESOLVED:', data);

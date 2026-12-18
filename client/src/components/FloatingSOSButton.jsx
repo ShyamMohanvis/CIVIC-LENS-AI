@@ -50,6 +50,7 @@ function SOSModal({ onClose }) {
     const [countdown, setCountdown] = useState(5);
     const [emergencyId, setEmergencyId] = useState(null);
     const [acknowledged, setAcknowledged] = useState(false);
+    const [resolved,setResolved] = useState(false);
     const [verificationCode, setVerificationCode] = useState(null);
     const [timeRemaining, setTimeRemaining] = useState(null);
 
@@ -108,8 +109,14 @@ function SOSModal({ onClose }) {
             if (ttl>0) expiry=setTimeout(()=>setVerificationCode(null),ttl);
             setTimeRemaining(15 * 60);
         });
+        socket.on('SOS_CODE_EXPIRED', data => {
+            if (data.emergencyId === emergencyIdRef.current) {
+                clearTimeout(expiry);
+                setVerificationCode(null);
+            }
+        });
         socket.on("EMERGENCY_RESOLVED", data => {
-            if (data.emergencyId === emergencyIdRef.current) { setTimeRemaining(null); setVerificationCode(null); receiptRef.current=null; }
+            if (data.emergencyId === emergencyIdRef.current) { setResolved(true); clearTimeout(expiry); setTimeRemaining(null); setVerificationCode(null); receiptRef.current=null; }
         });
 
         return () => {
@@ -452,17 +459,17 @@ function SOSModal({ onClose }) {
                             </div>
                             <div>
                                 <p className="text-xl font-bold text-green-700">SOS report recorded</p>
-                                <p className="text-sm text-slate-500 mt-1">External dispatch unconfirmed. Call emergency services directly.</p>
+                                <p className="text-sm text-slate-500 mt-1">{import.meta.env.VITE_CIVIC_TRIAL === 'true' ? 'Simulation only. No emergency services contacted.' : 'External dispatch unconfirmed. Call emergency services directly.'}</p>
                             </div>
 
-                            {acknowledged ? (
+                            {resolved ? <p role="status">Emergency report closed</p> : acknowledged ? (
                                 <div className="px-4 py-3 bg-green-50 border-2 border-green-400 rounded-xl">
                                     <p className="font-bold text-green-700 text-sm">✅ Acknowledged by Command Centre</p>
                                     <p className="text-xs text-green-600 mt-0.5">Acknowledgment received. Dispatch unconfirmed.</p>
                                     {verificationCode && (
                                         <div className="mt-3 p-2 bg-white rounded-lg border border-green-200">
                                             <p className="text-xs text-slate-400 uppercase font-semibold">Verification Code</p>
-                                            <p className="text-2xl font-mono font-black text-slate-800 tracking-widest mt-1">{verificationCode}</p>
+                                            <p data-sos-code className="text-2xl font-mono font-black text-slate-800 tracking-widest mt-1">{verificationCode}</p>
                                             <p className="text-xs text-slate-400 mt-0.5">Share with the operator</p>
                                         </div>
                                     )}

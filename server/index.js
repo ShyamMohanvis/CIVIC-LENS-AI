@@ -220,6 +220,10 @@ io.on('connection', (socket) => {
             if (row) socket.emit('EMERGENCY_RESOLVED',{emergencyId:sos});
             return stopWatch();
           }
+          if (lastExpiry && (!row.verificationCode || !(row.codeExpiresAt>new Date()) || row.codeAttempts>=5)) {
+            lastExpiry=null;
+            socket.emit('SOS_CODE_EXPIRED',{emergencyId:sos});
+          }
           if (row.verificationCode && row.codeExpiresAt>new Date() && row.codeAttempts<5 &&
               lastExpiry!==+row.codeExpiresAt) {
             const code=require('./services/emergencyCode').open(row._id,row.verificationCode);

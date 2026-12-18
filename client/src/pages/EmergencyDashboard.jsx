@@ -15,6 +15,8 @@ export default function EmergencyDashboard() {
     const [isMonitoring, setIsMonitoring] = useState(true);
     const [unacknowledged, setUnacknowledged] = useState(new Set());
 
+    const [actionError,setActionError] = useState('');
+    const [busy,setBusy] = useState(null);
     const socketRef = useRef(null);
     const audioRef = useRef(null);
 
@@ -68,10 +70,8 @@ export default function EmergencyDashboard() {
             console.log('🚨 Disconnected from emergency alerts');
         });
 
-        // Also connect to dedicated emergency namespace
-        const emergencySocket = io(API_ORIGIN + '/emergency',{auth:{token:localStorage.getItem('token')}});
-        emergencySocket.on('NEW_SOS', (alertData) => {
-            console.log('🚨 NEW SOS (Emergency Channel):', alertData);
+        socket.on('EMERGENCY_STATUS_UPDATE', ({emergencyId,status}) => {
+            setEmergencies(rows => rows.map(row => row._id === emergencyId ? {...row,status} : row));
         });
     };
 
@@ -100,7 +100,7 @@ export default function EmergencyDashboard() {
                 status: 'pending',
                 isNew: true
             };
-            return [newEmergency, ...prev];
+            return [newEmergency, ...prev.filter(row => row._id !== newEmergency._id)];
         });
 
         // Flash notification
@@ -158,57 +158,31 @@ export default function EmergencyDashboard() {
         }
     };
 
-    const acknowledgeEmergency = (emergencyId) => {
-        // Stop alert sound
-        if (audioRef.current) {
-            audioRef.current.pause();
-            audioRef.current.currentTime = 0;
-        }
-
-        // Remove from unacknowledged
-        setUnacknowledged(prev => {
-            const newSet = new Set(prev);
-            newSet.delete(emergencyId);
-            return newSet;
-        });
-
-        // Emit acknowledgement to socket
-        if (socketRef.current) {
-            socketRef.current.emit('acknowledge_emergency', emergencyId, localStorage.getItem('token'));
-        }
-
-        // Update UI
-        setEmergencies(prev =>
-            prev.map(e =>
-                e._id === emergencyId ? { ...e, isNew: false } : e
-            )
-        );
-    };
-
-    const startAction = async (emergencyId) => {
-        acknowledgeEmergency(emergencyId);
-
+    const acknowledgeEmergency = async (emergencyId, dispatch = false) => {
+        if (busy) return;
+        setBusy(emergencyId);
+        setActionError('');
         try {
-            await axios.patch(`${API_ORIGIN}/api/emergencies/${emergencyId}/status`, {
-                status: 'dispatched',
-                respondingAgency: 'Emergency Response Team',
-                respondingOfficer: 'Admin'
+            const payload = {verificationCode:true};
+            if (dispatch) Object.assign(payload, {
+                status:'dispatched', respondingAgency:'Emergency Response Team', respondingOfficer:'Admin'
             });
-
-            fetchEmergencies();
-        } catch (error) {
-            console.error('Failed to update emergency:', error);
+            const {data} = await axios.patch(API_ORIGIN+'/api/emergencies/'+emergencyId+'/status', payload);
+            audioRef.current?.pause();
+            setUnacknowledged(prev => {
+                const pending = new Set(prev);
+                pending.delete(emergencyId);
+                return pending;
+            });
+            setEmergencies(rows => rows.map(row => row._id === emergencyId ? data.data : row));
+        } catch {
+            setActionError('Acknowledgement failed. Refresh the emergency list and try again.');
+        } finally {
+            setBusy(null);
         }
     };
 
-    const toggleMonitoring = () => {
-        setIsMonitoring(!isMonitoring);
-        if (!isMonitoring) {
-            connectToEmergencyChannel();
-        } else if (socketRef.current) {
-            socketRef.current.disconnect();
-        }
-    };
+    const toggleMonitoring = () => setIsMonitoring(current => !current);
 
     const requestNotificationPermission = () => {
         if ('Notification' in window && Notification.permission === 'default') {
@@ -229,6 +203,7 @@ export default function EmergencyDashboard() {
     return (
         <div className="page-wrapper bg-red-50 dark:bg-red-950/20">
             <div className="page-container page-section space-y-6">
+                {actionError && <p role="alert">{actionError}</p>}
                 {/* Header */}
                 <div className="flex items-center justify-between">
                     <div>
@@ -354,16 +329,16 @@ export default function EmergencyDashboard() {
                                                     </Badge>
                                                 </div>
                                                 <p className="text-sm text-muted-foreground mt-1">
-                                                    ID: {emergency._id.slice(-8)}
+                                                    ID: {emergency._id.slice(-8)} · {emergency.status}
                                                 </p>
                                             </div>
 
-                                            {isUnack && (
+                                            {emergency.status !== 'resolved' && (
                                                 <div className="space-x-2">
                                                     <Button
                                                         size="sm"
                                                         variant="outline"
-                                                        onClick={() => acknowledgeEmergency(emergency._id)}
+                                                        disabled={!!busy} onClick={() => acknowledgeEmergency(emergency._id)}
                                                     >
                                                         <CheckCircle className="w-4 h-4 mr-1" />
                                                         ACKNOWLEDGE
@@ -371,7 +346,7 @@ export default function EmergencyDashboard() {
                                                     <Button
                                                         size="sm"
                                                         className="bg-red-600 hover:bg-red-700"
-                                                        onClick={() => startAction(emergency._id)}
+                                                        disabled={!!busy || emergency.status !== 'pending'} onClick={() => acknowledgeEmergency(emergency._id,true)}
                                                     >
                                                         <AlertTriangle className="w-4 h-4 mr-1" />
                                                         START ACTION
@@ -397,7 +372,7 @@ export default function EmergencyDashboard() {
 
                                             <div className="flex items-center gap-2">
                                                 <Phone className="w-4 h-4 text-green-600" />
-                                                <span>{emergency.nearbyServices?.length || 3} services nearby</span>
+                                                <span>{emergency.nearbyServices?.length || 0} services nearby</span>
                                             </div>
                                         </div>
 

@@ -50,6 +50,14 @@ Run `node tests/workflow.cjs` after installing the server dependencies to check 
 
 If a download is interrupted, run the same launcher command again. Keep .local on D: and out of Git. The first setup requires network access. If a checksum fails, move the mismatched file aside before retrying.
 
+## Dashboard and emergency tests
+
+Run `npm.cmd --prefix tests run dashboards` after installing the test dependencies above. Keep ports 5097 and 5189 free. The test builds a separate local UI, signs into four Chrome sessions and uses a disposable MongoDB database. The workflow uses simulated GPS, sample photos, temporary MFA accounts and a local SOS receipt. No emergency call or external dispatch is made.
+
+In the operator dashboard, claim a report and submit a new on-site repair photo. Municipal and state administrators can refresh their dashboards to compare the original and repair images, return the job or approve it. Approval records a human decision. The automated test only exercises that decision path. The location screen works without map tiles. Set VITE_MAPTILER_KEY before building only if you want the external map provider to receive coordinates.
+
+In the citizen SOS panel keep the receipt open. In the admin emergency dashboard, Start Action issues a temporary code to the reporter. Acknowledge can issue a replacement. The operator enters the code to close the report. Real telephone links on the SOS page are separate from the simulation.
+
 ## Repository guide
 
 - [client](client) contains the React UI and [server](server) contains the API, authentication and complaint workflows.

@@ -11,7 +11,7 @@ const { setSLA, updateSLAMetrics } = require('../services/slaManagementService')
 const { logAction } = require('../services/auditLoggingService');
 const { calculateImageHash } = require('../services/duplicateDetectionService');
 const classify = require('../services/hog');
-const { verifyResolution } = require('../services/resolutionVerificationService');
+
 const { notifySlaBreach } = require('../services/notificationService');
 const sharp = require('sharp');
 
@@ -317,7 +317,7 @@ exports.getComplaints = async (req, res) => {
 exports.updateComplaintStatus = async (req, res) => {
     try {
         const { id } = req.params;
-        const { status, resolutionImage, evidenceMetadata } = req.body;
+        const { status } = req.body;
         const actor=String(req.user._id);
         const actorRole=req.user.role==='MUNICIPAL_OPERATOR'?'engineer':'admin';
 
@@ -326,71 +326,19 @@ exports.updateComplaintStatus = async (req, res) => {
             return res.status(404).json({ success: false, error: 'Complaint not found' });
         }
 
-            if (req.user.role === 'MUNICIPAL_OPERATOR' && complaint.assignedTo &&
-                String(complaint.assignedTo)!==String(req.user._id)) {
-                return res.status(403).json({error:'Assigned to another operator.'});
-            }
-        if (complaint.assignedTo && status==='resolved') {
+        if (req.user.role === 'MUNICIPAL_OPERATOR' && complaint.assignedTo &&
+            String(complaint.assignedTo)!==String(req.user._id)) {
+            return res.status(403).json({error:'Assigned to another operator.'});
+        }
+        if (status==='resolved' || (complaint.status==='resolved' && complaint.requiresManualReview)) {
             return res.status(422).json({error:'Submit evidence through the resolution endpoint.'});
         }
-        // ── Evidence Validation (GPS + Timestamp) — FR-39 / VULN-027 ──
-        if (status === 'resolved' && evidenceMetadata) {
-            const evidenceTime = new Date(evidenceMetadata.timestamp || Date.now());
-            
-            // 1. Timestamp validation (must be after creation and after assignment)
-            if (evidenceTime < complaint.createdAt) {
-                return res.status(400).json({ success: false, error: 'Evidence timestamp cannot be before complaint creation.' });
-            }
-            if (complaint.assignedAt && evidenceTime < complaint.assignedAt) {
-                return res.status(400).json({ success: false, error: 'Evidence timestamp must be after assignment.' });
-            }
-
-            // 2. GPS validation (must be within 50m)
-            if (evidenceMetadata.lat && evidenceMetadata.lng && complaint.location?.coordinates) {
-                const distance = getDistanceFromLatLonInM(
-                    evidenceMetadata.lat, evidenceMetadata.lng,
-                    complaint.location.coordinates[1], complaint.location.coordinates[0]
-                );
-                
-                if (distance > 50) {
-                    return res.status(400).json({ 
-                        success: false, 
-                        error: `Evidence GPS validation failed. Image is ${Math.round(distance)}m away from complaint location (max allowed: 50m).` 
-                    });
-                }
-            }
-        }
-
         const oldStatus = complaint.status;
         complaint.status = status;
 
         // Reset the dual timer on status transition — FR-27
         if (oldStatus !== status) {
             complaint.lastStatusChangeAt = new Date();
-        }
-
-        if (status === 'resolved') {
-            complaint.resolvedAt = new Date();
-            if (resolutionImage) {
-                complaint.resolutionImage = resolutionImage;
-                
-                // ── AI Resolution Verification (Phase B1) ──
-                const verification = await verifyResolution(complaint.imageUrl, resolutionImage, complaint);
-                complaint.resolutionVerified = verification.issueResolved;
-                complaint.resolutionConfidence = verification.confidence;
-
-                // Log verification context
-                complaint.updates.push({
-                    message: `AI Verification: ${verification.issueResolved ? 'Passed' : 'Failed'} (${(verification.confidence * 100).toFixed(1)}% confidence)`,
-                    timestamp: new Date(),
-                    actor: 'system',
-                    actorRole: 'system'
-                });
-
-                if (verification.requiresManualReview) {
-                    console.warn(`⚠️ Resolution flagged for manual review: ${id}`);
-                }
-            }
         }
 
         // ── 2× SLA Breach Auto-Escalation Check — FR-27 / VULN-028 ──
@@ -430,7 +378,7 @@ exports.updateComplaintStatus = async (req, res) => {
         await logAction(complaint, 'updated', actor, actorRole, {
             oldStatus,
             newStatus: status,
-            resolutionImage: !!resolutionImage
+            resolutionImage: false
         }, req.ip);
 
         await updateSLAMetrics(complaint);
@@ -520,23 +468,6 @@ function mapCategoryToDepartment(category) {
     return map[category] || 'Municipal Corporation';
 }
 
-// Helper: Haversine distance in meters
-function getDistanceFromLatLonInM(lat1, lon1, lat2, lon2) {
-    const R = 6371e3; // Radius of the earth in m
-    const dLat = deg2rad(lat2 - lat1);
-    const dLon = deg2rad(lon2 - lon1);
-    const a =
-        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-        Math.cos(deg2rad(lat1)) * Math.cos(deg2rad(lat2)) *
-        Math.sin(dLon / 2) * Math.sin(dLon / 2);
-    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    return R * c; // Distance in m
-}
-
-function deg2rad(deg) {
-    return deg * (Math.PI / 180);
-}
-
 /**
  * ── Phase E: Human Review Queue ──
  * GET /api/complaints/queue/review
@@ -577,6 +508,8 @@ exports.submitHumanReview = async (req, res) => {
         const complaint = await Complaint.findOne({_id:id,...reviewScope(req.user)});
         if (!complaint) return res.status(404).json({ success: false, error: 'Complaint not found' });
 
+        if (complaint.status !== 'pending') return res.status(409).json({error:'Only pending categories can be reviewed.'});
+        complaint.$where = {status:'pending'};
         // Apply operator overrides
         if (category) complaint.category = category;
         if (department) complaint.department = department;

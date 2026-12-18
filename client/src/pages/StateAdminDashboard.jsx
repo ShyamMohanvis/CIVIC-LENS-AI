@@ -1,3 +1,4 @@
+import RepairReview from '@/components/RepairReview';
 import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
@@ -118,6 +119,11 @@ export default function StateAdminDashboard() {
                             </Button>
                         </div>
                     </div>
+
+                    <div className="mb-4">
+                        <Button variant="outline" onClick={() => navigate('/emergency-dashboard')}>Emergency dashboard</Button>
+                    </div>
+                    <RepairReview complaints={complaints} refresh={fetchAll} />
 
                     {/* KPI Row */}
                     <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">

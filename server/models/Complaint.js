@@ -151,6 +151,7 @@ const ComplaintSchema = new mongoose.Schema({
 
     // Resolution Verification
     resolutionImage: { type: String },
+    resolutionImageHash: {type:String, select:false},
     resolutionVerified: { type: Boolean, default: false },
     resolutionConfidence: { type: Number, min: 0, max: 1 },
 

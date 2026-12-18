@@ -27,7 +27,7 @@ async function run() {
   await mongo.connect(uri);
   const child = spawn(process.execPath,['index.js'],{
     cwd:path.resolve(__dirname,'../server'),windowsHide:true,stdio:'ignore',
-    env:{...process.env,HOST:'127.0.0.1',PORT:'5097',MONGODB_URI:uri,NODE_ENV:'test',
+    env:{...process.env,HOST:'127.0.0.1',PORT:'5097',CORS_ORIGIN:'http://127.0.0.1:5189',MONGODB_URI:uri,NODE_ENV:'test',
       JWT_SECRET:randomBytes(48).toString('hex'),GEMINI_API_KEY:'',GROQ_API_KEY:'',
       INCIDENT_REVIEW_ENABLED:'true',DUPLICATE_DETECTION_ENABLED:'true'}
   });
@@ -61,10 +61,16 @@ async function run() {
     assert.equal(await Complaint.countDocuments(),2);
     assert(second.duplicateInfo.possibleMatch || second.duplicateInfo.isDuplicate);
     console.log('PASS duplicate hint without merge');
+    const users={citizen:{employeeId:email}};
     for(const role of ['MUNICIPAL_OPERATOR','MUNICIPAL_ADMIN','STATE_ADMIN']){
       const employeeId='TEST'+randomBytes(5).toString('hex').toUpperCase();
       const secret=otp.generateSecret();
       const user=await User.create({employeeId,password,name:'Test '+role,role,email:employeeId+'@demo.gov.in',createdBy:new mongo.Types.ObjectId(),isVerified:true,mfaEnabled:true,mfaSecret:secret,jurisdiction:{ulbCode:'UP-LKO-001',city:'Lucknow',state:'Uttar Pradesh'}});
+      if(process.argv.includes('--dashboards')){
+        const page={MUNICIPAL_OPERATOR:'operator',MUNICIPAL_ADMIN:'admin',STATE_ADMIN:'state'}[role];
+        users[page]={employeeId,secret};
+        continue;
+      }
       const challenge=await request('auth/login',{employeeId,password});
       assert(challenge.mfaRequired && !challenge.token);
       const login=await request('auth/mfa/verify',{challenge:challenge.challenge,userId:user.id,token:otp.generateSync({secret})});
@@ -76,9 +82,10 @@ async function run() {
         console.log('PASS concurrent assignment');
       }
     }
+    if(process.argv.includes('--dashboards'))await require('./dashboards.cjs')(users,password,id);
   } finally {
     child.kill();
     if(mongo.connection.name===db)await mongo.connection.dropDatabase();
   }
 }
-run().catch(e=>{console.error(e.message);process.exitCode=1}).finally(()=>mongo.disconnect());
+run().catch(e=>{console.error(e.stack);process.exitCode=1}).finally(()=>mongo.disconnect());

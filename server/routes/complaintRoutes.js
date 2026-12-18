@@ -70,6 +70,32 @@ router.patch('/:id/review',
 
 // ─── Status Update ────────────────────────────────────────────────────────────
 // PATCH /api/complaints/:id/status — Operators and admins
+router.patch('/:id/inspection', authenticate, authorize('MUNICIPAL_ADMIN','STATE_ADMIN'), async (req,res,next) => {
+    try {
+        const {decision,resolvedAt} = req.body || {};
+        if (!/^[a-f0-9]{24}$/i.test(req.params.id) || !['approve','return'].includes(decision) ||
+            typeof resolvedAt !== 'string' || !Number.isFinite(Date.parse(resolvedAt))) return res.sendStatus(422);
+        const approved = decision === 'approve';
+        const now = new Date();
+        const message = approved ? 'Repair approved after inspection.' : 'Repair returned for further work.';
+        const actor = String(req.user._id);
+        const ticket = await Complaint.findOneAndUpdate({
+            _id:req.params.id,...complaintController.reviewScope(req.user), status:'resolved',
+            resolvedAt:new Date(resolvedAt), requiresManualReview:true, resolutionVerified:false,
+            resolutionImage:/^data:image[/]/, assignedTo:{$ne:req.user._id}
+        },{
+            $set:{requiresManualReview:false,resolutionVerified:approved,
+                ...(!approved ? {status:'in_progress',resolvedAt:null,lastStatusChangeAt:now,assignedAt:now} : {})},
+            $push:{
+                updates:{actor,actorRole:'admin',message,timestamp:now},
+                auditLog:{actor,actorRole:req.user.role,action:approved?'verified':'reopened',timestamp:now,metadata:{decision,resolvedAt}}
+            }
+        },{new:true,runValidators:true}).select('_id');
+        if (!ticket) return res.status(409).json({error:'Inspection unavailable. Refresh the dashboard.'});
+        res.json({success:true,message});
+    } catch(error) {next(error);}
+});
+
 router.patch('/:id/claim', authenticate, authorize('MUNICIPAL_OPERATOR'), async (req,res,next)=>{
     try {
         if (!/^[a-f0-9]{24}$/i.test(req.params.id)) return res.sendStatus(400);
@@ -123,34 +149,43 @@ router.post('/:id/resolve',
                 return res.status(409).json({ success: false, error: 'Complaint is already resolved.' });
             }
 
-            if (req.user.role === 'MUNICIPAL_OPERATOR' && complaint.assignedTo &&
+            if (complaint.assignedTo &&
                 String(complaint.assignedTo)!==String(req.user._id)) {
                 return res.status(403).json({error:'Assigned to another operator.'});
             }
-            if (complaint.assignedTo && !req.file) return res.status(422).json({error:'Attach repair evidence.'});
+            if (!complaint.assignedTo || !complaint.assignedAt) return res.status(409).json({error:'Claim the complaint before resolving it.'});
+            if (!req.file) return res.status(422).json({error:'Attach repair evidence.'});
             // Parse evidence data from request
             const { evidenceLat, evidenceLng, evidenceTimestamp, notes } = req.body;
 
-            // Read evidence image if uploaded
-            let evidenceImageBase64 = null;
-            if (req.file) {
-                const fs = require('fs');
-                const buf = fs.readFileSync(req.file.path);
-                evidenceImageBase64 = `data:${req.file.mimetype};base64,${buf.toString('base64')}`;
-                fs.unlinkSync(req.file.path);
+            const coordinates = [evidenceLat, evidenceLng];
+            if (coordinates.some((v,i)=>typeof v !== 'string' || !v.trim() || !Number.isFinite(Number(v)) ||
+                Math.abs(Number(v)) > [90,180][i])) {
+                return res.status(422).json({error:'Valid repair coordinates required.'});
+            }
+            let evidenceImageBase64;
+            try {
+                const image = require('sharp')(req.file.path,{limitInputPixels:35000000,failOn:'error'});
+                const meta = await image.metadata();
+                if (!['jpeg','png','webp'].includes(meta.format) || meta.pages>1) throw Error('Invalid image');
+                const buf = await image.rotate().resize(1920,1080,{fit:'inside',withoutEnlargement:true})
+                    .jpeg({quality:80,mozjpeg:true}).toBuffer();
+                evidenceImageBase64 = 'data:image/jpeg;base64,' + buf.toString('base64');
+            } catch {
+                return res.status(422).json({error:'Attach a valid JPEG, PNG or WebP repair photo.'});
             }
 
             // Run all evidence validation checks
             const verification = await verifyResolutionEvidence({
                 evidenceLat: evidenceLat ? parseFloat(evidenceLat) : null,
                 evidenceLng: evidenceLng ? parseFloat(evidenceLng) : null,
-                evidenceTimestamp: evidenceTimestamp || new Date().toISOString(),
+                evidenceTimestamp,
                 evidenceImageBase64,
                 complaint
             });
 
             // If GPS or timestamp checks fail — hard reject
-            if (!verification.gpsCheck.valid || !verification.timestampCheck.valid) {
+            if (!verification.gpsCheck.valid || !verification.timestampCheck.valid || verification.imageDuplicationCheck.suspicious) {
                 return res.status(422).json({
                     success: false,
                     error: 'Evidence validation failed. Resolution rejected.',
@@ -240,7 +275,8 @@ router.post('/:id/resolve',
             });
 
         } catch (err) {
-            console.error('[Resolve] Error:', err);
+            if (err.name==='DocumentNotFoundError' || err.name==='VersionError') return res.sendStatus(409);
+            console.error('[Resolve] Error:', err.name);
             res.status(500).json({ success: false, error: 'Server Error', details: err.message });
         }
     }

@@ -1,3 +1,4 @@
+import RepairReview from '@/components/RepairReview';
 import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
@@ -140,6 +141,11 @@ export default function MunicipalAdminDashboard() {
 
                     {/* AI Pulse Widget */}
                     <AIPulseWidget />
+
+                    <div className="mb-4">
+                        <Button variant="outline" onClick={() => navigate('/emergency-dashboard')}>Emergency dashboard</Button>
+                    </div>
+                    <RepairReview complaints={complaints} refresh={fetchAll} />
 
                     {/* 6-Stat KPI Strip */}
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">

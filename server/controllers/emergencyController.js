@@ -168,6 +168,7 @@ const updateEmergencyStatus = async (req, res) => {
         }
 
         if (status && !['pending','dispatched','on_site','resolved'].includes(status)) return res.sendStatus(422);
+        if (status === 'resolved') return res.status(409).json({error:'Verify the citizen code to resolve.'});
         const oldStatus = emergency.status;
 
         // Only update status if explicitly provided
@@ -195,16 +196,6 @@ const updateEmergencyStatus = async (req, res) => {
             emergency.verificationCode = require('../services/emergencyCode').seal(emergency._id,
                 String(require('node:crypto').randomInt(1000, 10000)));
         }
-        if (status === 'resolved' && emergency.verificationCode) {
-            return res.status(409).json({error:'Verify the active code to resolve'});
-        }
-
-        if (status === 'resolved') {
-            emergency.emergencyResponse.resolvedAt = new Date();
-            const resolutionTime = (emergency.emergencyResponse.resolvedAt - emergency.createdAt) / (1000 * 60);
-            emergency.emergencyResponse.resolutionTime = Math.round(resolutionTime);
-        }
-
         if (status) {
             emergency.checkSLABreach();
         }

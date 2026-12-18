@@ -37,6 +37,8 @@ export default function RegisterComplaint() {
     // Form State
     const [image, setImage] = useState(null);
     const [file, setFile] = useState(null);
+    const [mapFailed, setMapFailed] = useState(false);
+    const mapKey = import.meta.env.VITE_MAPTILER_KEY;
     const [location, setLocation] = useState(null);
     const [description, setDescription] = useState("");
     const [selectedCategory, setSelectedCategory] = useState("");
@@ -303,11 +305,14 @@ export default function RegisterComplaint() {
 
                         <Card className="overflow-hidden shadow-lg border-0 border-t-4 border-t-teal-500">
                             <div className="h-64 bg-slate-200 relative">
-                                {/* Mock Map Background */}
-                                <img src={`https://api.maptiler.com/maps/streets-v2/static/${location?.lng || 77.2090},${location?.lat || 28.6139},14/800x400.png?key=OPB1aI0Q7Yf8M7a0Xl03`} 
-                                     alt="Map" className="w-full h-full object-cover grayscale opacity-70" 
-                                     onError={(e) => { e.target.style.display='none'; e.target.parentElement.innerHTML = '<div class="w-full h-full flex flex-col items-center justify-center bg-slate-100"><MapPin class="w-8 h-8 text-slate-300 mb-2"/><span class="text-slate-400 text-sm">Interactive Map Unavailable</span></div>'}} />
-                                
+                                {location && mapKey && !mapFailed ? (
+                                    <img src={`https://api.maptiler.com/maps/streets-v2/static/${location.lng},${location.lat},14/800x400.png?key=${encodeURIComponent(mapKey)}`}
+                                        alt="Map" className="w-full h-full object-cover grayscale opacity-70"
+                                        onError={() => setMapFailed(true)} />
+                                ) : location && (
+                                    <span className="absolute bottom-3 left-3 text-xs text-slate-700">GPS coordinates only · Map unavailable</span>
+                                )}
+
                                 {isLocating ? (
                                     <div className="absolute inset-0 bg-white/60 backdrop-blur-sm flex flex-col items-center justify-center">
                                         <Navigation className="w-10 h-10 text-teal-600 animate-bounce drop-shadow-lg mb-4" />

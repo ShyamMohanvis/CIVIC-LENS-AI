@@ -7,23 +7,12 @@ import { AlertTriangle, Phone, Shield, MapPin, Loader2 } from "lucide-react";
 export default function SOS() {
     const [location, setLocation] = useState(null);
     const [loading, setLoading] = useState(true);
-    const [nearbyServices, setNearbyServices] = useState([]);
-
     useEffect(() => {
-        // Mock location for testing (GPS disabled for easier demo)
-        setLoading(true);
-        setTimeout(() => {
-            setLocation({
-                lat: 28.6139, // New Delhi coordinates
-                lng: 77.2090,
-            });
-            setNearbyServices([
-                { name: "Central Police Station", distance: "1.2 km", phone: "100" },
-                { name: "City General Hospital", distance: "2.5 km", phone: "108" },
-                { name: "Fire Brigade HQ", distance: "3.0 km", phone: "101" }
-            ]);
+        if (!navigator.geolocation) { setLoading(false); return; }
+        navigator.geolocation.getCurrentPosition(({coords}) => {
+            setLocation({lat:coords.latitude,lng:coords.longitude});
             setLoading(false);
-        }, 500);
+        }, () => setLoading(false), {timeout:10000,maximumAge:0});
     }, []);
 
     return (
@@ -46,7 +35,7 @@ export default function SOS() {
 
                     <h1 className="text-3xl font-bold text-red-700 dark:text-red-400">EMERGENCY SOS</h1>
                     <p className="max-w-xs text-muted-foreground">
-                        Press/Hold to contact nearest emergency services immediately.
+                        Use the SOS button to report an emergency. The phone links below place real calls.
                     </p>
 
                     {loading ? (
@@ -76,24 +65,7 @@ export default function SOS() {
                         </Button>
                     </div>
 
-                    {nearbyServices.length > 0 && (
-                        <div className="w-full max-w-sm mt-8 text-left">
-                            <h3 className="mb-3 text-lg font-semibold text-gray-800 dark:text-gray-200">Nearby Services</h3>
-                            <div className="space-y-3">
-                                {nearbyServices.map((service, index) => (
-                                    <div key={index} className="flex items-center justify-between p-3 bg-white border rounded-lg shadow-sm dark:bg-gray-800 border-red-100 dark:border-red-900/50">
-                                        <div>
-                                            <p className="font-medium text-gray-900 dark:text-gray-100">{service.name}</p>
-                                            <p className="text-xs text-muted-foreground">{service.distance} away</p>
-                                        </div>
-                                        <Button asChild size="sm" variant="outline" className="text-red-600 border-red-200 hover:bg-red-50 hover:text-red-700">
-                                            <a href={`tel:${service.phone}`}>Call</a>
-                                        </Button>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    )}
+
                 </div>
             </div>
         </div>
