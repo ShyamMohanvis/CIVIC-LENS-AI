@@ -1,4 +1,0 @@
-Before free bytes 14818684928
-After free bytes 14745169920
-V4 logical bytes 71337478
-10 GB reserve preserved. No existing dataset, cache or research checkpoint removed. Only the current experimental model and two head winners retained alongside existing assets. Earlier iteration metrics preserved under initial/. No duplicate model download.

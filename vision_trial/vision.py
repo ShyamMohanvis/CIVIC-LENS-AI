@@ -69,25 +69,6 @@ def scores(x,text,expanded,alpha):
   out.append(alpha*z[:,-1]+(1-alpha)*z[:,-2:].mean(1))
   i+=n
  return np.stack(out,axis=1)
-def data():
- return list(csv.DictReader(open(repo/'classifier_v6/split.csv',encoding='utf8')))
-if __name__=='__main__':
- name=sys.argv[1];t=time.perf_counter()
- model=Vision(name,True)
- print(name,model.device,'load',time.perf_counter()-t,flush=True)
- rows=data();x=[];good=[]
- t=time.perf_counter()
- for i in range(0,len(rows),4):
-  batch=[]
-  for r in rows[i:i+4]:
-   path=repo/'classifier_v6'/r['path'];assert digest(path)==r['sha256']
-   try:im=prep(path.read_bytes());good.append(True)
-   except ValueError:im=Image.new('RGB',(256,256));good.append(False)
-   batch.append(im)
-  x.extend(model.encode(batch))
- np.savez(root/(name+'.npz'),x=x,good=good,ids=[r['sha256'] for r in rows])
- print('encoded',len(x),time.perf_counter()-t,'rejected',good.count(False),flush=True)
-
 def supplement(s,x,probes):
  for k,v in probes.items():
   sim=np.sort(x@v.T,axis=1)

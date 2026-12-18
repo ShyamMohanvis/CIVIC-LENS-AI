@@ -8,21 +8,23 @@ $env:VITE_API_URL='http://127.0.0.1:5074'
 function Read-TrialStatus {
     try { (Invoke-RestMethod -Uri 'http://127.0.0.1:5074/health' -TimeoutSec 2).visionTrial } catch { 'offline' }
 }
+$expected=if ($env:CIVIC_LOCAL_MODE -eq 'run') {'disabled'} else {'ready'}
 $backend=Read-TrialStatus
+if ($backend -ne 'offline' -and $backend -ne $expected -and $backend -ne 'warming') {throw 'A different mode is running. Stop the previous demo first.'}
 if ($backend -eq 'offline') {
     if (Get-NetTCPConnection -LocalPort 5074 -State Listen -ErrorAction SilentlyContinue) {throw 'Port 5074 is occupied.'}
     $worker=Start-Process node.exe -ArgumentList 'vision_trial/launch.cjs' -WorkingDirectory $repo -WindowStyle Hidden -PassThru -RedirectStandardOutput "$PSScriptRoot/start.log" -RedirectStandardError "$PSScriptRoot/start.err"
 }
 for($i=0;$i -lt 100;$i++){
     if($worker -and $worker.HasExited){ throw 'Trial failed to start. Check start.err and MongoDB.' }
-    if((Read-TrialStatus) -eq 'ready'){break}
+    if((Read-TrialStatus) -eq $expected){break}
     Start-Sleep -Seconds 1
 }
-if((Read-TrialStatus) -ne 'ready'){throw 'Trial worker unavailable. Check model checksums and logs.'}
+if((Read-TrialStatus) -ne $expected){throw 'Trial worker unavailable. Check model checksums and logs.'}
 if (!(Get-NetTCPConnection -LocalPort 5174 -State Listen -ErrorAction SilentlyContinue)){
     Push-Location $repo
     try {
-        npm.cmd --prefix client run build -- --outDir ../vision_trial/build
+        npm.cmd --prefix client run build -- --outDir ../vision_trial/build --emptyOutDir
         if($LASTEXITCODE){throw 'Trial build failed'}
         Start-Process node.exe -ArgumentList 'node_modules/vite/bin/vite.js','preview','--outDir','../vision_trial/build','--host','localhost','--port','5174','--strictPort' -WorkingDirectory "$repo/client" -WindowStyle Hidden -RedirectStandardOutput "$PSScriptRoot/preview.log" -RedirectStandardError "$PSScriptRoot/preview.err"
     } finally {Pop-Location}

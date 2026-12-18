@@ -17,7 +17,7 @@ function pump(){
 function start(){
     if(!trial || instance || Date.now()<backoff) return;
     const folder=path.resolve(__dirname,'../../vision_trial');
-    const python=process.env.CIVIC_PYTHON || path.resolve(folder,'../../CivicLensAI_913_ULTIMATE_FINAL/.venv-cuda/Scripts/python.exe');
+    const python=process.env.CIVIC_PYTHON || path.resolve(folder,'../.local/venv/Scripts/python.exe');
     const env={};
     for(const k of ['SystemRoot','PATH','WINDIR','PATHEXT','USERPROFILE','LOCALAPPDATA','CUDA_PATH']) if(process.env[k]) env[k]=process.env[k];
     const child=spawn(python,['-B','-u','worker.py'],{cwd:folder,windowsHide:true,stdio:['pipe','pipe','inherit'],

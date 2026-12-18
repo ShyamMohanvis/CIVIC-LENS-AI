@@ -1,174 +1,42 @@
-## Hackathon demo and datasets
+# Civic Lens AI
 
-[Demo instructions and rollback](vision_trial/MVP_START.md) · [Test results](vision_trial/mvp5/results.json) · [Dataset credits](datasets/README.md) · [Training archive](https://github.com/ShyamMohanvis/CIVIC-LENS-AI/releases/tag/hackathon-mvp-2436)
+Report a civic problem, confirm its category and location, then track the repair. This Windows demo uses a local MongoDB database. Emergency dispatch is simulated.
 
-The local research demo requires citizen confirmation. Emergency dispatch is simulated. Five-class checkpoints are under vision_trial/mvp5. The 207-entry historical replay scored 169 labelled entries. No independent production acceptance is claimed.
+## Start locally
 
-The launcher targets the original Windows D-drive workspace with local MongoDB, Node dependencies and a CUDA Python environment. A fresh clone requires dependency setup. The two external vision weights are excluded. See [upstream model terms](classifier_v3/REGISTER.md) and the checksum receipts in classifier_v3. Apple MobileCLIP is restricted to noncommercial scientific research. Do not use it for product development or deployment. Do not publish private evaluation data or real complaints.
+Install [Git](https://git-scm.com/downloads/win), [Node.js 22.12+](https://nodejs.org/en/download) with npm and [MongoDB Community](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-windows/) as a running Windows service. Use PowerShell on D: with at least 11 GB free. No API keys or .env file are needed for the demo.
 
-# 🏛️ CIVIC LENS AI
+~~~powershell
+Set-Location D:\
+git clone --depth 1 https://github.com/ShyamMohanvis/CIVIC-LENS-AI.git
+Set-Location CIVIC-LENS-AI
+.\civic.ps1 run
+~~~
 
-> One-click AI-powered civic issue reporting with automatic department routing, duplicate detection, live tracking, and emergency escalation.
+Open [Civic Lens](http://localhost:5174/demo.html). Register with demo details, upload a photo from [demo-photos](vision_trial/hack/demo-photos), choose the category, allow GPS and submit. Track CL-AF4DB0B0 for an example. The six sample records are inserted once in civic_clip_trial. The API runs at http://127.0.0.1:5074/health. Sessions expire on server restart.
 
-## 🎯 Features
+The default mode uses manual category selection. For staff accounts run the following in a private terminal, keeping the password and authenticator key private. Other roles include MUNICIPAL_ADMIN and STATE_ADMIN.
 
-- **📸 Register Complaint**: Capture photos, auto-detect location, AI classification
-- **📍 Track Complaint**: Real-time status updates with visual timeline
-- **🚨 SOS Emergency**: Quick access to emergency services with geolocation
-- **👮 Admin Portal**: Dashboard for government officials to manage complaints
+~~~powershell
+node vision_trial/hackEnroll.cjs MUNICIPAL_OPERATOR
+~~~
 
-## 🚀 Quick Start
+## AI and training
 
-### Prerequisites
-- Node.js (v16+)
-- MongoDB (local or Atlas)
+Install [64-bit Python 3.12 with the Windows launcher](https://www.python.org/downloads/release/python-31210/) and a current [NVIDIA driver](https://www.nvidia.com/en-us/drivers/) for CUDA 12.6. Allow 20 GB free before a fresh installation. The first invocation creates a local Python environment and fetches the required resources. To reuse a compatible environment set CIVIC_PYTHON to its absolute python.exe path.
 
-### Installation
+| Command | Result |
+| --- | --- |
+| `.\civic.ps1 research` | Local six-category suggestions with citizen confirmation. Downloads verified CLIP and MobileCLIP resources. |
+| `.\civic.ps1 train` | Downloads and verifies the [training archive](datasets/README.md) and both backbones. Trains MobileNetV3 and EfficientNet-B0 heads on CUDA. No app or database required. |
 
-1. **Clone and Install**
-```bash
-# Install server dependencies
-cd server
-npm install
+Choose research mode instead of run at startup only for permitted noncommercial scientific research under the [Apple terms](classifier_v3/Apple.license). Product development is excluded. See also the [OpenAI license](classifier_v3/OpenAI.license). Stop the demo servers before switching modes. If PowerShell script execution is restricted, use a process-scoped invocation such as `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\civic.ps1 run` for the locally cloned script.
 
-# Install client dependencies
-cd ../client
-npm install
-```
+Training writes checkpoints, split assignments and benchmark.json to a new timestamped folder under .local/runs. It leaves the bundled advisor untouched. The five supervised labels are pothole, garbage, open manhole, infrastructure damage and background. Streetlight damage and water leaks use provisional references. The development split is image-based and does not establish independent accuracy. Always check the suggestion.
 
-2. **Configure Environment**
-```bash
-# In server directory, create .env file
-cp .env.example .env
-# Edit .env with your MongoDB URI if needed
-```
+## Repository guide
 
-3. **Run the Application**
-```bash
-# Terminal 1: Start Backend
-cd server
-node index.js
-
-# Terminal 2: Start Frontend
-cd client
-npm run dev
-```
-
-4. **Access the App**
-- Frontend: http://localhost:5173
-- Backend API: http://localhost:5000
-
-## 📁 Project Structure
-
-```
-CIVI Lens/
-├── client/                 # React Frontend
-│   ├── src/
-│   │   ├── pages/         # Home, Register, Track, SOS, Admin
-│   │   ├── components/    # ShadCN UI components
-│   │   └── lib/           # Utilities
-│   └── package.json
-│
-└── server/                # Node.js Backend
-    ├── controllers/       # Business logic
-    ├── models/            # MongoDB schemas
-    ├── routes/            # API endpoints
-    ├── utils/             # AI service (mock)
-    └── package.json
-```
-
-## 🛠️ Tech Stack
-
-**Frontend**
-- React + Vite
-- Tailwind CSS v4
-- ShadCN UI
-- Axios
-- React Router
-- Leaflet.js (maps)
-
-**Backend**
-- Node.js + Express
-- MongoDB + Mongoose
-- Socket.IO (real-time)
-- Cloudinary (image storage)
-- Multer (file upload)
-
-## 🎨 Key Flows
-
-### Flow 1: Register Complaint
-1. User opens camera/uploads image
-2. Geolocation auto-detected
-3. AI classifies issue type
-4. System checks for duplicates (within 100m)
-5. Routes to appropriate department
-6. Saves to database
-
-### Flow 2: Track Complaint
-1. Displays all complaints
-2. Color-coded status badges
-3. Shows location, date, department
-4. Real-time updates via Socket.IO
-
-### Flow 3: SOS Emergency
-1. Auto-detects user location
-2. Shows nearby emergency services
-3. One-tap calling for Police/Ambulance
-4. Can register emergency complaint
-
-### Flow 4: Admin Portal
-1. View all complaints in table
-2. Update status (Pending → In Progress → Resolved)
-3. Dashboard with statistics
-
-## 🔧 Configuration
-
-### MongoDB
-Default: `mongodb://localhost:27017/civic-lens`
-
-For MongoDB Atlas, update `server/.env`:
-```
-MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/civic-lens
-```
-
-### Cloudinary (Optional)
-For real image uploads, add to `server/.env`:
-```
-CLOUDINARY_CLOUD_NAME=your_cloud_name
-CLOUDINARY_API_KEY=your_api_key
-CLOUDINARY_API_SECRET=your_api_secret
-```
-
-### AI Classification (Optional)
-Currently uses mock AI. To integrate real AI (OpenAI Vision):
-1. Add API key to `server/.env`
-2. Update `server/utils/aiService.js`
-
-## 📝 API Endpoints
-
-```
-GET  /api/complaints       - Fetch all complaints
-POST /api/complaints       - Create new complaint (multipart/form-data)
-```
-
-## 🎯 Hackathon Ready
-
-This project is optimized for hackathons:
-- ✅ Clear impact (civic engagement)
-- ✅ AI integration (classification + duplicate detection)
-- ✅ Real-world value (government use case)
-- ✅ Clean demo story (4 distinct flows)
-- ✅ Mobile-first design
-- ✅ Zero-friction UX (no login required)
-
-## 📄 License
-
-MIT
-
-## 🤝 Contributing
-
-Contributions welcome! This is a hackathon project designed for rapid iteration.
-
----
-
-Built with ❤️ for better civic engagement
+- [client](client) contains the React UI and [server](server) contains the API, authentication and complaint workflows.
+- [vision_trial](vision_trial) contains the local demo launcher, inference code, example images and training entry point.
+- [resources.py](resources.py) pins upstream resources and checks SHA-256 before use.
+- [Original hackathon snapshot](https://github.com/ShyamMohanvis/CIVIC-LENS-AI/tree/hackathon-mvp-2436) preserves the older experiments, QA scripts and historical results.

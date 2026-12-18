@@ -1,8 +1,0 @@
-label,train,cal,val
-pothole,6,1,1
-garbage_accumulation,8,3,5
-broken_streetlight,9,1,2
-water_leakage,4,1,1
-open_manhole,3,1,1
-damaged_infrastructure,8,1,2
-unknown,53,17,19

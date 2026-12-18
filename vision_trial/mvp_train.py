@@ -1,13 +1,14 @@
 from supervised_model import *
 import concurrent.futures,shutil,collections
 from sklearn.metrics import f1_score,recall_score
-D=Path('D:/Model/CivicLensDataset')
-O=Path('mvp5')
+D=ROOT.parent/'.local'/'training'
+O=ROOT/'mvp5'
 C=['pothole','garbage','open_manhole','infrastructure','background']
 def net(name,init=False):
  m=cnn(name,init);m.classifier=nn.Identity()
  return m
-def run():
+def run(output):
+ output.mkdir(parents=True,exist_ok=False)
  assert shutil.disk_usage(D).free>11*10**9
  torch.manual_seed(913);torch.set_num_threads(3)
  a=[json.loads(l)for l in (D/'dataset_manifest.jsonl').read_text().splitlines()]
@@ -18,7 +19,7 @@ def run():
   k=r['category'];count[k]+=1
   return {0:'dev',1:'cal'}.get(count[k]%8,'train')
  s=np.array([split(r)for r in a]);y=torch.tensor([C.index(r['category'])for r in a])
- (O/'split.json').write_text(json.dumps(dict(zip([r['sha256']for r in a],s))))
+ (output/'split.json').write_text(json.dumps(dict(zip([r['sha256']for r in a],s))))
  print(count,flush=True)
  def read(r):
   p=D/r['path'];assert sha(p)==r['export_sha256']
@@ -49,8 +50,10 @@ def run():
   temp=min(np.arange(.5,4,.05),key=lambda t:float(F.cross_entropy(log[cal]/t,y[cal])))
   p=(log/temp).softmax(1);pred=p[dev].argmax(1);truth=y[dev]
   scores[name]=dict(n=len(truth),accuracy=float((pred==truth).float().mean()),macro=f1_score(truth,pred,average='macro'),recall=recall_score(truth,pred,average=None).tolist(),false_accept=float((pred[truth==4]!=4).float().mean()),temp=float(temp),epoch=last+1,peakMB=torch.cuda.max_memory_allocated()/1e6,seconds=time.time()-t)
-  torch.save(dict(net=m.cpu().state_dict(),head=state,mean=mean,sd=sd,temp=float(temp),classes=C),O/(name+'.pt'))
+  torch.save(dict(net=m.cpu().state_dict(),head=state,mean=mean,sd=sd,temp=float(temp),classes=C),output/(name+'.pt'))
   print(scores,flush=True)
  pick=max(scores,key=lambda k:scores[k]['macro'])
- (O/'benchmark.json').write_text(json.dumps(dict(scores=scores,pick=pick,sha=sha(O/(pick+'.pt'))),indent=2))
-if __name__=='__main__':run()
+ (output/'benchmark.json').write_text(json.dumps(dict(scores=scores,pick=pick,sha=sha(output/(pick+'.pt'))),indent=2))
+if __name__=='__main__':
+ if not torch.cuda.is_available():raise SystemExit('Training requires CUDA')
+ run(ROOT.parent/'.local'/'runs'/time.strftime('%Y%m%d-%H%M%S'))

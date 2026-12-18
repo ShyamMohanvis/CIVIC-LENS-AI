@@ -16,3 +16,9 @@ client/dist/
 coverage/
 *.log
 data/
+.local/
+classifier_v2/weights/
+classifier_v3/lib/
+classifier_v3/*.pt
+classifier_v3/hf/
+*.err

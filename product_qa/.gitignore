@@ -1,9 +1,0 @@
-*
-!.gitignore
-!*.py
-!*.cjs
-!frozen.json
-!licenses.json
-!verification.json
-!load.json
-!RESULTS.md
