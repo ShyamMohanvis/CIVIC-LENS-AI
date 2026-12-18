@@ -1,0 +1,39 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Civic Lens | Photo review</title>
+<style>body{font:16px/1.45 system-ui;color:#123845;background:#edf6f5;margin:0 auto;max-width:1100px;padding:20px}header,nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px}header{justify-content:space-between}section{display:grid;grid-template-columns:1.6fr 1fr;background:white;border-radius:18px;overflow:hidden}figure{background:#142f35;margin:0;display:grid;place-items:center}img{width:100%;height:68vh;object-fit:contain}aside{padding:22px}button,input,select{font:inherit;box-sizing:border-box;padding:10px 12px;border-radius:9px;border:1px solid #94b7b9}aside input,aside select{width:100%;margin:6px 0 14px}button{cursor:pointer;background:white;color:#104341}button.primary{color:white;background:#006a61}small{color:#43726e}h2{margin:0}nav{margin:14px 0}p{max-width:75ch}@media(max-width:720px){section{display:block}img{height:40vh}}</style>
+<header><h2>Civic Lens AI &nbsp; / &nbsp; Photo review</h2><button id=export>Export decisions</button></header>
+<p>Review the visible issue. Confirm actual damage, an exposed chamber or escaping water. Choose background only when no issue is visible. Reject unclear and duplicate scenes. Use the same event code for all views of an incident.</p>
+<nav><input id=who placeholder="Reviewer code"><button id=prev>Back</button><button id=next>Skip</button><span id=count></span></nav>
+<section><figure><a id=large target=_blank><img id=pic alt="Photo awaiting review"></a></figure>
+<aside><small id=code></small><h3>What is visible?</h3>
+<select id=category><option value="">Choose a category</option><option value=pothole>Pothole</option><option value=garbage>Garbage accumulation</option><option value=electricity>Damaged streetlight</option><option value=water>Active public water leak</option><option value=open_manhole>Uncovered chamber</option><option value=infrastructure>Damaged public infrastructure</option><option value=background>Background</option><option value=reject>Reject / unclear</option></select>
+<label>Incident or sequence ID<input id=eventid></label><label>What supports this decision?<input id=note></label>
+<button class=primary id=save>Save and continue</button>
+<p><small>Local only. Click a photo to enlarge it. Save the exported file as reviewed.json on D drive. Reviews are training-only by default.</small></p><div id=msg role=status></div></aside></section>
+<script>
+const data=/*DATA*/,el=id=>document.getElementById(id),storeKey='civicLensDecisions1'
+let i=0,answers={}
+try{answers=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch{}
+const list=data.filter(r=>!answers[r.h]).concat(data.filter(r=>answers[r.h]))
+function show(){
+ if(!list.length)return
+ const r=list[i],a=answers[r.h]||{}
+ el('large').href=el('pic').src=r.p
+ el('code').textContent=r.h.slice(0,16)
+ el('count').textContent=(i+1)+' / '+list.length+' · '+Object.keys(answers).length+' saved'
+ el('category').value=a.category||''
+ el('eventid').value=a.event||''
+ el('note').value=a.evidence||''
+ el('msg').textContent=''
+}
+el('prev').onclick=()=>{i=Math.max(0,i-1);show()}
+el('next').onclick=()=>{i=Math.min(list.length-1,i+1);show()}
+el('save').onclick=()=>{
+ const a={reviewer:el('who').value.trim(),category:el('category').value,event:el('eventid').value.trim(),evidence:el('note').value.trim()}
+ if(!a.category||!a.reviewer||!a.evidence||(!a.event&&a.category!='reject')){el('msg').textContent='Complete all required fields.';return}
+ answers[list[i].h]=a
+ try{localStorage.setItem(storeKey,JSON.stringify(answers))}catch{alert('Export before leaving the page. Local storage unavailable.')}
+ el('next').click()
+}
+el('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(answers,null,2)],{type:'application/json'}));a.download='reviewed.json';a.click()}
+show()
+</script></html>

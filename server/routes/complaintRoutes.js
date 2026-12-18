@@ -70,6 +70,23 @@ router.patch('/:id/review',
 
 // ─── Status Update ────────────────────────────────────────────────────────────
 // PATCH /api/complaints/:id/status — Operators and admins
+router.patch('/:id/claim', authenticate, authorize('MUNICIPAL_OPERATOR'), async (req,res,next)=>{
+    try {
+        if (!/^[a-f0-9]{24}$/i.test(req.params.id)) return res.sendStatus(400);
+        const now = new Date();
+        const actor = req.user._id;
+        const claimed = await Complaint.findOneAndUpdate({
+            _id:req.params.id, ...complaintController.reviewScope(req.user),
+            assignedTo:null, status:{$in:['pending','in_progress']}
+        },{
+            $set:{assignedTo:actor,assignedBy:actor,assignedAt:now,status:'in_progress',lastStatusChangeAt:now},
+            $push:{updates:{actor:String(actor),actorRole:'engineer',timestamp:now,message:'Operator accepted assignment'}}
+        },{new:true,runValidators:true}).select('_id status assignedAt');
+        if (!claimed) return res.status(409).json({error:'Complaint unavailable or already assigned.'});
+        res.json({success:true,data:claimed});
+    } catch (error) {next(error);}
+});
+
 router.patch('/:id/status',
     authenticate,
     authorize('MUNICIPAL_OPERATOR', 'MUNICIPAL_ADMIN', 'STATE_ADMIN'),
@@ -106,6 +123,11 @@ router.post('/:id/resolve',
                 return res.status(409).json({ success: false, error: 'Complaint is already resolved.' });
             }
 
+            if (req.user.role === 'MUNICIPAL_OPERATOR' && complaint.assignedTo &&
+                String(complaint.assignedTo)!==String(req.user._id)) {
+                return res.status(403).json({error:'Assigned to another operator.'});
+            }
+            if (complaint.assignedTo && !req.file) return res.status(422).json({error:'Attach repair evidence.'});
             // Parse evidence data from request
             const { evidenceLat, evidenceLng, evidenceTimestamp, notes } = req.body;
 
@@ -140,6 +162,7 @@ router.post('/:id/resolve',
                 });
             }
 
+            complaint.$where = {status:complaint.status,assignedTo:complaint.assignedTo || null};
             // Update complaint
             complaint.status = 'resolved';
             complaint.resolvedAt = new Date();

@@ -326,6 +326,13 @@ exports.updateComplaintStatus = async (req, res) => {
             return res.status(404).json({ success: false, error: 'Complaint not found' });
         }
 
+            if (req.user.role === 'MUNICIPAL_OPERATOR' && complaint.assignedTo &&
+                String(complaint.assignedTo)!==String(req.user._id)) {
+                return res.status(403).json({error:'Assigned to another operator.'});
+            }
+        if (complaint.assignedTo && status==='resolved') {
+            return res.status(422).json({error:'Submit evidence through the resolution endpoint.'});
+        }
         // ── Evidence Validation (GPS + Timestamp) — FR-39 / VULN-027 ──
         if (status === 'resolved' && evidenceMetadata) {
             const evidenceTime = new Date(evidenceMetadata.timestamp || Date.now());

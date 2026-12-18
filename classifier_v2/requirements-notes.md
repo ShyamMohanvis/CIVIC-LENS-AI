@@ -1,0 +1,1 @@
+Reuse compatible installed packages. These are dependency names, not a tested Windows lockfile. Inspect `python -m pip list` and PyTorch/torchvision matching versions before installing. Pin the actual verified versions after running. No model downloading is performed by the MobileNet code. CPU-only packages suffice for intended local inference.\n

@@ -1,0 +1,44 @@
+{
+ "pothole": {
+  "target": 500,
+  "accepted": 769,
+  "shortfall": 0,
+  "pending": 0
+ },
+ "garbage": {
+  "target": 500,
+  "accepted": 388,
+  "shortfall": 112,
+  "pending": 48
+ },
+ "electricity": {
+  "target": 300,
+  "accepted": 0,
+  "shortfall": 300,
+  "pending": 17
+ },
+ "water": {
+  "target": 300,
+  "accepted": 0,
+  "shortfall": 300,
+  "pending": 17
+ },
+ "open_manhole": {
+  "target": 300,
+  "accepted": 66,
+  "shortfall": 234,
+  "pending": 14
+ },
+ "infrastructure": {
+  "target": 400,
+  "accepted": 481,
+  "shortfall": 0,
+  "pending": 70
+ },
+ "background": {
+  "target": 700,
+  "accepted": 732,
+  "shortfall": 0,
+  "pending": 101
+ }
+}

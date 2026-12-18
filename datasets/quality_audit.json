@@ -1,0 +1,109 @@
+{
+ "staged": 6187,
+ "accepted": 2436,
+ "accepted_by_category": {
+  "infrastructure": 481,
+  "open_manhole": 66,
+  "garbage": 388,
+  "pothole": 769,
+  "background": 732
+ },
+ "classification_links": 2436,
+ "yolo_images": 769,
+ "boxes": 1414,
+ "held": 1722,
+ "status": {
+  "publisher": 1922,
+  "AI-provisional": 1595,
+  "publisher-negative+visual": 641
+ },
+ "rejected": 2029,
+ "reasons": {
+  "near protected": 423,
+  "reserved": 682,
+  "size or animated": 1,
+  "duplicate": 100,
+  "inconsistent publisher labels": 1,
+  "embedding duplicate screen": 469,
+  "near duplicate dHash": 279,
+  "visual screen rejected": 74
+ },
+ "new_downloads": {
+  "downloads": 1681,
+  "chambers": 272,
+  "footpaths": 402,
+  "objects": 174
+ },
+ "free_bytes": 13136158720,
+ "met": false,
+ "new_photo_files_at_export": 2530,
+ "human_verified": 0,
+ "publisher_accepted": 1805,
+ "held_publisher": 117,
+ "downloaded_source_rows": 2577,
+ "sdnet_reviewed_parent_frames": 159,
+ "downloads_in_pipeline": 2483,
+ "new_downloads_accepted": 375,
+ "sources": {
+  "Footpaths": 402,
+  "Hatch": 3,
+  "QR4Change": 1377,
+  "RDD2022": 1530,
+  "Rahman": 320,
+  "SDNET2018": 159,
+  "Structure": 180,
+  "TACO": 5,
+  "UAVVaste": 38,
+  "Commons": 170,
+  "Flickr": 22,
+  "OpenImages": 174,
+  "Openverse": 1681,
+  "RDD-negative": 126
+ },
+ "human_review_needed": {
+  "background": 91,
+  "water": 17,
+  "electricity": 17,
+  "open_manhole": 8,
+  "infrastructure": 5,
+  "garbage": 38
+ },
+ "accepted_unique_photo_hashes": 2436,
+ "all_category_minimums_met": false,
+ "held_out_labels_available": false,
+ "classification_usage": "Partial training only. No validation or release claims.",
+ "distinct_download_sha256": 2529,
+ "additional_training_basis": {
+  "Footpaths": 248,
+  "Hatch": 3,
+  "QR4Change": 919,
+  "RDD2022": 769,
+  "Rahman": 127,
+  "SDNET2018": 99,
+  "Structure": 171,
+  "TACO": 5,
+  "RDD-negative": 95
+ },
+ "publisher_negative_visual_training": 631,
+ "image_scope": "SDNET concrete detail tiles counted once per distinct parent. QR4Change and RDD negative scenes visually screened by AI.",
+ "all_cached_files": 4988,
+ "distinct_cached_originals": 4970,
+ "supplementary_caches": {
+  "SDNET2018_tiles": 1388,
+  "UAVVaste": 38,
+  "community_quarantine": 418,
+  "cubeai": 165,
+  "deeppratap": 17,
+  "structures": 349,
+  "TACO": 83
+ },
+ "auxiliary_litter": {
+  "images": 36,
+  "boxes": 550,
+  "root": "aux_litter\\cdc6c29d77792b53",
+  "scope": "Detection only. Also in classification hold. Never add to complaint totals."
+ },
+ "training_excluding_tiles": 2337,
+ "per_category_gap": 946,
+ "open_images_v7_files": 45
+}

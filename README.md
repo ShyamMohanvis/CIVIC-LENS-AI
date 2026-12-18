@@ -1,3 +1,11 @@
+## Hackathon demo and datasets
+
+[Demo instructions and rollback](vision_trial/MVP_START.md) · [Test results](vision_trial/mvp5/results.json) · [Dataset credits](datasets/README.md) · [Training archive](https://github.com/ShyamMohanvis/CIVIC-LENS-AI/releases/tag/hackathon-mvp-2436)
+
+The local research demo requires citizen confirmation. Emergency dispatch is simulated. Five-class checkpoints are under vision_trial/mvp5. The 207-entry historical replay scored 169 labelled entries. No independent production acceptance is claimed.
+
+The launcher targets the original Windows D-drive workspace with local MongoDB, Node dependencies and a CUDA Python environment. A fresh clone requires dependency setup. The two external vision weights are excluded. See [upstream model terms](classifier_v3/REGISTER.md) and the checksum receipts in classifier_v3. Apple MobileCLIP is restricted to noncommercial scientific research. Do not use it for product development or deployment. Do not publish private evaluation data or real complaints.
+
 # 🏛️ CIVIC LENS AI
 
 > One-click AI-powered civic issue reporting with automatic department routing, duplicate detection, live tracking, and emergency escalation.

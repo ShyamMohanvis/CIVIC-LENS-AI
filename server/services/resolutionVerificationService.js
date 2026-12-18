@@ -109,35 +109,16 @@ const checkImageDuplication = (evidenceImageHash, complaint) => {
     return { suspicious: false };
 };
 
-/**
- * Simulate AI confidence check for resolution.
- * In production: call the Detectron2 or Gemini Vision API with the evidence image.
- *
- * @param {string} evidenceImageBase64
- * @param {string} category
- * @returns {Promise<{ confident: boolean, score: number, requiresHumanReview: boolean }>}
- */
-const checkAIResolutionConfidence = async (evidenceImageBase64, category) => {
-    // TODO (Phase 2): Replace with actual call to resolution verification AI model.
-    // For now, return a deterministic pseudo-score if image is provided.
-    if (!evidenceImageBase64) {
-        return { confident: false, score: 0, requiresHumanReview: true, reason: 'No evidence image provided' };
-    }
-
-    // Stub: use image size as proxy for confidence (real image = higher confidence)
-    const imageSize = evidenceImageBase64.length;
-    const score = imageSize > 50000 ? 0.82 : imageSize > 10000 ? 0.65 : 0.40;
-    const THRESHOLD = 0.70; // Appendix F: Confidence ≥ 0.7
-
-    return {
-        confident: score >= THRESHOLD,
-        score: parseFloat(score.toFixed(2)),
-        requiresHumanReview: score < THRESHOLD,
-        reason: score < THRESHOLD
-            ? `AI confidence ${(score * 100).toFixed(0)}% is below 70% threshold — human inspector required`
-            : null
-    };
-};
+// No validated visual repair verifier is configured. File size cannot
+// establish that the correct site was repaired.
+const checkAIResolutionConfidence = async (evidenceImageBase64) => ({
+    confident: false,
+    score: null,
+    requiresHumanReview: true,
+    reason: evidenceImageBase64
+        ? 'Visual repair verification unavailable. Human inspection required.'
+        : 'No evidence image provided'
+});
 
 /**
  * Main resolution verification orchestrator.

@@ -15,6 +15,32 @@ import AIPulseWidget from '@/components/AIPulseWidget';
 export default function OperatorDashboard() {
     const { user, logout } = useAuth();
     const navigate = useNavigate();
+    const [workMessage, setWorkMessage] = useState('');
+    const [busyTicket, setBusyTicket] = useState(null);
+    async function updateWork(id, file) {
+        if (busyTicket) return;
+        setBusyTicket(id);
+        setWorkMessage(file ? 'Checking repair location…' : 'Claiming complaint…');
+        try {
+            if (!file) {
+                await axios.patch('/api/complaints/'+id+'/claim');
+                setWorkMessage('Assigned to you. Add a repair photo at the site when complete.');
+            } else {
+                const pos = await new Promise((ok, fail) => navigator.geolocation.getCurrentPosition(ok, fail,
+                    {enableHighAccuracy:true, timeout:12000, maximumAge:0}));
+                const form = new FormData();
+                form.append('evidenceImage',file);
+                form.append('evidenceLat',pos.coords.latitude);
+                form.append('evidenceLng',pos.coords.longitude);
+                form.append('evidenceTimestamp',new Date(file.lastModified).toISOString());
+                const {data} = await axios.post('/api/complaints/'+id+'/resolve',form);
+                setWorkMessage(data.message);
+            }
+            await fetchAssignedComplaints();
+        } catch (error) {
+            setWorkMessage(error.response?.data?.error || 'Check location permission and connection, then retry.');
+        } finally { setBusyTicket(null); }
+    }
     const [assignedComplaints, setAssignedComplaints] = useState([]);
     const [reviewQueue, setReviewQueue] = useState([]);
     const [escalatedEmergencies, setEscalatedEmergencies] = useState([]);
@@ -400,7 +426,8 @@ export default function OperatorDashboard() {
 
                 <Card>
                     <CardHeader>
-                        <CardTitle>Assigned Complaints</CardTitle>
+                        <CardTitle>Complaint assignments</CardTitle>
+                        <p role="status" className="text-sm text-teal-800">{workMessage}</p>
                     </CardHeader>
                     <CardContent>
                         {loading ? (
@@ -435,6 +462,16 @@ export default function OperatorDashboard() {
                                                 {complaint.status}
                                             </Badge>
                                         </div>
+                                        <p className="my-2 break-words text-sm">CL-{complaint._id.slice(-8).toUpperCase()} · {complaint.description}</p>
+                                        {complaint.status !== 'resolved' && (!complaint.assignedTo ?
+                                            <Button disabled={!!busyTicket} onClick={()=>updateWork(complaint._id)}>Claim complaint</Button> :
+                                            String(complaint.assignedTo._id || complaint.assignedTo) === String(user?._id || user?.id) ?
+                                            <form onSubmit={e=>{e.preventDefault();updateWork(complaint._id,e.currentTarget.elements.photo.files[0])}}>
+                                                <label className="block text-sm">New repair photo at the site
+                                                    <input className="block w-full my-2" type="file" name="photo" required accept="image/*" capture="environment" />
+                                                </label>
+                                                <Button disabled={!!busyTicket} type="submit">Verify repair</Button>
+                                            </form> : <span>Assigned to another operator</span>)}
                                     </div>
                                 ))}
                             </div>

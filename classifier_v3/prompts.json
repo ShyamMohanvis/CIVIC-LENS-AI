@@ -1,0 +1,9 @@
+{
+"pothole":["a deep jagged pothole in asphalt on a street","a bowl shaped cavity with broken edges in the road surface","a vehicle lane with a chunk of missing pavement"],
+"garbage_accumulation":["a heap of dumped trash along a street","plastic bags, bottles and rotting garbage strewn across a vacant lot","an overflowing pile of household waste on the roadside"],
+"broken_streetlight":["a fallen street lamp pole lying across pavement","a visibly shattered or bent street light fixture on a pole","a damaged streetlamp with a missing cover and exposed wiring"],
+"water_leakage":["water spraying out of a burst municipal pipe","a jet of water erupting from a broken street water main","running water escaping through a ruptured pipe or pavement"],
+"open_manhole":["a dark circular hole in a street with the manhole lid missing","an uncovered sewer access shaft in pavement","a displaced round iron cover exposing a deep open manhole"],
+"damaged_infrastructure":["a collapsed masonry wall with broken bricks","a smashed concrete sidewalk or broken curb with chunks missing","a bent crash barrier or damaged public railing"],
+"unknown":["a road shadow, thin asphalt cracks or a repaired asphalt patch","a clean garbage bin or stacks of unused construction materials","an intact functioning streetlight or an undamaged switched off street lamp","rainwater puddles on a wet road","a closed manhole lid or a covered drainage grate","intact buildings and ordinary urban infrastructure","a decorative fountain spraying water","an unrelated indoor scene, person or landscape"]
+}

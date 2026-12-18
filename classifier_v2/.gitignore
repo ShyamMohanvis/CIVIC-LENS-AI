@@ -1,0 +1,12 @@
+runtime/
+weights/
+reference/
+sheets/
+*.zip
+*.jpg
+*.log
+*.err
+*.csv
+*.json
+runs/
+__pycache__/

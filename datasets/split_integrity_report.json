@@ -1,0 +1,19 @@
+{
+ "protected_hashes": 6520,
+ "historical_entries": 207,
+ "screen": 80,
+ "untouched_pool": 40,
+ "known_overlap": 0,
+ "group_count": 107,
+ "target": [
+  0.7,
+  0.15,
+  0.15
+ ],
+ "actual": {
+  "train": 2436,
+  "hold": 1722
+ },
+ "independent_evaluation_ready": false,
+ "limitations": "No assertion of independence for incomplete incident IDs. Publisher and provisional labels excluded from evaluation."
+}

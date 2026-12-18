@@ -1,0 +1,296 @@
+[
+ {
+  "sha": "015ea0ad78e1228a6d06aff058282121437518093c95729492764d814989c71e",
+  "hint": "pothole",
+  "suggestion": "background",
+  "cohort": "development"
+ },
+ {
+  "sha": "0250d5dea4edb5572d2f7e998e300efffa775e8d9ef67d2104d7c979c752d798",
+  "hint": "pothole",
+  "suggestion": "background",
+  "cohort": "development"
+ },
+ {
+  "sha": "048e66c3845ef84b1142e525376d9a42fb19db2c9009d8d61dc8a281a10245dd",
+  "hint": "pothole",
+  "suggestion": "background",
+  "cohort": "development"
+ },
+ {
+  "sha": "06856d146f74bb6d0ae16ee2e12852c4033395c55f88dd3b71787474a2dc43c6",
+  "hint": "pothole",
+  "suggestion": "background",
+  "cohort": "development"
+ },
+ {
+  "sha": "07d88033368664397d4b36d1662a75271b07c315981991564461356d52798e04",
+  "hint": "pothole",
+  "suggestion": "background",
+  "cohort": "development"
+ },
+ {
+  "sha": "020922ea0c85d2111b9c3af7a5567fcb69acd46ada7ce4cb40dbf25e67e4c110",
+  "hint": "garbage",
+  "suggestion": "garbage",
+  "cohort": "development"
+ },
+ {
+  "sha": "095e5c7688e8def753276da56f1b1205874b500b9172226f244bb7bf44284b9e",
+  "hint": "garbage",
+  "suggestion": "garbage",
+  "cohort": "development"
+ },
+ {
+  "sha": "0d3024c39a0b939299a6edaaed88d9582b44aa508b5e75e451e1497b6cff6335",
+  "hint": "garbage",
+  "suggestion": "garbage",
+  "cohort": "development"
+ },
+ {
+  "sha": "10d07b519c4b1e3039c62efb47f07454cb5e3462f27d8729814570f35fbc3208",
+  "hint": "garbage",
+  "suggestion": "garbage",
+  "cohort": "development"
+ },
+ {
+  "sha": "177437938c4aa200785ee61089f3616c09d704e02be4301e84329d57f9ad81f0",
+  "hint": "garbage",
+  "suggestion": "garbage",
+  "cohort": "development"
+ },
+ {
+  "sha": "0c4a228aef39ed86b122a3933da5c88458baa067a23fbdbfefcaf380e570a7b0",
+  "hint": "open_manhole",
+  "suggestion": "background",
+  "cohort": "development"
+ },
+ {
+  "sha": "239f5699f63be54696cf33b4be8cf3059270c6926779895a3ee045bb8d7adcae",
+  "hint": "open_manhole",
+  "suggestion": "background",
+  "cohort": "development"
+ },
+ {
+  "sha": "3598cba20c32bb068f0f9170677a43c994f3a5cf6c6c07df234e7116555d1aa7",
+  "hint": "open_manhole",
+  "suggestion": "open_manhole",
+  "cohort": "development"
+ },
+ {
+  "sha": "610a911870ba6a673933e8243af94ba39f9669173aa9bd7137071a6149d1b063",
+  "hint": "open_manhole",
+  "suggestion": "open_manhole",
+  "cohort": "development"
+ },
+ {
+  "sha": "78dd78b1ba9017672301d859ec5b8bf9d652a02b5091ab1cef9554d1a82af5ca",
+  "hint": "open_manhole",
+  "suggestion": "background",
+  "cohort": "development"
+ },
+ {
+  "sha": "175ba94d274ea84d2d020d6098dcbfc0046db18e98aa1532afd6740156a10bae",
+  "hint": "infrastructure",
+  "suggestion": "background",
+  "cohort": "development"
+ },
+ {
+  "sha": "1add8a26d6e295efa7b2386addab548ca09598c53c2c326ee5841a7168a5ff64",
+  "hint": "infrastructure",
+  "suggestion": "infrastructure",
+  "cohort": "development"
+ },
+ {
+  "sha": "215dd5189fe709ce79908f009a71f664f6bb27a4ab2c2b1291f7538da2d89ad5",
+  "hint": "infrastructure",
+  "suggestion": "open_manhole",
+  "cohort": "development"
+ },
+ {
+  "sha": "23211f918924274a26ac1f256a9b9a4b0290c5d250ec7fcf4363e40d4cc6d1e2",
+  "hint": "infrastructure",
+  "suggestion": "infrastructure",
+  "cohort": "development"
+ },
+ {
+  "sha": "2867190db05ec1b86586c7d636ff7e39978875b0bce4fc41e88f832bb4f52bf0",
+  "hint": "infrastructure",
+  "suggestion": "background",
+  "cohort": "development"
+ },
+ {
+  "sha": "022abeaa831742444120579f91ef1c3254d2448cd8b48f87c1a56a7bbbd7dd8f",
+  "hint": "background",
+  "suggestion": "background",
+  "cohort": "development"
+ },
+ {
+  "sha": "03e1f6905a7b53925f3a796619ed5ec321d91c2be52508af27a409d5cc7025a7",
+  "hint": "background",
+  "suggestion": "background",
+  "cohort": "development"
+ },
+ {
+  "sha": "0512c5d87e6ceebee361cc70789e3b431b14b39a2e606578d8173ae3c3438d0f",
+  "hint": "background",
+  "suggestion": "background",
+  "cohort": "development"
+ },
+ {
+  "sha": "06ce20d5cdef093ad06d9a95977a3356786611d1c3c4e18ed60f73fdea1125d5",
+  "hint": "background",
+  "suggestion": "background",
+  "cohort": "development"
+ },
+ {
+  "sha": "09f48d123a66b3be922127af3f21e128975d66b3ddc67930f39c76b0525918a3",
+  "hint": "background",
+  "suggestion": "background",
+  "cohort": "development"
+ },
+ {
+  "sha": "06ee2816d703851ea93f2a8f4beae6ec29df2e223faab67fd1bd6695c05add3b",
+  "hint": "background",
+  "suggestion": "background",
+  "cohort": "unverified"
+ },
+ {
+  "sha": "0a7664dcca498fa8b6df4cdec4fd265ee7ea33a87c4c5076735fcb6090a7faa5",
+  "hint": "background",
+  "suggestion": "background",
+  "cohort": "unverified"
+ },
+ {
+  "sha": "0b5cbd8c6bc6adb8bf87a770c17ace24b12a76c12fd27d02faa26c637f2cfa66",
+  "hint": "background",
+  "suggestion": "background",
+  "cohort": "unverified"
+ },
+ {
+  "sha": "0dc41466bb0f58ee8e371c1305aa0d9786c4d40cee9c5d9c969e47fcee2ea6fe",
+  "hint": "background",
+  "suggestion": "background",
+  "cohort": "unverified"
+ },
+ {
+  "sha": "13faa197bc13a8adf6e685b728b805ef19ee1572f307ab678ea4eedb12c2dd47",
+  "hint": "background",
+  "suggestion": "background",
+  "cohort": "unverified"
+ },
+ {
+  "sha": "a0fa0eb3ba981ac12e874f6ed01193979aee657d0427bdd2e29b491bd89c36db",
+  "hint": "electricity",
+  "suggestion": "electricity",
+  "cohort": "unverified"
+ },
+ {
+  "sha": "b4bcdab23398d1d649e23efefea617367f3e8390737b548b2f4f312f9a363a7b",
+  "hint": "water",
+  "suggestion": "background",
+  "cohort": "unverified"
+ },
+ {
+  "sha": "d8a46f2448d0dae29eaf625a9afd0b73e072cb1ce0ba3e1738296405d65c218d",
+  "hint": "electricity",
+  "suggestion": "background",
+  "cohort": "unverified"
+ },
+ {
+  "sha": "4080cc1a743b4cb89c0e9d0c99c0d2ba90db061ad56b2b1bcade5d687bfc5cff",
+  "hint": "electricity",
+  "suggestion": "electricity",
+  "cohort": "unverified"
+ },
+ {
+  "sha": "524d3955ab36c891faf2be616173d55d4ceff3bab282628f4d312c1ec664dc06",
+  "hint": "water",
+  "suggestion": "water",
+  "cohort": "unverified"
+ },
+ {
+  "sha": "676a235c5b5a5e143952784a5db5cfc31c171f7aa04cbe72e2474f97c13663d0",
+  "hint": "water",
+  "suggestion": "background",
+  "cohort": "unverified"
+ },
+ {
+  "sha": "6c462de8fe39280693d95738db744fab9022997743254d05c53b74cfba9137da",
+  "hint": "water",
+  "suggestion": "water",
+  "cohort": "unverified"
+ },
+ {
+  "sha": "78774414db88ed301b6dc925790ff0b26d1771441e63d10a77923594c17f20b4",
+  "hint": "electricity",
+  "suggestion": "electricity",
+  "cohort": "unverified"
+ },
+ {
+  "sha": "951d618137c818c79b8b078805d477cbe6820e6d4a92783c3d97262854424122",
+  "hint": "electricity",
+  "suggestion": "electricity",
+  "cohort": "unverified"
+ },
+ {
+  "sha": "c29e540a6083128308ea9b85bbc6c5a7ea71ff30485caeb9483d5f2819f39b95",
+  "hint": "water",
+  "suggestion": "water",
+  "cohort": "unverified"
+ },
+ {
+  "sha": "cde21e527a7cf22bb89ff240a68f33c8af19daf216d35548b83b3b7e46a1e650",
+  "hint": "water",
+  "suggestion": "background",
+  "cohort": "unverified"
+ },
+ {
+  "sha": "d58fac0e92d17134704606f686322b84a6774efe7bb4bdaa0349d792ab5192f0",
+  "hint": "water",
+  "suggestion": "background",
+  "cohort": "unverified"
+ },
+ {
+  "sha": "dfaa597ac2509e64525349a1f7c770c6d7b19932b1c8f665eeb5548dfd946836",
+  "hint": "electricity",
+  "suggestion": "electricity",
+  "cohort": "unverified"
+ },
+ {
+  "sha": "5e123ae77d4b92fee245cf64d68e840d1b0f28a328e265de46b4007c587038f0",
+  "hint": "pothole",
+  "suggestion": "pothole",
+  "cohort": "demo"
+ },
+ {
+  "sha": "8f35743ec4b2d5a8e5393255da380fc98e84d80f5c2b2f22391f78588505422e",
+  "hint": "garbage",
+  "suggestion": "garbage",
+  "cohort": "demo"
+ },
+ {
+  "sha": "9e62f88ca5dde808062adfed2a030aff4e94d9d277ff851f9781d0476220c35b",
+  "hint": "electricity",
+  "suggestion": "electricity",
+  "cohort": "demo"
+ },
+ {
+  "sha": "f84b92b61f3ecda007b994212281cc0d412005b63812ad7879ec50499373a29b",
+  "hint": "water",
+  "suggestion": "water",
+  "cohort": "demo"
+ },
+ {
+  "sha": "5cb9b38aaf773a8494768539346ebd4a20fd8ce1cff9e3354a8a065e48d2d707",
+  "hint": "open_manhole",
+  "suggestion": "open_manhole",
+  "cohort": "demo"
+ },
+ {
+  "sha": "4b84011a0b83854017f21d3e25ed4ffbcc2f59c74245c142b4317ffdc3d68722",
+  "hint": "infrastructure",
+  "suggestion": "infrastructure",
+  "cohort": "demo"
+ }
+]

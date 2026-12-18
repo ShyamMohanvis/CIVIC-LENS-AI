@@ -188,7 +188,10 @@ function getSLAStatus(complaint) {
 // ─── Main Page ─────────────────────────────────────────────────────────────────
 
 export default function TrackComplaint() {
-    const [complaints, setComplaints] = useState([]);
+    const [allTickets, setComplaints] = useState([]);
+    const [query, setQuery] = useState('');
+    const needle = query.trim().toUpperCase().replace(/^CL-/, '');
+    const complaints = needle ? allTickets.filter(c => String(c._id).slice(-8).toUpperCase().includes(needle)) : allTickets;
     const [emergencies, setEmergencies] = useState([]);
     const [loading, setLoading] = useState(true);
     const [activeTab, setActiveTab] = useState("complaints");
@@ -333,7 +336,7 @@ export default function TrackComplaint() {
                         <span className="text-green-800">
                             ✓ Your complaint{" "}
                             <span className="font-semibold font-mono text-teal-700">{trackedId}</span>{" "}
-                            is active and being tracked in real-time
+                             · {trackedComplaint.status.replace('_', ' ')}
                         </span>
                     </div>
                 )}
@@ -370,6 +373,11 @@ export default function TrackComplaint() {
                 {/* === Complaints Tab === */}
                 {activeTab === "complaints" && (
                     <>
+                        <label className="block mb-4 font-medium text-slate-700">Find by complaint ID
+                            <input type="search" placeholder="CL-12345678" value={query} maxLength={11}
+                                onChange={e=>setQuery(e.target.value)} className="mt-1 block w-full rounded-xl border border-slate-300 bg-white p-3 font-mono" />
+                        </label>
+                        {needle && !loading && !complaints.length && <p role="status">No matching complaint ID.</p>}
                         {/* Stat Cards */}
                         {!loading && complaints.length > 0 && (
                             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">

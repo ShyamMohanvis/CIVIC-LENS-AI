@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Civic Lens · Photo review</title>
+<style>*{box-sizing:border-box}body{margin:auto;background:#f3f6f9;font:15px system-ui;color:#132b39}header{background:#113849;color:white;padding:14px;position:sticky;top:0;z-index:2}button,select,input{font:inherit;border:1px solid #9ac4c0;border-radius:7px;padding:8px;max-width:100%;margin:2px}button{cursor:pointer;background:#d0fff3;color:#103848}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:12px;padding:12px}article{background:white;padding:9px;border-radius:10px;overflow-wrap:anywhere}article.on{outline:4px solid #008a74}article img{background:#142734;width:100%;height:200px;object-fit:contain;cursor:zoom-in}small{display:block}dialog{max-width:95vw}dialog img{max-width:85vw;max-height:76vh}#msg{color:#fbe699}p{margin:6px 0}@media(max-width:600px){header{position:static}}</style>
+<header><b>CIVIC LENS · Development review</b> <span id="count"></span><br>
+<select id="queue"></select><button id="prev">Back</button><button id="next">Next</button><input id="who" placeholder="Reviewer name"><br>
+<select id="label"></select><input id="why" placeholder="Visible evidence for selection"><button id="apply">Label selected</button><button id="reject">Reject selected</button><button id="undo">Undo</button><button id="download">Save reviewed.json</button>
+<p id="msg"></p></header>
+<div style="padding:10px">Queue names are search hints. Click a photo to enlarge. Select only clear cases. Keep matching incidents together and edit the group when known. Leave ambiguous cases unchecked. All decisions here are training only.</div><main id="grid"></main><dialog id="zoom"><button id="closepic">Close</button><br><img id="full"></dialog>
+<script>
+const imported=/*PRIOR*/, rows=/*DATA*/, $=id=>document.getElementById(id), names={electricity:'Damaged streetlight',water:'Active water leakage',open_manhole:'Open manhole',garbage:'Garbage accumulation',infrastructure:'Damaged infrastructure'},key='civic-focus-v1';
+for(const [v,t]of Object.entries(names)) $('queue').add(new Option(t+' ('+rows.filter(x=>x.queue===v).length+')',v));
+$('label').add(new Option('Choose label',''));for(const [v,t]of Object.entries({...names,background:'No civic issue',pothole:'Pothole'}))$('label').add(new Option(t,v));
+let page=0,selected=new Map(),prior=null,saved=JSON.parse(localStorage.getItem(key)||'{}'),valid=new Set(rows.map(x=>x.sha256));for(let h in saved)if(!valid.has(h))delete saved[h];
+function draw(){
+ let a=rows.filter(r=>r.queue===$('queue').value);page=Math.max(0,Math.min(page,Math.ceil(a.length/24)-1));selected.clear();$('grid').replaceChildren();$('count').textContent='Page '+(page+1)+' / '+Math.ceil(a.length/24)+' · '+Object.keys(saved).length+' reviewed';
+ a.slice(page*24,page*24+24).forEach((r,i)=>{
+ const h=r.sha256,c=document.createElement('article');c.innerHTML='<img loading="lazy"><label><input type="checkbox"> <b></b></label><small></small><input aria-label="Incident group" style="width:100%">';
+ let [pic,cb,g]=c.querySelectorAll('img,input');pic.src=r.path.replaceAll('\\','/');pic.onclick=()=>{$('full').src=pic.src;$('zoom').showModal()};
+ c.querySelector('b').textContent=(page*24+i)+' · '+h.slice(0,7)+' '+(saved[h]?.category||'');c.querySelector('small').textContent=[r.source,r.visual||r.review_reason,r.clip+' / '+r.mobile].join(' · ');
+ g.value=saved[h]?.event||r.event_id;cb.onchange=()=>{if(cb.checked)selected.set(h,g);else selected.delete(h);c.classList.toggle('on',cb.checked)};$('grid').append(c)
+ })}
+function persist(){localStorage.setItem(key,JSON.stringify(saved));draw()}
+function apply(cat){let reviewer=$('who').value.trim(),evidence=$('why').value.trim();
+ if(!selected.size||!reviewer||!cat||!evidence||[...selected.values()].some(g=>!g.value.trim())){$('msg').textContent='Select photos and enter reviewer, evidence, group and decision.';return}
+ prior=structuredClone(saved);for(let [h,g]of selected)saved[h]={category:cat,reviewer,event:g.value.trim(),evidence,independent:false};
+ $('msg').textContent=selected.size+' decisions saved locally';$('why').value='';$('label').value='';persist()}
+$('queue').onchange=()=>{page=0;draw()};$('next').onclick=()=>{page++;draw()};$('prev').onclick=()=>{page--;draw()};$('apply').onclick=()=>apply($('label').value);$('reject').onclick=()=>apply('reject');$('undo').onclick=()=>{if(prior){saved=prior;prior=null;persist()}};$('closepic').onclick=()=>$('zoom').close();$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...imported,...saved},null,2)],{type:'application/json'}));a.download='reviewed.json';a.click()};draw()
+</script>

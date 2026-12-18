@@ -31,6 +31,9 @@ def load():
   if digest(path)!=cfg['probes'][key]:raise ValueError('specialist checksum')
   cfg[key]=np.load(path,allow_pickle=False)
  cfg['paired']={'clip':cfg['contrast'],'mobile':cfg['contrast_mobile']}
+ if (root/'mvp5/bundle.json').exists():
+  from mvp_advisor import Advisor
+  cfg['advisor']=Advisor()
  return cfg,models
 
 def fixture_check(im,model,vectors,trace):
@@ -76,50 +79,62 @@ def predict(raw,cfg,models,trace=None,shadow=None):
  target=int(first[:6].argmax())
 
  b,_,second=run('mobile')
- decision=regional.check(im,models,features,cfg,first,second,a,b,target,trace)
- if trace is not None:trace['regional_verdict']=decision
- if isinstance(decision,str):return dict(result,error_code='unknown')
- if decision is not None:return dict(result,suggested_category=keys[decision])
- def unresolved(reason):
-  if first[target]>=cfg['clip']['floor'] and (b>=6 or b==target or (target==2 and b==5)):
-   if specialist.resolve(im,features,cfg,models,target,trace,b):
-    return dict(result,suggested_category=keys[target])
-  return dict(result,error_code=reason)
- if a==6:return unresolved('unknown')
- if top==2:
-  if b!=2 and specialist.utility(features,cfg):return dict(result,error_code='uncertain')
-  # Distinguish traffic signals and fallen trees from street lighting.
-  probes=cfg['fixture']
-  center=features['clip'][0]@probes.T
-  signal=center[18:24].max()-center[:13].max()
-  if trace is not None:trace['signal_margin']=float(signal)
-  if signal>=.015:return dict(result,error_code='uncertain')
-  if a==7 and b==7 and first[2]>=cfg['clip']['floor'] and center[24:28].max()>=.30:
-   full=ImageOps.pad(im,(336,336),color=im.resize((1,1)).getpixel((0,0)))
-   pair=np.stack([center,models['clip'].encode([full])[0]@probes.T])
-   storm=pair[:,24:28].max(1)
-   margin=storm-np.maximum(pair[:,28:].max(1),pair[:,5:24].max(1))
-   if trace is not None:trace['storm_margin']=margin.tolist()
-   if np.all((storm>=.30)&(margin>=.02)):
-    return dict(result,suggested_category=keys[2])
- if a==7:
-  if b!=top:
-   # Only resolve a margin abstention with streetlight ranked first.
-   # Never overrule another civic prediction or a confident rejection.
-   if (top==2 and b>=6 and first[2]>=cfg['clip']['floor']
-       and second[2]>=cfg['mobile']['floor']
-       and second.max()-second[2]<cfg['mobile']['margin']
-       and fixture_check(im,models['clip'],cfg['fixture'],trace)):
-    return dict(result,suggested_category=keys[2])
-   return unresolved('uncertain')
-  a=b
- if b<6 and b!=a:return dict(result,error_code='disagreement')
- return dict(result,suggested_category=keys[a])
+ def contextual(a=a):
+  decision=regional.check(im,models,features,cfg,first,second,a,b,target,trace)
+  if trace is not None:trace['regional_verdict']=decision
+  if isinstance(decision,str):return dict(result,error_code='unknown')
+  if decision is not None:return dict(result,suggested_category=keys[decision])
+  def unresolved(reason):
+   if first[target]>=cfg['clip']['floor'] and (b>=6 or b==target or (target==2 and b==5)):
+    if specialist.resolve(im,features,cfg,models,target,trace,b):
+     return dict(result,suggested_category=keys[target])
+   if reason=='uncertain' and top==2 and b==7 and int(second.argmax())==2 and first[2]>=cfg['clip']['floor'] and second[2]>=cfg['mobile']['floor'] and fixture_check(im,models['clip'],cfg['fixture'],trace):
+    return dict(result,error_code='uncertain',margin_only=True)
+   return dict(result,error_code=reason)
+  if a==6:return unresolved('unknown')
+  if top==2:
+   if b!=2 and specialist.utility(features,cfg):return dict(result,error_code='uncertain')
+   # Distinguish traffic signals and fallen trees from street lighting.
+   probes=cfg['fixture']
+   center=features['clip'][0]@probes.T
+   signal=center[18:24].max()-center[:13].max()
+   if trace is not None:trace['signal_margin']=float(signal)
+   if signal>=.015:return dict(result,error_code='uncertain')
+   if a==7 and b==7 and first[2]>=cfg['clip']['floor'] and center[24:28].max()>=.30:
+    full=ImageOps.pad(im,(336,336),color=im.resize((1,1)).getpixel((0,0)))
+    pair=np.stack([center,models['clip'].encode([full])[0]@probes.T])
+    storm=pair[:,24:28].max(1)
+    margin=storm-np.maximum(pair[:,28:].max(1),pair[:,5:24].max(1))
+    if trace is not None:trace['storm_margin']=margin.tolist()
+    if np.all((storm>=.30)&(margin>=.02)):
+     return dict(result,suggested_category=keys[2])
+  if a==7:
+   if b!=top:
+    # Only resolve a margin abstention with streetlight ranked first.
+    # Never overrule another civic prediction or a confident rejection.
+    if (top==2 and b>=6 and first[2]>=cfg['clip']['floor']
+        and second[2]>=cfg['mobile']['floor']
+        and second.max()-second[2]<cfg['mobile']['margin']
+        and fixture_check(im,models['clip'],cfg['fixture'],trace)):
+     return dict(result,suggested_category=keys[2])
+    return unresolved('uncertain')
+   a=b
+  if b<6 and b!=a:return dict(result,error_code='disagreement')
+  return dict(result,suggested_category=keys[a])
+ 
+
+ response=contextual()
+ advisor=cfg.get('advisor')
+ if advisor is None:return response
+ # Only an unresolved margin may be rescued, never a safety veto.
+ eligible=response.pop('margin_only',False) or (response.get('error_code')=='uncertain' and a==7 and b==7 and top!=2 and first[top]>=cfg['clip']['floor'] and second[top]>=cfg['mobile']['floor'])
+ if response['suggested_category'] is None and not eligible:return response
+ return advisor.combine(im,features,first,second,response,trace)
 
 if __name__=='__main__':
  cfg,models=load()
  shadow=None
- if (root/'supervised_lock.json').is_file():
+ if 'advisor' not in cfg and (root/'supervised_lock.json').is_file():
   try:
    from supervised_shadow import optional
    shadow=optional(models['clip'])
@@ -133,3 +148,4 @@ if __name__=='__main__':
   except Exception:
    response=dict(status='unavailable',raw_score=None,review_required=True,suggested_category=None)
   print(json.dumps(response,allow_nan=False),flush=True)
+

@@ -1,0 +1,14 @@
+lib/
+photos/
+hf/
+*.pt
+*.part
+*.npy
+*.jpg
+*.meta
+*.log
+*.bench
+*.check
+*.improve
+commons*.json
+__pycache__/
