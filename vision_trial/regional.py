@@ -23,6 +23,16 @@ def check(im,models,features,cfg,first,second,a,b,target,trace):
     if target==2:
         if both(lambda c,d,p:c[7]-c[8]>=p['margin'] and c[7]>=p['floor']) and b!=2:
             return 'utility'
+        # A bright source on a predominantly black frame can score as
+        # a lamp without revealing the condition of its mounting. Respect
+        # a background vote when both context probes prefer intact lamps.
+        if 6 in (a,b) and both(lambda c,d,p:c[1]>c[0]):
+            luminance = np.asarray(im.convert('L').resize((128,128)))
+            underexposed = np.mean(luminance < 16)
+            if trace is not None:
+                trace['shadow_fraction'] = float(underexposed)
+            if underexposed > .5:
+                return 'insufficient_fixture_detail'
         if both(lambda c,d,p:c[1]-c[0]>=p['margin'] and d[1]>d[0]):
             return 'intact'
     road=(target==4 and a in (6,7) and b>=6 and
@@ -63,3 +73,37 @@ def check(im,models,features,cfg,first,second,a,b,target,trace):
     elif joint.sum()>=2:
         return 0 if road else target
     return None
+
+
+def corroborate(im, models, cfg, target, first, second, trace):
+    # A centre crop can exclude a small defect. Require both encoders to
+    # independently accept the same category on two overlapping regions.
+    from vision import scores, supplement
+    from calibrate import decide
+
+    if target not in (0, 1, 5):
+        return False
+    if any(int(v[:6].argmax()) != target or v[target] < cfg[name]['floor']
+           or v.max() - v[target] >= cfg[name]['margin']
+           for name, v in [('clip', first), ('mobile', second)]):
+        return False
+    w, h = im.size
+    regions = [im.crop((round(w*x), round(h*y), round(w*(x+.65)), round(h*(y+.65))))
+               for x,y in [(0,0), (.35,0), (0,.35), (.35,.35), (.175,.175)]]
+    support = np.ones(len(regions), dtype=bool)
+    for name in ('clip', 'mobile'):
+        model = models[name]
+        features = model.encode(regions)
+        params = cfg[name]
+        raw = scores(features, model.text, params['expanded'], params['alpha'])
+        if name == 'clip':
+            raw = supplement(raw, features, cfg['vectors'])
+        if not np.isfinite(raw).all():
+            return False
+        votes, _ = decide(raw, params)
+        if trace is not None:
+            trace['crop_'+name] = votes.tolist()
+        support &= votes == target
+        if support.sum() < 2:
+            return False
+    return True

@@ -64,3 +64,17 @@ In the citizen SOS panel keep the receipt open. In the admin emergency dashboard
 - [vision_trial](vision_trial) contains the local demo launcher, inference code, example images and training entry point.
 - [resources.py](resources.py) pins upstream resources and checks SHA-256 before use.
 - [Original hackathon snapshot](https://github.com/ShyamMohanvis/CIVIC-LENS-AI/tree/hackathon-mvp-2436) preserves the older experiments, QA scripts and historical results.
+## Real-photo classification check
+
+Use the research mode and Chrome setup above. The screen is separate from the six demo examples and from the training script. It sends identically named uploads through the browser, checks that the displayed text agrees with the actual API response, and writes per-photo results to `.local/unseen/observed.json`. A wrong suggestion or a missed positive makes the command exit nonzero.
+
+~~~powershell
+.\.local\venv\Scripts\python.exe tests\fetch_screen.py
+node tests/photo-screen.cjs
+~~~
+
+[Photo manifest](tests/photo-screen.json) lists author credits, source pages, license terms and exact hashes. The downloader uses Pillow 11.3.0 to normalize orientation, fit within 960 pixels and re-encode JPEGs at quality 92. Source hosts may change files or throttle requests. The images stay local. Preserve attribution, indicate modifications and follow each source license, including share-alike terms where applicable.
+
+The labels reflect visual review and publisher descriptions. They concern visible conditions only. For example, an open shaft at a construction site does not establish a reportable incident. A manual response counts as a miss for a positive and a correct rejection for a negative. The distance field is the minimum 64-bit difference-hash Hamming distance against the local comparison pool and preceding samples. The pool included the training exports, demo images and historical regression inputs. This check cannot prove that events are distinct or that pretrained encoders never saw a photo.
+
+The 20 development cases informed the changes. The separate 17-photo screen was scored after freezing them. It is a small, internally labelled holdout, now a regression set. It should not be reused to certify future models. In the first run development improved from 15/20 to 17/20 and the holdout stayed at 13/17. Three holdout complaints received no suggestion and one hanging waste bin was mistaken for a damaged streetlight. Keep citizen confirmation enabled.

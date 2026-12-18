@@ -91,6 +91,9 @@ def predict(raw,cfg,models,trace=None,shadow=None):
    if reason=='uncertain' and top==2 and b==7 and int(second.argmax())==2 and first[2]>=cfg['clip']['floor'] and second[2]>=cfg['mobile']['floor'] and fixture_check(im,models['clip'],cfg['fixture'],trace):
     return dict(result,error_code='uncertain',margin_only=True)
    return dict(result,error_code=reason)
+  if a in (6,7) and b in (6,7,target) and (a==7 or b==target):
+   if regional.corroborate(im,models,cfg,target,first,second,trace):
+    return dict(result,suggested_category=keys[target])
   if a==6:return unresolved('unknown')
   if top==2:
    if b!=2 and specialist.utility(features,cfg):return dict(result,error_code='uncertain')

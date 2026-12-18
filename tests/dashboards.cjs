@@ -128,6 +128,15 @@ module.exports=async function dashboards(users,password,id) {
     await citizen.goto(ui+'/dashboard/citizen');
     await citizen.getByText(/Repair approved after inspection/).first().waitFor();
     console.log('PASS return, resubmission, stale decision rejection, approval and citizen tracking');
+    // All four simulated users share one loopback IP. Respect the API
+    // budget before the SOS sequence, which includes live socket refreshes.
+    const budget=await citizen.request.get(api+'/emergencies');
+    const remaining=Number(budget.headers()['ratelimit-remaining']);
+    if(remaining<30){
+      const reset=Number(budget.headers()['ratelimit-reset']);
+      assert(reset>=0 && reset<=60);
+      await sleep(1000*(reset+1));
+    }
     await button(admin,'Emergency dashboard').click();
     await admin.waitForURL(ui+'/emergency-dashboard');
     await admin.locator('h1').first().waitFor();

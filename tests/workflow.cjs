@@ -25,13 +25,20 @@ async function request(route,body,token,method='POST',codes=[200],extra={}) {
 }
 async function run() {
   await mongo.connect(uri);
-  const child = spawn(process.execPath,['index.js'],{
-    cwd:path.resolve(__dirname,'../server'),windowsHide:true,stdio:'ignore',
+  // Wait for our process to bind. A health probe alone may hit another
+  // checkout or an overlapping test on the same port.
+  const entry = "require('./index').server.once('listening',()=>process.send('bound'))";
+  const child = spawn(process.execPath,['-e',entry],{
+    cwd:path.resolve(__dirname,'../server'),windowsHide:true,stdio:['ignore','ignore','ignore','ipc'],
     env:{...process.env,HOST:'127.0.0.1',PORT:'5097',CORS_ORIGIN:'http://127.0.0.1:5189',MONGODB_URI:uri,NODE_ENV:'test',
       JWT_SECRET:randomBytes(48).toString('hex'),GEMINI_API_KEY:'',GROQ_API_KEY:'',
       INCIDENT_REVIEW_ENABLED:'true',DUPLICATE_DETECTION_ENABLED:'true'}
   });
   try {
+    const [signal] = await require('node:events').once(child,'message',{
+      signal:AbortSignal.timeout(30000)
+    });
+    assert.equal(signal,'bound');
     for(let i=0;i<60;i++){
       await wait(250);
       assert.equal(child.exitCode,null);

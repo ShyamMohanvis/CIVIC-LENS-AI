@@ -1,0 +1,547 @@
+[
+  {
+    "file": "2.jpg",
+    "expected": "pothole",
+    "split": "development",
+    "source": "https://www.flickr.com/photos/89273442@N00/2303316582",
+    "author": "skuds",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "title": "Potholes",
+    "sha256": "226cbd5aba8e8c868c5fd8b37130ea5e86b2ff57394bbd795a3c6baaf4dbae03",
+    "distance": 13,
+    "downloads": [
+      "https://live.staticflickr.com/3169/2303316582_ba82f9ec04_b.jpg"
+    ]
+  },
+  {
+    "file": "3.jpg",
+    "expected": "pothole",
+    "split": "development",
+    "source": "https://www.flickr.com/photos/53921762@N00/4496839904",
+    "author": "Alan Stanton",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "title": "Pothole - Lansdowne Road",
+    "sha256": "59bae8829488c8ce5dec8dd8418309eda1234c8a72372fa0fdb21ca62266afb6",
+    "distance": 18,
+    "downloads": [
+      "https://live.staticflickr.com/2773/4496839904_6025d06486_b.jpg"
+    ]
+  },
+  {
+    "file": "90.jpg",
+    "expected": "pothole",
+    "split": "development",
+    "source": "https://commons.wikimedia.org/wiki/File:BACHES_1.jpg",
+    "author": "Raammm10431",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "BACHES 1.jpg",
+    "sha256": "f8a29a57ee7b85882572e0f48b14e2e684219b1d346e5701f0cc09f8cd30c58e",
+    "distance": 12,
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/BACHES_1.jpg/960px-BACHES_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/7/72/BACHES_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "6.jpg",
+    "expected": "garbage",
+    "split": "development",
+    "source": "https://www.flickr.com/photos/9082612@N05/2682745838",
+    "author": "Gilles San Martin",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "title": "Illegal dump at the hearth of the Belgian Forest",
+    "sha256": "765f1cc576a16be3299322473217b1120b29ba9b15958bfdf53d9dde43dc6795",
+    "distance": 16,
+    "downloads": [
+      "https://live.staticflickr.com/3053/2682745838_aafb8c4d44_b.jpg"
+    ]
+  },
+  {
+    "file": "95.jpg",
+    "expected": "garbage",
+    "split": "development",
+    "source": "https://commons.wikimedia.org/wiki/File:Dumpingjpg-b2655ac81a903880.jpg",
+    "author": "Gary Miller/NARA",
+    "license": "Public domain",
+    "title": "Dumpingjpg-b2655ac81a903880.jpg",
+    "sha256": "b83582669df01bc2cb639c0824fb299907610d332ff4a3efb1a3b4f20e5074c9",
+    "distance": 17,
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/9/94/Dumpingjpg-b2655ac81a903880.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/9/94/Dumpingjpg-b2655ac81a903880.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "20.jpg",
+    "expected": "electricity",
+    "split": "development",
+    "source": "https://commons.wikimedia.org/wiki/File:2026-11-28_15_47_38_A_fallen_street_light_along_Willis_Drive_in_the_Mountainview_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg",
+    "author": "Famartin",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "2026-11-28 15 47 38 A fallen street light along Willis Drive in the Mountainview section of Ewing Township, Mercer County, New Jersey.jpg",
+    "sha256": "90a671b201b01a8f0935aa2ed236633186ecb456f95c529048191b3d0a6668bb",
+    "distance": 17,
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/2026-11-28_15_47_38_A_fallen_street_light_along_Willis_Drive_in_the_Mountainview_section_of_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg/960px-2026-11-28_15_47_38_A_fallen_street_light_along_Willis_Drive_in_the_Mountainview_section_of_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f2/2026-11-28_15_47_38_A_fallen_street_light_along_Willis_Drive_in_the_Mountainview_section_of_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "43.jpg",
+    "expected": "water",
+    "split": "development",
+    "source": "https://commons.wikimedia.org/wiki/File:Apr%C3%A8s_l%27incendie_de_l%27H%C3%B4tel_Lambert,_une_fuite_d%27eau_(Paris_-_2013)_-_1.JPG",
+    "author": "Wikinade",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Après l'incendie de l'Hôtel Lambert, une fuite d'eau (Paris - 2013) - 1.JPG",
+    "sha256": "b00f550109a2b31d66fc62dc769109b9f09d25d9cb56d350d148bb6e349e3864",
+    "distance": 16,
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Apr%C3%A8s_l%27incendie_de_l%27H%C3%B4tel_Lambert%2C_une_fuite_d%27eau_%28Paris_-_2013%29_-_1.JPG/960px-Apr%C3%A8s_l%27incendie_de_l%27H%C3%B4tel_Lambert%2C_une_fuite_d%27eau_%28Paris_-_2013%29_-_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/a/aa/Apr%C3%A8s_l%27incendie_de_l%27H%C3%B4tel_Lambert%2C_une_fuite_d%27eau_%28Paris_-_2013%29_-_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "75.jpg",
+    "expected": "open_manhole",
+    "split": "development",
+    "source": "https://commons.wikimedia.org/wiki/File:8.Naivasha_construction_(4427167662).jpg",
+    "author": "SuSanA Secretariat",
+    "license": "https://creativecommons.org/licenses/by/2.0",
+    "title": "8.Naivasha construction (4427167662).jpg",
+    "sha256": "3b1dc2a74d7a801eb57e0adf8f57b4a6e059b3909d4fee1fd7c5e1b178431d46",
+    "distance": 14,
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/e/e1/8.Naivasha_construction_%284427167662%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/e/e1/8.Naivasha_construction_%284427167662%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "10.jpg",
+    "expected": "infrastructure",
+    "split": "development",
+    "source": "https://www.flickr.com/photos/53921762@N00/27424583909",
+    "author": "Alan Stanton",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "title": "Collapsing Wall - near Tottenham Chances Club",
+    "sha256": "48b0fa90596e9b06fc5afc5a480fbaed13fd3689643105db38398d612a0b0536",
+    "distance": 16,
+    "downloads": [
+      "https://live.staticflickr.com/4686/27424583909_f55b72faf5_b.jpg"
+    ]
+  },
+  {
+    "file": "82.jpg",
+    "expected": "infrastructure",
+    "split": "development",
+    "source": "https://commons.wikimedia.org/wiki/File:Bubene%C4%8D,_Stromovka,_po%C5%A1kozen%C3%A9_cihlov%C3%A9_schodi%C5%A1t%C4%9B.jpg",
+    "author": "ŠJů",
+    "license": "https://creativecommons.org/licenses/by/4.0",
+    "title": "Bubeneč, Stromovka, poškozené cihlové schodiště.jpg",
+    "sha256": "0ca2e96cd6be09ebfeadeea99e99d23612c087e80e40895e3d3c90980b7e7cb7",
+    "distance": 18,
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Bubene%C4%8D%2C_Stromovka%2C_po%C5%A1kozen%C3%A9_cihlov%C3%A9_schodi%C5%A1t%C4%9B.jpg/960px-Bubene%C4%8D%2C_Stromovka%2C_po%C5%A1kozen%C3%A9_cihlov%C3%A9_schodi%C5%A1t%C4%9B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/6/64/Bubene%C4%8D%2C_Stromovka%2C_po%C5%A1kozen%C3%A9_cihlov%C3%A9_schodi%C5%A1t%C4%9B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "4.jpg",
+    "expected": "background",
+    "split": "development",
+    "source": "https://www.flickr.com/photos/54217251@N05/16239071900",
+    "author": "halfrain",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "title": "不法投棄禁止 (No Illegal Dumping)",
+    "sha256": "d5b43e2d690dcc26449f8648eaab7d448091a18ce4abdac0de4b9d9561177431",
+    "distance": 15,
+    "downloads": [
+      "https://live.staticflickr.com/7307/16239071900_8ddf535515_b.jpg"
+    ]
+  },
+  {
+    "file": "13.jpg",
+    "expected": "background",
+    "split": "development",
+    "source": "https://www.flickr.com/photos/8852942@N08/5519124330",
+    "author": "billsoPHOTO",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "title": "Honolulu sewers",
+    "sha256": "33af71283e61c6a192e0fdb87aa24b1e33bc1032f2447a2035f91ed840257371",
+    "distance": 12,
+    "downloads": [
+      "https://live.staticflickr.com/5135/5519124330_868a19c1ac.jpg"
+    ]
+  },
+  {
+    "file": "14.jpg",
+    "expected": "background",
+    "split": "development",
+    "source": "https://www.flickr.com/photos/53313745@N00/5196581831",
+    "author": "cdsessums",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "title": "Night Street Light Pole Road Tree",
+    "sha256": "d17d9c9f9d8cacf9d5d7a736d1957c13f572f8595deb0bf0bdaa8571307dbe6e",
+    "distance": 12,
+    "downloads": [
+      "https://live.staticflickr.com/4149/5196581831_c7b1081afd_b.jpg"
+    ]
+  },
+  {
+    "file": "65.jpg",
+    "expected": "background",
+    "split": "development",
+    "source": "https://commons.wikimedia.org/wiki/File:Cumil.JPG",
+    "author": "No machine-readable author provided. Kafka~commonswiki assumed (based on copyright claims).",
+    "license": "https://creativecommons.org/licenses/by/2.5",
+    "title": "Cumil.JPG",
+    "sha256": "ef7d5ae6598c95e8fe92ec7d0dc058a1731812676e41248d3832822bcd25ca58",
+    "distance": 17,
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Cumil.JPG/960px-Cumil.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/8/8d/Cumil.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "72.jpg",
+    "expected": "background",
+    "split": "development",
+    "source": "https://commons.wikimedia.org/wiki/File:Kanalizatsion_quvur_qopqog%27i.jpg",
+    "author": "MirfayzbekAbdullayev",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "title": "Kanalizatsion quvur qopqog'i.jpg",
+    "sha256": "106c2c1d306f9c9c1def497c05fb7006fb220c96980bbe20e2e5733d4ccff4f9",
+    "distance": 18,
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Kanalizatsion_quvur_qopqog%27i.jpg/960px-Kanalizatsion_quvur_qopqog%27i.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/6/6d/Kanalizatsion_quvur_qopqog%27i.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "108.jpg",
+    "expected": "background",
+    "split": "development",
+    "source": "https://commons.wikimedia.org/wiki/File:Blick_auf_eine_Pf%C3%BCtze.jpg",
+    "author": "Christian Alexander Tietgen",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Blick auf eine Pfütze.jpg",
+    "sha256": "ace025441e53e40d19bbef56a5fb82aacd893409153316ec66cafdea06d4db64",
+    "distance": 12,
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Blick_auf_eine_Pf%C3%BCtze.jpg/960px-Blick_auf_eine_Pf%C3%BCtze.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/e/e9/Blick_auf_eine_Pf%C3%BCtze.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "112.jpg",
+    "expected": "background",
+    "split": "development",
+    "source": "https://commons.wikimedia.org/wiki/File:Storm_(17324190).jpg",
+    "author": "Robbie Sproule from Montreal, Canada",
+    "license": "https://creativecommons.org/licenses/by/2.0",
+    "title": "Storm (17324190).jpg",
+    "sha256": "11b72cf2baa23c2d6af56f4bf66f082d4a70b5081af3818a13542e9db656b21d",
+    "distance": 18,
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Storm_%2817324190%29.jpg/960px-Storm_%2817324190%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/2/2b/Storm_%2817324190%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "121.jpg",
+    "expected": "background",
+    "split": "development",
+    "source": "https://commons.wikimedia.org/wiki/File:Abfalleimer_mit_Einwurfdeckel_f%C3%BCr_Pizzakartons,_D%C3%BCsseldorf-Altstadt,_Juni_2025_(2).jpg",
+    "author": "Kürschner (talk) 15:47, 27 June 2025 (UTC)",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "title": "Abfalleimer mit Einwurfdeckel für Pizzakartons, Düsseldorf-Altstadt, Juni 2025 (2).jpg",
+    "sha256": "a59da1d938d8ca6e34afd59fd3b41625fba24d9b0ccebaa7d72cf991ffdd17ae",
+    "distance": 12,
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Abfalleimer_mit_Einwurfdeckel_f%C3%BCr_Pizzakartons%2C_D%C3%BCsseldorf-Altstadt%2C_Juni_2025_%282%29.jpg/960px-Abfalleimer_mit_Einwurfdeckel_f%C3%BCr_Pizzakartons%2C_D%C3%BCsseldorf-Altstadt%2C_Juni_2025_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/e/ee/Abfalleimer_mit_Einwurfdeckel_f%C3%BCr_Pizzakartons%2C_D%C3%BCsseldorf-Altstadt%2C_Juni_2025_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "122.jpg",
+    "expected": "background",
+    "split": "development",
+    "source": "https://commons.wikimedia.org/wiki/File:20240312_Yau_Oi_Est_Trash_Bin_(1).jpg",
+    "author": "Oscar Wai",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "20240312 Yau Oi Est Trash Bin (1).jpg",
+    "sha256": "519c169fc78648b3c02dcd6399eb9fbdba4b3a05e8487b93186d4a3c897703c9",
+    "distance": 16,
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/20240312_Yau_Oi_Est_Trash_Bin_%281%29.jpg/960px-20240312_Yau_Oi_Est_Trash_Bin_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/0/01/20240312_Yau_Oi_Est_Trash_Bin_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "130.jpg",
+    "expected": "background",
+    "split": "development",
+    "source": "https://commons.wikimedia.org/wiki/File:2025-07-11_Die_Gl%C3%A4ser_der_an_der_Ecke_montierte_Laterne_sind_locker.jpg",
+    "author": "André Vogel",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "2025-07-11 Die Gläser der an der Ecke montierte Laterne sind locker.jpg",
+    "sha256": "0720119ed0cec447486441f476cb06e3091270772b783838ba5257678594ea16",
+    "distance": 16,
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/2025-07-11_Die_Gl%C3%A4ser_der_an_der_Ecke_montierte_Laterne_sind_locker.jpg/960px-2025-07-11_Die_Gl%C3%A4ser_der_an_der_Ecke_montierte_Laterne_sind_locker.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/a/aa/2025-07-11_Die_Gl%C3%A4ser_der_an_der_Ecke_montierte_Laterne_sind_locker.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "88.jpg",
+    "expected": "pothole",
+    "split": "holdout",
+    "source": "https://commons.wikimedia.org/wiki/File:Vddj-2.jpg",
+    "author": "VELAZQUEZ DOMINGUEZ DIANA",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Vddj-2.jpg",
+    "sha256": "e1ebbc86fffc6172ed26177a1d82ca3d2a773b34969d88d581441a85f7e98396",
+    "distance": 16,
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/f/f1/Vddj-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f1/Vddj-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "96.jpg",
+    "expected": "garbage",
+    "split": "holdout",
+    "source": "https://commons.wikimedia.org/wiki/File:Flytipping,_Isle_of_Man.jpg",
+    "author": "Kevin Rothwell",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Flytipping, Isle of Man.jpg",
+    "sha256": "5419ae7b2ce063f789f847d7d750ca8143857cb8a2d3e78e03b3ca9aafdb9ef0",
+    "distance": 15,
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/8/83/Flytipping%2C_Isle_of_Man.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/8/83/Flytipping%2C_Isle_of_Man.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "126.jpg",
+    "expected": "electricity",
+    "split": "holdout",
+    "source": "https://commons.wikimedia.org/wiki/File:A_fallen_lamppost_at_the_services,_Barnetby_Interchange,_Elsham_-_geograph.org.uk_-_7850454.jpg",
+    "author": "habiloid ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "A fallen lamppost at the services, Barnetby Interchange, Elsham - geograph.org.uk - 7850454.jpg",
+    "sha256": "9fbd0571d7dfdfe7e35d0c838f09c0361bf36ba678dc57f700e621b579ee1bdc",
+    "distance": 18,
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/A_fallen_lamppost_at_the_services%2C_Barnetby_Interchange%2C_Elsham_-_geograph.org.uk_-_7850454.jpg/960px-A_fallen_lamppost_at_the_services%2C_Barnetby_Interchange%2C_Elsham_-_geograph.org.uk_-_7850454.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/1/11/A_fallen_lamppost_at_the_services%2C_Barnetby_Interchange%2C_Elsham_-_geograph.org.uk_-_7850454.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "15.jpg",
+    "expected": "electricity",
+    "split": "holdout",
+    "source": "https://www.flickr.com/photos/79128958@N02/8143532771",
+    "author": "iakoubtchik",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "title": "Street Light Pole",
+    "sha256": "054cf30dcf1bcc2bd9c80814c20ac6a37fee5856d4d68b82399d42b105364f84",
+    "distance": 16,
+    "downloads": [
+      "https://live.staticflickr.com/8044/8143532771_da70b6923f_b.jpg"
+    ]
+  },
+  {
+    "file": "62.jpg",
+    "expected": "water",
+    "split": "holdout",
+    "source": "https://commons.wikimedia.org/wiki/File:Breach_-_Explore_-_Flickr_-_ooznu.jpg",
+    "author": "ooznu",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Breach - Explore - Flickr - ooznu.jpg",
+    "sha256": "48801d8e46bfdf240b911f1bc6507dd24f8cc4c8af9e7478474ab60b210395a4",
+    "distance": 14,
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Breach_-_Explore_-_Flickr_-_ooznu.jpg/960px-Breach_-_Explore_-_Flickr_-_ooznu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/2/2c/Breach_-_Explore_-_Flickr_-_ooznu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "80.jpg",
+    "expected": "open_manhole",
+    "split": "holdout",
+    "source": "https://commons.wikimedia.org/wiki/File:DixonNOLAManhole.JPG",
+    "author": "Infrogmation of New Orleans",
+    "license": "https://creativecommons.org/licenses/by/3.0",
+    "title": "DixonNOLAManhole.JPG",
+    "sha256": "6c0af6a5a6ee0452de07a59c62fef843f8ddc3985f28ff366f6a3743e0e5c7c8",
+    "distance": 14,
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/DixonNOLAManhole.JPG/960px-DixonNOLAManhole.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/e/e2/DixonNOLAManhole.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "9.jpg",
+    "expected": "infrastructure",
+    "split": "holdout",
+    "source": "https://www.flickr.com/photos/53921762@N00/3623778500",
+    "author": "Alan Stanton",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "title": "Collapsed Wall - Scales Road",
+    "sha256": "1b4f7df9520c0b6523e0054cf9cc44fbb41b78de8e92ef69c119909fe2060971",
+    "distance": 16,
+    "downloads": [
+      "https://live.staticflickr.com/3333/3623778500_7726821a59_b.jpg"
+    ]
+  },
+  {
+    "file": "132.jpg",
+    "expected": "infrastructure",
+    "split": "holdout",
+    "source": "https://commons.wikimedia.org/wiki/File:Footbridge_and_collapsed_wall_-_geograph.org.uk_-_5490623.jpg",
+    "author": "Jonathan Thacker ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Footbridge and collapsed wall - geograph.org.uk - 5490623.jpg",
+    "sha256": "a020b2f66d27586d91204faf247692606703b8c82bdea3ad1d8e605fcf4730dd",
+    "distance": 19,
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Footbridge_and_collapsed_wall_-_geograph.org.uk_-_5490623.jpg/960px-Footbridge_and_collapsed_wall_-_geograph.org.uk_-_5490623.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/c/c2/Footbridge_and_collapsed_wall_-_geograph.org.uk_-_5490623.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "138.jpg",
+    "expected": "infrastructure",
+    "split": "holdout",
+    "source": "https://commons.wikimedia.org/wiki/File:Collapsed_wall_-_geograph.org.uk_-_8258197.jpg",
+    "author": "Philip Halling ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Collapsed wall - geograph.org.uk - 8258197.jpg",
+    "sha256": "bebb87d3e724784c560409de009a6b060cc5537b0f2e71a493b86e3cc7ec9b4d",
+    "distance": 16,
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Collapsed_wall_-_geograph.org.uk_-_8258197.jpg/960px-Collapsed_wall_-_geograph.org.uk_-_8258197.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/5/56/Collapsed_wall_-_geograph.org.uk_-_8258197.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "16.jpg",
+    "expected": "background",
+    "split": "holdout",
+    "source": "https://www.flickr.com/photos/23165290@N00/10916353704",
+    "author": "Tim Evanson",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "title": "No 13-14-16-18 Street Light Pole - Washington DC - 2013-09-30",
+    "sha256": "1998858acaeaad43e277f30d8b7ef63b84285539036e2991c0c0d71a9d1b8fb8",
+    "distance": 17,
+    "downloads": [
+      "https://live.staticflickr.com/7296/10916353704_0cf1982853_b.jpg"
+    ]
+  },
+  {
+    "file": "109.jpg",
+    "expected": "background",
+    "split": "holdout",
+    "source": "https://commons.wikimedia.org/wiki/File:Blue_elixir_(3156956367).jpg",
+    "author": "torbakhopper",
+    "license": "https://creativecommons.org/licenses/by/2.0",
+    "title": "Blue elixir (3156956367).jpg",
+    "sha256": "7e061e555fbbde408b2698997135b976b08b3136032a322a9044e4ef63bca04b",
+    "distance": 13,
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Blue_elixir_%283156956367%29.jpg/960px-Blue_elixir_%283156956367%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/0/06/Blue_elixir_%283156956367%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "115.jpg",
+    "expected": "background",
+    "split": "holdout",
+    "source": "https://commons.wikimedia.org/wiki/File:Manhole_Cover_with_Danger_Tag.jpg",
+    "author": "Mel Clark",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "title": "Manhole Cover with Danger Tag.jpg",
+    "sha256": "bfebd3dc0565b0f2777c72c28a1fb4a686197727055f6663aab520775f746c70",
+    "distance": 10,
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/7/75/Manhole_Cover_with_Danger_Tag.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/7/75/Manhole_Cover_with_Danger_Tag.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "116.jpg",
+    "expected": "background",
+    "split": "holdout",
+    "source": "https://commons.wikimedia.org/wiki/File:Norton%27s_Door.jpg",
+    "author": "Fester Frump",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Norton's Door.jpg",
+    "sha256": "fb2f66f9281f55b7e781aa5fa4d116771fab772e647a9870413e671a32f376d6",
+    "distance": 13,
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/5/59/Norton%27s_Door.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/5/59/Norton%27s_Door.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "117.jpg",
+    "expected": "background",
+    "split": "holdout",
+    "source": "https://commons.wikimedia.org/wiki/File:Storm_Sewer_Grate_and_Plaque-_Boston_Mass.jpg",
+    "author": "The Other 95%",
+    "license": "https://creativecommons.org/licenses/by/4.0",
+    "title": "Storm Sewer Grate and Plaque- Boston Mass.jpg",
+    "sha256": "6c4907a6aa3831f582d211f70581c1177b1e00ce1ff11a7f50b35ce9a2269b1c",
+    "distance": 18,
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Storm_Sewer_Grate_and_Plaque-_Boston_Mass.jpg/960px-Storm_Sewer_Grate_and_Plaque-_Boston_Mass.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/7/74/Storm_Sewer_Grate_and_Plaque-_Boston_Mass.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "123.jpg",
+    "expected": "background",
+    "split": "holdout",
+    "source": "https://commons.wikimedia.org/wiki/File:Anciennes_Casernes_-_south_-_building_on_the_right.jpg",
+    "author": "Nachosaurus",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Anciennes Casernes - south - building on the right.jpg",
+    "sha256": "5a457d1142dbcc4d2c750bed9cb3b1635239039dd8da12c2bebb7fa097d0f651",
+    "distance": 15,
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Anciennes_Casernes_-_south_-_building_on_the_right.jpg/960px-Anciennes_Casernes_-_south_-_building_on_the_right.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/c/c7/Anciennes_Casernes_-_south_-_building_on_the_right.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "129.jpg",
+    "expected": "background",
+    "split": "holdout",
+    "source": "https://commons.wikimedia.org/wiki/File:Autumnal_Serenity_in_Vienna%27s_Stadtpark_(54947442117).jpg",
+    "author": "Sandor Somkuti from Wien, Österreich",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Autumnal Serenity in Vienna's Stadtpark (54947442117).jpg",
+    "sha256": "c2479ddf5a86026b12534f95021be9fb685b0450d5332f4a1ba553ddc4480010",
+    "distance": 12,
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Autumnal_Serenity_in_Vienna%27s_Stadtpark_%2854947442117%29.jpg/960px-Autumnal_Serenity_in_Vienna%27s_Stadtpark_%2854947442117%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f1/Autumnal_Serenity_in_Vienna%27s_Stadtpark_%2854947442117%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  },
+  {
+    "file": "120.jpg",
+    "expected": "background",
+    "split": "holdout",
+    "source": "https://commons.wikimedia.org/wiki/File:A_waste_bin_in_a_forest_reserve.jpg",
+    "author": "Rwebogora",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "A waste bin in a forest reserve.jpg",
+    "sha256": "c2fd462a3a1ee6b2711ac01bc1116bdba55915a8f1e17f7f04f1529d6e7ed518",
+    "distance": 18,
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/A_waste_bin_in_a_forest_reserve.jpg/960px-A_waste_bin_in_a_forest_reserve.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/c/cb/A_waste_bin_in_a_forest_reserve.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ]
+  }
+]
