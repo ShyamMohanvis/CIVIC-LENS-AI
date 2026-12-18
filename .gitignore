@@ -22,3 +22,4 @@ classifier_v3/lib/
 classifier_v3/*.pt
 classifier_v3/hf/
 *.err
+node-compile-cache/

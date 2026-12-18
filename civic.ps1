@@ -1,10 +1,25 @@
-param([ValidateSet('run','research','train')][string]$Mode='run')
+param([ValidateSet('run','research','train','stop')][string]$Mode='run')
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
+if ($Mode -eq 'stop') {
+    foreach ($name in 'preview','api') {
+        $file=Join-Path $PSScriptRoot ".local/$name.json"
+        if (!(Test-Path $file)) { continue }
+        $saved=Get-Content $file -Raw | ConvertFrom-Json
+        $process=Get-Process -Id $saved.id -ErrorAction SilentlyContinue
+        if ($process -and $process.ProcessName -eq 'node' -and $process.StartTime.ToFileTimeUtc().ToString() -eq $saved.started) {
+            Stop-Process -InputObject $process
+            $process.WaitForExit(5000) | Out-Null
+        }
+        Remove-Item -LiteralPath $file
+    }
+    return
+}
 if ($PWD.Drive.Name -ne 'D' -or (Get-PSDrive D).Free -lt 11000000000) {throw 'Use D: with 11 GB free.'}
 $localDir=Join-Path $PSScriptRoot '.local'
 New-Item -ItemType Directory -Force $localDir | Out-Null
 $env:TEMP=$env:TMP=$localDir
+$env:NODE_COMPILE_CACHE="$localDir/node-cache"
 $env:npm_config_cache="$localDir/npm"
 $env:CUDA_CACHE_PATH="$localDir/cuda"
 $env:TORCH_HOME="$localDir/torch"
@@ -14,19 +29,22 @@ function Invoke-CheckedCommand($Program, [string[]]$Options) {
     if ($LASTEXITCODE) {throw "$Program failed with code $LASTEXITCODE"}
 }
 if ($Mode -ne 'run') {
-    if (!$env:CIVIC_PYTHON) {
-        $env:CIVIC_PYTHON="$localDir/venv/Scripts/python.exe"
-        if (!(Test-Path $env:CIVIC_PYTHON)) {
-            if ((Get-PSDrive D).Free -lt 20000000000) {throw 'Allow 20 GB free for new CUDA setup or set CIVIC_PYTHON to an existing environment.'}
+    $python=$env:CIVIC_PYTHON
+    if (!$python) {
+        $python="$localDir/venv/Scripts/python.exe"
+        if (!(Test-Path $python)) {
+            if ((Get-PSDrive D).Free -lt 19000000000) {throw 'Allow 19 GB free for new CUDA setup or set CIVIC_PYTHON to an existing environment.'}
             Invoke-CheckedCommand py.exe @('-3.12','-m','venv',"$localDir/venv")
         }
     }
-    $python=$env:CIVIC_PYTHON
     if (!(Test-Path $python)) {throw "Python missing at $python"}
-    if ($python -eq "$localDir/venv/Scripts/python.exe" -and !(Test-Path "$localDir/deps-v1")) {
-        Invoke-CheckedCommand $python @('-m','pip','install','--no-cache-dir','--index-url','https://download.pytorch.org/whl/cu126','torch==2.7.1','torchvision==0.22.1')
-        Invoke-CheckedCommand $python @('-m','pip','install','--no-cache-dir','-r','requirements.txt')
-        New-Item -ItemType File "$localDir/deps-v1" | Out-Null
+    if ($python -eq "$localDir/venv/Scripts/python.exe") {
+        $stamp="$localDir/deps-v2"
+        $signature=((Get-FileHash requirements.txt,setup_cuda.py).Hash -join '-')
+        if (!(Test-Path $stamp) -or (Get-Content $stamp -Raw).Trim() -ne $signature -or !(Test-Path "$localDir/venv/Lib/site-packages/torch/__init__.py")) {
+            Invoke-CheckedCommand $python @('setup_cuda.py')
+            Set-Content $stamp $signature
+        }
     }
     Invoke-CheckedCommand $python @('resources.py',$Mode)
     if ($Mode -eq 'train') {
@@ -35,8 +53,11 @@ if ($Mode -ne 'run') {
     }
 }
 foreach ($folder in 'server','client') {
-    if (!(Test-Path "$folder/node_modules")) {
+    $lock=(Get-FileHash "$folder/package-lock.json").Hash
+    $stamp="$folder/node_modules/.civic-lock"
+    if (!(Test-Path $stamp) -or (Get-Content $stamp -Raw).Trim() -ne $lock) {
         Invoke-CheckedCommand npm.cmd @('--prefix',$folder,'ci','--no-audit','--no-fund')
+        Set-Content $stamp $lock
     }
 }
 $env:CIVIC_LOCAL_MODE=$Mode
