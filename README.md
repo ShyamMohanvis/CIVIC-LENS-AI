@@ -106,7 +106,7 @@ The [35-photo screen](tests/fresh-screen.json) was selected from new Wikimedia C
 [Per-photo results](tests/fresh-results.csv) show nine abstentions on complaint photos and one false suggestion per mode. Default mode missed all three damaged streetlights. A bin was misclassified as an open manhole. Both modes fell below the 90% accuracy goal. Use these examples as regression data going forward. The `--fresh` option identifies this fixed set and writes `.local/unseen/fresh-results.json`. It does not fetch a different sample each run.
 
 
-### Updated local classifier
+### Local classifier at cfdb589
 
 The default upload path checks the full image and overlapping regions. A five-class logistic regression on frozen CLIP features supplies a background check for ambiguous manholes and potholes. The streetlight and infrastructure decisions use regional evidence. Users must confirm or correct every suggestion. Uncertain results require manual selection.
 
@@ -129,3 +129,22 @@ The script checks the API response and displayed suggestion. It exits nonzero on
 | Historical replay with labels | 152/169 | 152/169 |
 
 All 207 historical predictions were unchanged, including 38 with no ground truth. On the 50 new photos, accuracy was 82% and macro F1 was 0.703 across six categories plus background. Six complaints received no suggestion and two received an incorrect category. One of 18 backgrounds was falsely accepted. The classifier missed the accuracy target and still needs broader testing, particularly for damaged streetlights, water leaks and damaged infrastructure.
+
+
+### Damage verification update
+
+Local mode now uses an additional class-balanced logistic regression on frozen CLIP image features. It checks whether the scene and local regions support the same issue. The four outputs cover damaged lighting, water leaks, damaged structures and a negative class. Its scores are relative evidence. The six-category suggestion still requires confirmation, and an uncertain image still goes to manual selection.
+
+The [review manifest](tests/screen5.json) includes public source links, attribution, license details, checksums and split assignments. I reviewed images against source captions. The 37 training photos include six damaged lights, four leaks, ten damaged structures and seventeen negatives. Mirrored and padded views are augmentations of those same photos. Some leak labels depend on the photographer's description of the water source. No independent annotator confirmed these labels.
+
+The 38 test images were held out during training and tuning. Difference-hash screening excluded two near matches. Event independence cannot be guaranteed. On this small screen, accuracy rose from 31/38 to 32/38 (84.2%) and seven-class macro F1 from 0.703 to 0.720. The gain came from one damaged structure. Two leaks, two manholes and one streetlight received no suggestion. Another damaged light was classified as infrastructure. All eleven backgrounds were rejected. The 90% goal remains unmet.
+
+From the repository root with local mode running, reproduce the [photo comparisons](tests/screen5-results.csv) using the following commands. The downloader checks hashes of normalized JPEGs. Follow the original license for each photo if reusing it. Source files can become unavailable or change.
+
+~~~powershell
+.local/venv/Scripts/python.exe tests/fetch_screen.py --screen5
+.local/venv/Scripts/python.exe tests/test_damage.py
+node tests/photo-screen.cjs --screen5
+~~~
+
+The browser command uploads only the test split and exits nonzero on a miss. To retrain a candidate, run `.local/venv/Scripts/python.exe vision_trial/train_damage.py`. It reads only training photos and writes `.local/damage.npz` separately from the checksum-pinned model. Use a new independently reviewed set for future accuracy claims.

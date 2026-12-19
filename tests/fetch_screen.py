@@ -6,7 +6,9 @@ from PIL import Image,ImageOps
 root=Path(__file__).resolve().parents[1]
 dest=root/'.local'/'unseen'
 dest.mkdir(parents=True,exist_ok=True)
-manifest='screen4.json' if '--screen4' in sys.argv else 'fresh-screen.json' if '--fresh' in sys.argv else 'photo-screen.json'
+suites = {'--screen5': 'screen5.json', '--screen4': 'screen4.json',
+          '--fresh': 'fresh-screen.json', '--original': 'photo-screen.json'}
+manifest = suites[sys.argv[1] if len(sys.argv) > 1 else '--original']
 rows=json.loads((root/'tests'/manifest).read_text(encoding='utf8'))
 for row in rows:
     file=dest/row['file']

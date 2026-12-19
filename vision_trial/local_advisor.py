@@ -32,7 +32,28 @@ def background_score(features):
     return (scores[:, -1] / scores.sum(1)).mean()
 
 
-def decide_views(raw, context, detail, cnn, fixture, flow, references, contrast, housing, dark, floor, margin, background=None):
+@lru_cache(maxsize=1)
+def damage_head():
+    path = Path(__file__).with_name('mvp5') / 'damage.npz'
+    if hashlib.sha256(path.read_bytes()).hexdigest() != 'b9f6f8655d02d1b3618612024594cfd3f40b8d36359c6f1160030325abfdea86':
+        raise ValueError('Damage model checksum mismatch')
+    with np.load(path, allow_pickle=False) as data:
+        w, b = data['weight'], data['bias']
+        if (list(data['labels']) != ['electricity', 'water', 'infrastructure', 'background']
+                or w.shape != (4, 512) or b.shape != (4,)
+                or not np.isfinite(w).all() or not np.isfinite(b).all()):
+            raise ValueError('Invalid damage model')
+    return w, b
+
+
+def damage_scores(features):
+    w, b = damage_head()
+    logits = features @ w.T + b
+    scores = np.exp(logits - logits.max(1, keepdims=True))
+    return scores / scores.sum(1, keepdims=True)
+
+
+def decide_views(raw, context, detail, cnn, fixture, flow, references, contrast, housing, dark, floor, margin, background=None, damage=None):
     # Two scene views preserve context. The other views cover overlapping details.
     scene = raw[:2].mean(axis=0)
     target = int(scene[:6].argmax())
@@ -52,6 +73,15 @@ def decide_views(raw, context, detail, cnn, fixture, flow, references, contrast,
     c = context[:2].mean(axis=0)
     d = detail[:2].mean(axis=0)
     trained = C[int(cnn.argmax())] if cnn.max() >= .9 else None
+    # This small supervised head can corroborate a scene candidate only.
+    # Its four outputs are relative scores, not calibrated probabilities.
+    def corroborates(index):
+        if damage is None:
+            return False
+        scores = damage[:2].mean(0)
+        return (scores.argmax() == index and (scores[index] > .5 or scores[index] - scores[3] >= .1)
+                and (damage.argmax(1) == index).sum() >= 3)
+
     if target in (0, 4):
         if c[2] > max(c[3:6]) or (target == 0 and c[6] >= c[3] + margin):
             return None
@@ -102,6 +132,10 @@ def decide_views(raw, context, detail, cnn, fixture, flow, references, contrast,
             return None
         if consensus >= 5 and paired_gaps[1] >= margin and references[0].argmax() == 1 and c[0] >= floor and d[0] + margin > d[1] and c[0] > c[1] - 2 * margin:
             return keys[target]
+        if (corroborates(0) and scene[2] > scene[6] and broken.mean() >= margin
+                and differences[:, 0].mean() >= margin and differences[:, 1].mean() > 0
+                and (context[:, 8] - context[:, 7]).mean() >= margin):
+            return keys[target]
         if regional_damage:
             return keys[target]
         if broken[:2].mean() < 0 and c[0] - c[1] < margin and support < 2:
@@ -117,12 +151,18 @@ def decide_views(raw, context, detail, cnn, fixture, flow, references, contrast,
         outflow = flow[:,:4].max(1) - flow[:,4:].max(1)
         if paired_gaps[2] < 0 and c[11] < c[12]:
             return None
+        if (corroborates(1) and outflow.mean() >= margin and differences[:, 2].mean() >= margin
+                and (context[:, 11] - context[:, 12]).mean() >= margin):
+            return keys[target]
         if (strong or (consensus >= 5 and (gap.max() >= margin or outflow[:2].mean() >= margin))
                 or (paired_gaps[2] >= margin and c[11] > c[12] and references[0].argmax() == 0)):
             return keys[target]
     elif target == 5:
         if (votes >= 5 and wins >= 4 and gap.max() >= margin
                 and (context[:, 13] - context[:, 14]).mean() > 0):
+            return keys[target]
+        if (corroborates(2) and wins >= 3 and votes >= 5 and scene[5] >= scene[6]
+                and differences[:, 4].mean() > -margin and c[13] > c[14] - margin):
             return keys[target]
         wall = (differences[2:,4] >= margin) & (context[2:,13] > context[2:,14])
         if strong or (gap[:2].mean() > 0 and c[13] - c[14] >= margin) or (wall.sum() >= 2 and paired_gaps[4] > 0 and c[13] > c[14]):
@@ -151,4 +191,4 @@ def suggest(image, model, cfg):
     if not all(np.isfinite(item).all() for item in inputs):
         raise ValueError('Invalid image features')
     dark = np.mean(np.asarray(image.convert('L').resize((128,128)))<16)
-    return decide_views(*inputs,dark,params['floor'],params['margin'],background_score(features))
+    return decide_views(*inputs,dark,params['floor'],params['margin'],background_score(features),damage_scores(features))

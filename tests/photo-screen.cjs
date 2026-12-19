@@ -3,9 +3,18 @@ const {readFileSync,writeFileSync}=require('node:fs');
 const {createHash}=require('node:crypto');
 const path=require('node:path');
 const assert=require('node:assert/strict');
-const fresh=process.argv.includes('--fresh');
-const screen4=process.argv.includes('--screen4');
-const rows=screen4?require('./screen4.json'):fresh?require('./fresh-screen.json'):require('./photo-screen.json');
+const suites = {
+  '--screen5': ['screen5.json', 'screen5-results.json'],
+  '--screen4': ['screen4.json', 'screen4-results.json'],
+  '--fresh': ['fresh-screen.json', 'fresh-results.json'],
+  '--original': ['photo-screen.json', 'observed.json'],
+};
+const option = process.argv[2] || '--original';
+if (!Object.hasOwn(suites, option)) throw new Error('Unknown photo suite');
+const [manifest, outputFile] = suites[option];
+const entries = require('./' + manifest);
+const rows = option === '--screen5' ? entries.filter(row => row.split === 'test') : entries;
+assert(rows.length > 0);
 const folder=path.resolve(__dirname,'../.local/unseen');
 const labels={pothole:'Pothole / Road Damage',garbage:'Garbage / Littering',
   electricity:'Streetlight Issue',water:'Water Leakage',open_manhole:'Open Manhole',
@@ -41,7 +50,7 @@ async function run(){
       const correct=predicted===row.expected;
       results.push({file:row.file,split:row.split,expected:row.expected,predicted,reason:output.error_code||null,correct});
       console.log(row.split,row.file,row.expected,predicted,correct?'PASS':'MISS');
-      writeFileSync(path.join(folder,screen4?'screen4-results.json':fresh?'fresh-results.json':'observed.json'),JSON.stringify(results,null,2));
+      writeFileSync(path.join(folder,outputFile),JSON.stringify(results,null,2));
     }
     for(const split of new Set(rows.map(row=>row.split))){
       const entries=results.filter(r=>r.split===split);
