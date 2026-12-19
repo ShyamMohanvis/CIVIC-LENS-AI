@@ -3,18 +3,19 @@ import argparse
 import csv
 import hashlib
 import json
+import zipfile
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
+parser.add_argument('--pack', action='store_true', help='Bundle the review page, training images and attribution locally')
 parser.add_argument('--compare', type=Path, help='Compare a completed blind review CSV without changing training labels')
 group = parser.add_mutually_exclusive_group()
-group.add_argument('--screen7', action='store_true')
-group.add_argument('--screen8', action='store_true')
+for version in (7, 8, 9):
+    group.add_argument(f'--screen{version}', action='store_const', const=version, dest='screen')
 args = parser.parse_args()
-current = args.screen7
-manifest = 'screen8.json' if args.screen8 else 'screen7.json' if current else 'screen6.json'
-output = 'review8.html' if args.screen8 else 'review7.html' if current else 'review.html'
+manifest = f'screen{args.screen or 6}.json'
+output = f'review{args.screen or ""}.html'
 rows = json.loads((root / 'tests' / manifest).read_text(encoding='utf8'))
 folder = root / '.local/unseen'
 photos = []
@@ -95,3 +96,18 @@ button.onclick=()=>{
 </script>"""
 (folder / output).write_text(page.replace('PHOTOS', json.dumps(photos)), encoding='utf8')
 print(len(photos), 'training photos ready for review')
+
+if args.pack:
+    # Keep expected categories, scores and test images out of the review pack.
+    by_digest = {row['sha256']: row for row in rows if row['split'] == 'train'}
+    credits = ['Photos resized and re-encoded as JPEG. Original sources and licences follow.']
+    archive = folder / Path(output).with_suffix('.zip')
+    with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED) as pack:
+        pack.write(folder / output, 'index.html')
+        for photo in photos:
+            source = by_digest[photo['id']]
+            pack.write(folder / photo['file'], photo['file'])
+            credits.extend(['', photo['file'], source['title'], source['author'],
+                            source['source'], source['license']])
+        pack.writestr('ATTRIBUTION.txt', '\n'.join(credits))
+    print('Extract the archive and open index.html', archive)

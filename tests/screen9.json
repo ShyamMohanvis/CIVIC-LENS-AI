@@ -1,0 +1,692 @@
+[
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Lampadaire_cass%C3%A9%2C_Annecy.JPG/960px-Lampadaire_cass%C3%A9%2C_Annecy.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/c/c5/Lampadaire_cass%C3%A9%2C_Annecy.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "25004.jpg",
+    "expected": "electricity",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:Lampadaire_cass%C3%A9,_Annecy.JPG",
+    "author": "Caroline Léna Becker",
+    "license": "https://creativecommons.org/licenses/by/3.0",
+    "title": "Lampadaire cassé, Annecy.JPG",
+    "sha256": "abd5a6bdd4f3d39fe715fa6ed712063e44c75c04ceca0f96bb27f6a59b511423",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Tilted_lamppost_-_panoramio.jpg/960px-Tilted_lamppost_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a7/Tilted_lamppost_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "30000.jpg",
+    "expected": "electricity",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:Tilted_lamppost_-_panoramio.jpg",
+    "author": "Ché Lydia Xyang",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Tilted lamppost - panoramio.jpg",
+    "sha256": "609e5a05682f474fe483e73cfde1f90b96a7c85c5dca13184c588389726b1048",
+    "distance": 15
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Wonky_lamp_post_-_Flickr_-_Mr_B%27s_Photography.jpg/960px-Wonky_lamp_post_-_Flickr_-_Mr_B%27s_Photography.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/2/26/Wonky_lamp_post_-_Flickr_-_Mr_B%27s_Photography.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "30005.jpg",
+    "expected": "electricity",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:Wonky_lamp_post_-_Flickr_-_Mr_B%27s_Photography.jpg",
+    "author": "Martin Brigden",
+    "license": "https://creativecommons.org/licenses/by/4.0",
+    "title": "Wonky lamp post - Flickr - Mr B's Photography.jpg",
+    "sha256": "fb0837253996ec4582619907e4d7cccdf7a680a16c4705970d55bdc89a0dd405",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/a/a0/Broken_lamppost_-_streetlight_on_A899_Livingston_Road_-_geograph.org.uk_-_957464.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a0/Broken_lamppost_-_streetlight_on_A899_Livingston_Road_-_geograph.org.uk_-_957464.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "169.jpg",
+    "expected": "electricity",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:Broken_lamppost_-_streetlight_on_A899_Livingston_Road_-_geograph.org.uk_-_957464.jpg",
+    "author": "Simon Johnston",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Broken lamppost - streetlight on A899 Livingston Road - geograph.org.uk - 957464.jpg",
+    "sha256": "c13c685c59a20507822b14bf8aac5dea2f30e4758c3a3f47ba67b27431bc32dd",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Burst_Water_Main_in_Melbourne_July_2019.jpg/960px-Burst_Water_Main_in_Melbourne_July_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f0/Burst_Water_Main_in_Melbourne_July_2019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "142.jpg",
+    "expected": "water",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:Burst_Water_Main_in_Melbourne_July_2019.jpg",
+    "author": "Nickw25",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Burst Water Main in Melbourne July 2019.jpg",
+    "sha256": "3622992ef0d3cf85283e7e8f488ef8bc7e5c748b6cc22b4ad5c5092a6065e9d7",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Burst_water_main_near_Dorton_-_geograph.org.uk_-_4245404.jpg/960px-Burst_water_main_near_Dorton_-_geograph.org.uk_-_4245404.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/e/ed/Burst_water_main_near_Dorton_-_geograph.org.uk_-_4245404.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "147.jpg",
+    "expected": "water",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:Burst_water_main_near_Dorton_-_geograph.org.uk_-_4245404.jpg",
+    "author": "Bikeboy ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Burst water main near Dorton - geograph.org.uk - 4245404.jpg",
+    "sha256": "1707a4f9dd345d37cec207fb45ba2afe80c59d365dd5bf658f99f6e0be0ac92c",
+    "distance": 15
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/NGO_Kita_leakage_20231010_074547.jpg/960px-NGO_Kita_leakage_20231010_074547.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/0/0a/NGO_Kita_leakage_20231010_074547.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "25011.jpg",
+    "expected": "water",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:NGO_Kita_leakage_20231010_074547.jpg",
+    "author": "円周率３パーセント",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "NGO Kita leakage 20231010 074547.jpg",
+    "sha256": "bc589aff33cdcb9e86d8ed12aa755e34ccbd7340bc0b540a6ffbba5863a41705",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Water_leak_-_geograph.org.uk_-_7391599.jpg/960px-Water_leak_-_geograph.org.uk_-_7391599.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/e/ed/Water_leak_-_geograph.org.uk_-_7391599.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "3500.jpg",
+    "expected": "water",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:Water_leak_-_geograph.org.uk_-_7391599.jpg",
+    "author": "Bob Harvey ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Water leak - geograph.org.uk - 7391599.jpg",
+    "sha256": "2ff23590af2d6ede52c81ded34a9b06daa13bb8bc3083c7079a76e7cd9afb605",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/a/ae/Woodland_path_below_Foel_Fach_with_leaking_water_pipe_-_geograph.org.uk_-_2827181.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/a/ae/Woodland_path_below_Foel_Fach_with_leaking_water_pipe_-_geograph.org.uk_-_2827181.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "6024.jpg",
+    "expected": "water",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:Woodland_path_below_Foel_Fach_with_leaking_water_pipe_-_geograph.org.uk_-_2827181.jpg",
+    "author": "Jeremy Bolwell ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Woodland path below Foel Fach with leaking water pipe - geograph.org.uk - 2827181.jpg",
+    "sha256": "d0c16c3431ec05a40604a42923dd698eec1c97e06caff8adaa3122f2111aaf84",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Burst_Water_Main_after_the_Great_Salem_Fire.jpg/960px-Burst_Water_Main_after_the_Great_Salem_Fire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/c/cd/Burst_Water_Main_after_the_Great_Salem_Fire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "5009.jpg",
+    "expected": "water",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:Burst_Water_Main_after_the_Great_Salem_Fire.jpg",
+    "author": "Unknown photographer",
+    "license": "Public domain",
+    "title": "Burst Water Main after the Great Salem Fire.jpg",
+    "sha256": "53df2e099443a7530b157547a22aefae1fac231fec057516785731466cf116da",
+    "distance": 12
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/M%C3%BCnster%2C_Liudgerhaus_und_Di%C3%B6zesanbibliothek_--_2014_--_0305.jpg/960px-M%C3%BCnster%2C_Liudgerhaus_und_Di%C3%B6zesanbibliothek_--_2014_--_0305.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/b/ba/M%C3%BCnster%2C_Liudgerhaus_und_Di%C3%B6zesanbibliothek_--_2014_--_0305.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "25000.jpg",
+    "expected": "background",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_Liudgerhaus_und_Di%C3%B6zesanbibliothek_--_2014_--_0305.jpg",
+    "author": "Dietmar Rabich",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Münster, Liudgerhaus und Diözesanbibliothek -- 2014 -- 0305.jpg",
+    "sha256": "14fdfea328e98c18bcf073c425c8f05f1b60069ab09f891cf5c6925c9757c6e0",
+    "distance": 13
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Cherry_blossoms_and_park_lamps%2C_Salem_Oregon_%2851095508595%29.jpg/960px-Cherry_blossoms_and_park_lamps%2C_Salem_Oregon_%2851095508595%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/9/9e/Cherry_blossoms_and_park_lamps%2C_Salem_Oregon_%2851095508595%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "25009.jpg",
+    "expected": "background",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:Cherry_blossoms_and_park_lamps,_Salem_Oregon_(51095508595).jpg",
+    "author": "Bonnie Moreland from Oregon, United States",
+    "license": "Public domain",
+    "title": "Cherry blossoms and park lamps, Salem Oregon (51095508595).jpg",
+    "sha256": "3ecd135c47ddebefb50508ced0550530d3f0a648b5b40d6640b414b05e03754d",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Looking_down_Castle_Street_-_geograph.org.uk_-_4194459.jpg/960px-Looking_down_Castle_Street_-_geograph.org.uk_-_4194459.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/1/1f/Looking_down_Castle_Street_-_geograph.org.uk_-_4194459.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "26020.jpg",
+    "expected": "background",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:Looking_down_Castle_Street_-_geograph.org.uk_-_4194459.jpg",
+    "author": "Gerald England ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Looking down Castle Street - geograph.org.uk - 4194459.jpg",
+    "sha256": "4d23bda3f5f8c3ae7bb010296295c53a890d0ecc8d8d610338bb2c9611cde10b",
+    "distance": 15
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/0/00/Old_fashioned_fluorescent_streetlight%2C_SW3_-_geograph.org.uk_-_901779.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/0/00/Old_fashioned_fluorescent_streetlight%2C_SW3_-_geograph.org.uk_-_901779.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "27053.jpg",
+    "expected": "background",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:Old_fashioned_fluorescent_streetlight,_SW3_-_geograph.org.uk_-_901779.jpg",
+    "author": "Phillip Perry",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Old fashioned fluorescent streetlight, SW3 - geograph.org.uk - 901779.jpg",
+    "sha256": "49fc90f7ec23e59292ecfb5dabd444dbb8052121db48bf48fc21bc56210aa4ea",
+    "distance": 11
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/5/5f/Gull_and_streetlight%2C_Belfast_-_November_2014%281%29_-_geograph.org.uk_-_4236848.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/5/5f/Gull_and_streetlight%2C_Belfast_-_November_2014%281%29_-_geograph.org.uk_-_4236848.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "27054.jpg",
+    "expected": "background",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:Gull_and_streetlight,_Belfast_-_November_2014(1)_-_geograph.org.uk_-_4236848.jpg",
+    "author": "Albert Bridge ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Gull and streetlight, Belfast - November 2014(1) - geograph.org.uk - 4236848.jpg",
+    "sha256": "c4d3dfc9d4645f54e7f9f285cf214ddc79170ccad2dc50ec7a68fd9c112a434a",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Streetlight_on_Bishop%27s_Down_Park_Road_-_geograph.org.uk_-_1731873.jpg/960px-Streetlight_on_Bishop%27s_Down_Park_Road_-_geograph.org.uk_-_1731873.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/e/e0/Streetlight_on_Bishop%27s_Down_Park_Road_-_geograph.org.uk_-_1731873.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "27055.jpg",
+    "expected": "background",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:Streetlight_on_Bishop%27s_Down_Park_Road_-_geograph.org.uk_-_1731873.jpg",
+    "author": "David Anstiss",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Streetlight on Bishop's Down Park Road - geograph.org.uk - 1731873.jpg",
+    "sha256": "41a18b16fcf658e4aed7d7cfb508fe6d6f47fd6cf5aeef9442b459c4dbc732cd",
+    "distance": 13
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/0/0e/College_Area_Business_District_Streetlight_Signs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/0/0e/College_Area_Business_District_Streetlight_Signs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "27057.jpg",
+    "expected": "background",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:College_Area_Business_District_Streetlight_Signs.jpg",
+    "author": "Kire1975",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "College Area Business District Streetlight Signs.jpg",
+    "sha256": "4eda02be5b6bc5f710ef7cbe5944ab684235ac964bccdded89133e841a0987b2",
+    "distance": 15
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Streetlight_in_Coogee.jpg/960px-Streetlight_in_Coogee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/0/0b/Streetlight_in_Coogee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "27059.jpg",
+    "expected": "background",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:Streetlight_in_Coogee.jpg",
+    "author": "Sam Wilson  (taken with Sony RX100 mk.V)",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Streetlight in Coogee.jpg",
+    "sha256": "8d33102c89e2b1a11009919c22a68ae58b227e85b52daebf519d3743b24be889",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/9/9b/Gull_and_streetlight%2C_Belfast_%282013-2%29_-_geograph.org.uk_-_3547252.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/9/9b/Gull_and_streetlight%2C_Belfast_%282013-2%29_-_geograph.org.uk_-_3547252.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "27060.jpg",
+    "expected": "background",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:Gull_and_streetlight,_Belfast_(2013-2)_-_geograph.org.uk_-_3547252.jpg",
+    "author": "Albert Bridge ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Gull and streetlight, Belfast (2013-2) - geograph.org.uk - 3547252.jpg",
+    "sha256": "f48065fc34b34f7da0b143e53d2d9ae4c34d7ddf483995905afc672436732651",
+    "distance": 15
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/4/45/Puddle%2C_Crosh_-_geograph.org.uk_-_2943837.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/4/45/Puddle%2C_Crosh_-_geograph.org.uk_-_2943837.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "27061.jpg",
+    "expected": "background",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:Puddle,_Crosh_-_geograph.org.uk_-_2943837.jpg",
+    "author": "Kenneth  Allen ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Puddle, Crosh - geograph.org.uk - 2943837.jpg",
+    "sha256": "55907a8685c63b070e610a1571a9642f7396508e7371c3f6429ee1c07b3e624a",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/4/4e/Reflection_in_a_puddle_-_geograph.org.uk_-_4801619.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/4/4e/Reflection_in_a_puddle_-_geograph.org.uk_-_4801619.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "27063.jpg",
+    "expected": "background",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:Reflection_in_a_puddle_-_geograph.org.uk_-_4801619.jpg",
+    "author": "Richard Hoare ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Reflection in a puddle - geograph.org.uk - 4801619.jpg",
+    "sha256": "90938fa4bf2c774f9e811b34dc4b621e81b1a6e0350555e1d88eceb967a78c9a",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/2017-09-19_%28115%29_Manhole_cover_at_Bahnhof_Ybbs_an_der_Donau.jpg/960px-2017-09-19_%28115%29_Manhole_cover_at_Bahnhof_Ybbs_an_der_Donau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/8/8f/2017-09-19_%28115%29_Manhole_cover_at_Bahnhof_Ybbs_an_der_Donau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "28014.jpg",
+    "expected": "background",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:2017-09-19_(115)_Manhole_cover_at_Bahnhof_Ybbs_an_der_Donau.jpg",
+    "author": "GT1976",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "2017-09-19 (115) Manhole cover at Bahnhof Ybbs an der Donau.jpg",
+    "sha256": "3d387473c3fb82307b1d700852a58bc570635d5200a4a101526375523d297d52",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Manhole_cover_20.09.24_in_Istanbul_03.jpg/960px-Manhole_cover_20.09.24_in_Istanbul_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/5/57/Manhole_cover_20.09.24_in_Istanbul_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "28015.jpg",
+    "expected": "background",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:Manhole_cover_20.09.24_in_Istanbul_03.jpg",
+    "author": "Anastasiya Lvova",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Manhole cover 20.09.24 in Istanbul 03.jpg",
+    "sha256": "4f598582404886744b9a549c731a949b693536a8728c38117d659a6693984d59",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/2/21/Fallen_tree_in_Oakwood.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/2/21/Fallen_tree_in_Oakwood.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "27048.jpg",
+    "expected": "background",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:Fallen_tree_in_Oakwood.jpeg",
+    "author": "User:Nick1372",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Fallen tree in Oakwood.jpeg",
+    "sha256": "50ad127671cf43b720add02252b67f3f05ac2468a6db34cfb83f7a2a442c67d2",
+    "distance": 13
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Nasty_pothole_along_Blackfort_Avenue_-_geograph.org.uk_-_7789608.jpg/960px-Nasty_pothole_along_Blackfort_Avenue_-_geograph.org.uk_-_7789608.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/6/61/Nasty_pothole_along_Blackfort_Avenue_-_geograph.org.uk_-_7789608.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "27000.jpg",
+    "expected": "pothole",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Nasty_pothole_along_Blackfort_Avenue_-_geograph.org.uk_-_7789608.jpg",
+    "author": "Kenneth  Allen ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Nasty pothole along Blackfort Avenue - geograph.org.uk - 7789608.jpg",
+    "sha256": "12b488e1f9ed48ec7436cfa27cb4c1a3dc42a128e29afdd14e63607203a5096c",
+    "distance": 14
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Pothole_in_village_street_-_geograph.org.uk_-_7377592.jpg/960px-Pothole_in_village_street_-_geograph.org.uk_-_7377592.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/1/19/Pothole_in_village_street_-_geograph.org.uk_-_7377592.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "27002.jpg",
+    "expected": "pothole",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Pothole_in_village_street_-_geograph.org.uk_-_7377592.jpg",
+    "author": "Jonathan Hutchins ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Pothole in village street - geograph.org.uk - 7377592.jpg",
+    "sha256": "17c7890219d6811d6f21b35546d53f6043818a9d3e13ee4c600a004e780aa88d",
+    "distance": 15
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/5/5c/Large_pothole%2C_Glenaness_Road_-_geograph.org.uk_-_3371521.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/5/5c/Large_pothole%2C_Glenaness_Road_-_geograph.org.uk_-_3371521.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "27004.jpg",
+    "expected": "pothole",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Large_pothole,_Glenaness_Road_-_geograph.org.uk_-_3371521.jpg",
+    "author": "Kenneth  Allen ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Large pothole, Glenaness Road - geograph.org.uk - 3371521.jpg",
+    "sha256": "9b6558fe0d9a19eef3e1bb117e2d408bbad802e6f40d75c1f44ac1e83d5556d3",
+    "distance": 15
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Pothole_along_Urbalshinny_Road_-_geograph.org.uk_-_6802052.jpg/960px-Pothole_along_Urbalshinny_Road_-_geograph.org.uk_-_6802052.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/6/6b/Pothole_along_Urbalshinny_Road_-_geograph.org.uk_-_6802052.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "27006.jpg",
+    "expected": "pothole",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Pothole_along_Urbalshinny_Road_-_geograph.org.uk_-_6802052.jpg",
+    "author": "Kenneth  Allen ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Pothole along Urbalshinny Road - geograph.org.uk - 6802052.jpg",
+    "sha256": "94ebcb611bbf8be7fdac2180a6e7ac75e1034b3f7ace02e13253111342e664bc",
+    "distance": 13
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Llanynant_Road_pothole%2C_Llangwm%2C_Monmouthshire_-_geograph.org.uk_-_8375150.jpg/960px-Llanynant_Road_pothole%2C_Llangwm%2C_Monmouthshire_-_geograph.org.uk_-_8375150.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/6/6f/Llanynant_Road_pothole%2C_Llangwm%2C_Monmouthshire_-_geograph.org.uk_-_8375150.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "27007.jpg",
+    "expected": "pothole",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Llanynant_Road_pothole,_Llangwm,_Monmouthshire_-_geograph.org.uk_-_8375150.jpg",
+    "author": "Jaggery ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Llanynant Road pothole, Llangwm, Monmouthshire - geograph.org.uk - 8375150.jpg",
+    "sha256": "978dc693de3d7086d7eda1635c3acac459a140923da7ba94214e1f1c5ab10f00",
+    "distance": 15
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Flytipping_on_Kingfisher_Lane_-_geograph.org.uk_-_4094696.jpg/960px-Flytipping_on_Kingfisher_Lane_-_geograph.org.uk_-_4094696.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/7/70/Flytipping_on_Kingfisher_Lane_-_geograph.org.uk_-_4094696.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "27010.jpg",
+    "expected": "garbage",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Flytipping_on_Kingfisher_Lane_-_geograph.org.uk_-_4094696.jpg",
+    "author": "Ian S ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Flytipping on Kingfisher Lane - geograph.org.uk - 4094696.jpg",
+    "sha256": "52c616624a1ab0443f08905c911ee22dd89bb4c675db738f9f08704aca0f62a5",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/9/9c/Flytipping_near_Curlews_Farm_-_geograph.org.uk_-_5703253.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/9/9c/Flytipping_near_Curlews_Farm_-_geograph.org.uk_-_5703253.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "27012.jpg",
+    "expected": "garbage",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Flytipping_near_Curlews_Farm_-_geograph.org.uk_-_5703253.jpg",
+    "author": "Mr Ignavy ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Flytipping near Curlews Farm - geograph.org.uk - 5703253.jpg",
+    "sha256": "efb5dfc29e5791fa078c2818d4f66190c99e3f4b5f3857aa6d1ce86b764e0cf5",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Flytipping_on_Swann_Street%2C_Hull_-_geograph.org.uk_-_4913585.jpg/960px-Flytipping_on_Swann_Street%2C_Hull_-_geograph.org.uk_-_4913585.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/0/07/Flytipping_on_Swann_Street%2C_Hull_-_geograph.org.uk_-_4913585.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "27014.jpg",
+    "expected": "garbage",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Flytipping_on_Swann_Street,_Hull_-_geograph.org.uk_-_4913585.jpg",
+    "author": "Ian S ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Flytipping on Swann Street, Hull - geograph.org.uk - 4913585.jpg",
+    "sha256": "b8360be48152c33e838aa67fdf8e75a44fcf27dafb06543b16065a1a54b3a6e2",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Flytipping_on_Hullocks_Pool_Road_-_geograph.org.uk_-_5781056.jpg/960px-Flytipping_on_Hullocks_Pool_Road_-_geograph.org.uk_-_5781056.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a3/Flytipping_on_Hullocks_Pool_Road_-_geograph.org.uk_-_5781056.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "27015.jpg",
+    "expected": "garbage",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Flytipping_on_Hullocks_Pool_Road_-_geograph.org.uk_-_5781056.jpg",
+    "author": "Jonathan Hutchins ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Flytipping on Hullocks Pool Road - geograph.org.uk - 5781056.jpg",
+    "sha256": "f2feafc8dad2673610f7bfb8b5f55cb9471e9d51e8d7cf0c66fa7b67263c3f00",
+    "distance": 12
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/b/be/Worcestershire_Royal_Hospital_-_wonky_lamp-posts_-_geograph.org.uk_-_4150368.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/b/be/Worcestershire_Royal_Hospital_-_wonky_lamp-posts_-_geograph.org.uk_-_4150368.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "30003.jpg",
+    "expected": "electricity",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Worcestershire_Royal_Hospital_-_wonky_lamp-posts_-_geograph.org.uk_-_4150368.jpg",
+    "author": "Chris Allen ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Worcestershire Royal Hospital - wonky lamp-posts - geograph.org.uk - 4150368.jpg",
+    "sha256": "71fbbbff94eb2a449252b28c62b2fd3b869cf4c20c7af7d12e32bf7ed2a3f80f",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Overturned_tree_lamp_post_jan_9_2025.jpg/960px-Overturned_tree_lamp_post_jan_9_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/3/3d/Overturned_tree_lamp_post_jan_9_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "30001.jpg",
+    "expected": "electricity",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Overturned_tree_lamp_post_jan_9_2025.jpg",
+    "author": "CurryTime7-24",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Overturned tree lamp post jan 9 2025.jpg",
+    "sha256": "52ff7766944ed4c306974a5f86346665cf3e1b1c9449bfa6f54ab5d54c7b151d",
+    "distance": 12
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/%E6%BC%8F%E6%B0%B4_%E7%A2%BA%E8%AA%8D%E6%B8%88_%2854070286778%29.jpg/960px-%E6%BC%8F%E6%B0%B4_%E7%A2%BA%E8%AA%8D%E6%B8%88_%2854070286778%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/c/c6/%E6%BC%8F%E6%B0%B4_%E7%A2%BA%E8%AA%8D%E6%B8%88_%2854070286778%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "26000.jpg",
+    "expected": "water",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%BC%8F%E6%B0%B4_%E7%A2%BA%E8%AA%8D%E6%B8%88_(54070286778).jpg",
+    "author": "Nori Norisa",
+    "license": "https://creativecommons.org/licenses/by/2.0",
+    "title": "漏水 確認済 (54070286778).jpg",
+    "sha256": "7f3e7391fee6778092ca77df2a32005a852ba25800bd6ff123ba4f5197d8ac53",
+    "distance": 14
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/b/bc/Hussel_lane%2C_Medstead_-_geograph.org.uk_-_98854.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/b/bc/Hussel_lane%2C_Medstead_-_geograph.org.uk_-_98854.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "29017.jpg",
+    "expected": "water",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Hussel_lane,_Medstead_-_geograph.org.uk_-_98854.jpg",
+    "author": "Graham Clutton",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Hussel lane, Medstead - geograph.org.uk - 98854.jpg",
+    "sha256": "21a6ed5ea66e7bc0647ed581225559eb4caedcc50e2a830e44b631c316fb95e2",
+    "distance": 11
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Les_%C3%A9gouts_au_travers_une_bouche_ouverte_%28Saint-Maurice-de-Beynost%2C_novembre_2020%29.jpg/960px-Les_%C3%A9gouts_au_travers_une_bouche_ouverte_%28Saint-Maurice-de-Beynost%2C_novembre_2020%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b5/Les_%C3%A9gouts_au_travers_une_bouche_ouverte_%28Saint-Maurice-de-Beynost%2C_novembre_2020%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "32000.jpg",
+    "expected": "open_manhole",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Les_%C3%A9gouts_au_travers_une_bouche_ouverte_(Saint-Maurice-de-Beynost,_novembre_2020).jpg",
+    "author": "Benoît Prieur",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "title": "Les égouts au travers une bouche ouverte (Saint-Maurice-de-Beynost, novembre 2020).jpg",
+    "sha256": "2b0f23899c3a278d3c02a31fc7e20e2b6f6c4d7321482fc3d829819e5c3a136d",
+    "distance": 10
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/f/f7/A_Collapsed_Wall_-_geograph.org.uk_-_283900.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f7/A_Collapsed_Wall_-_geograph.org.uk_-_283900.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "25014.jpg",
+    "expected": "infrastructure",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Collapsed_Wall_-_geograph.org.uk_-_283900.jpg",
+    "author": "John S Turner",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "A Collapsed Wall - geograph.org.uk - 283900.jpg",
+    "sha256": "ac956176056c3db1181643ec1bc32746994046f07e01165e55ceeb9226d3bfd6",
+    "distance": 14
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/e/e2/Collapsed_wall_on_the_Trans_Pennine_Trail_-_geograph.org.uk_-_5475879.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/e/e2/Collapsed_wall_on_the_Trans_Pennine_Trail_-_geograph.org.uk_-_5475879.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "25015.jpg",
+    "expected": "infrastructure",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Collapsed_wall_on_the_Trans_Pennine_Trail_-_geograph.org.uk_-_5475879.jpg",
+    "author": "Mat Fascione ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Collapsed wall on the Trans Pennine Trail - geograph.org.uk - 5475879.jpg",
+    "sha256": "4cc46d8b1e14494eac9cae4c45e67703b41b10ce95b318b3ad2169ebb21115d5",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/View_down_Hood_Close_-_geograph.org.uk_-_7531559.jpg/960px-View_down_Hood_Close_-_geograph.org.uk_-_7531559.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/c/c5/View_down_Hood_Close_-_geograph.org.uk_-_7531559.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "26015.jpg",
+    "expected": "background",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:View_down_Hood_Close_-_geograph.org.uk_-_7531559.jpg",
+    "author": "Roger Templeman ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "View down Hood Close - geograph.org.uk - 7531559.jpg",
+    "sha256": "8ef9eb97689201c2ca04f8476df2b27b74231171e9947f16d7f527922629ab8a",
+    "distance": 14
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Durdham_Down_-_geograph.org.uk_-_4723530.jpg/960px-Durdham_Down_-_geograph.org.uk_-_4723530.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/3/36/Durdham_Down_-_geograph.org.uk_-_4723530.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "26017.jpg",
+    "expected": "background",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Durdham_Down_-_geograph.org.uk_-_4723530.jpg",
+    "author": "Derek Harper ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Durdham Down - geograph.org.uk - 4723530.jpg",
+    "sha256": "80a5debb6b050c60d9b775a6f4d62120957218e7d0a660d430c9155aba4efb5e",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/f/fe/Streetlight_replacement_on_Wanstead_High_Street_-_geograph.org.uk_-_1490683.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/f/fe/Streetlight_replacement_on_Wanstead_High_Street_-_geograph.org.uk_-_1490683.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "27056.jpg",
+    "expected": "background",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Streetlight_replacement_on_Wanstead_High_Street_-_geograph.org.uk_-_1490683.jpg",
+    "author": "Robert Lamb",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Streetlight replacement on Wanstead High Street - geograph.org.uk - 1490683.jpg",
+    "sha256": "b3492e1dcf7ee6e4d492e5f475b2624e7d4613a5a03753efe0f5b9139f8a864e",
+    "distance": 10
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Tower_in_a_puddle_-_geograph.org.uk_-_4253796.jpg/960px-Tower_in_a_puddle_-_geograph.org.uk_-_4253796.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/f/fa/Tower_in_a_puddle_-_geograph.org.uk_-_4253796.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "27064.jpg",
+    "expected": "background",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Tower_in_a_puddle_-_geograph.org.uk_-_4253796.jpg",
+    "author": "Gerald England ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Tower in a puddle - geograph.org.uk - 4253796.jpg",
+    "sha256": "e1f4864a058e706d7e24c0e2b5ca746d48d3bd951690da92f0ca1543f886755f",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/A_manhole_cover_22.09_24_in_Istanbul_02.jpg/960px-A_manhole_cover_22.09_24_in_Istanbul_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/9/9e/A_manhole_cover_22.09_24_in_Istanbul_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "28016.jpg",
+    "expected": "background",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:A_manhole_cover_22.09_24_in_Istanbul_02.jpg",
+    "author": "Anastasiya Lvova",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "A manhole cover 22.09 24 in Istanbul 02.jpg",
+    "sha256": "0f0f947ac60ed5f42250d08096984976460d8579eccc1c5da319ddfee36e449b",
+    "distance": 13
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/University_of_Minnesota_Water_Manhole_Lid_%2854782602580%29.jpg/960px-University_of_Minnesota_Water_Manhole_Lid_%2854782602580%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f5/University_of_Minnesota_Water_Manhole_Lid_%2854782602580%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "28020.jpg",
+    "expected": "background",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:University_of_Minnesota_Water_Manhole_Lid_(54782602580).jpg",
+    "author": "Chad Davis ",
+    "license": "https://creativecommons.org/licenses/by/4.0",
+    "title": "University of Minnesota Water Manhole Lid (54782602580).jpg",
+    "sha256": "bb04dd2bd22db5532445abee1d13458d9124474f09ad463cbdc86fed21075b77",
+    "distance": 15
+  }
+]

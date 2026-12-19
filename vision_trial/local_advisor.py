@@ -32,9 +32,10 @@ def background_score(features):
     return (scores[:, -1] / scores.sum(1)).mean()
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=5)
 def verification_head(name):
     expected, labels = {
+        'street9': ('4693e8a716ae3bd5ecc6281a437b228024b76557c8487e2d6e5d9dda9f009de7', ['electricity', 'water', 'pothole', 'background']),
         'street8': ('3c11e4ae6fa73cb0366061d5f482599685c6261e083dd6b07602a62e8f31254e', ['electricity', 'water', 'pothole', 'background']),
         'street': ('8de9c42b6189cb20e3a3ca5360a361c2ba0db11931e8c1cf1704b585367f0bee', ['electricity', 'water', 'pothole', 'background']),
         'damage': ('b9f6f8655d02d1b3618612024594cfd3f40b8d36359c6f1160030325abfdea86', ['electricity', 'water', 'infrastructure', 'background']),
@@ -224,10 +225,32 @@ def street_check(decision, features, raw, context, detail, cnn, fixture, flow,
         return 'garbage'
     if decision or dark > .5 or scene[target] < floor:
         return decision
+    # Attached wiring and leaning fixtures can resemble utility poles. Require
+    # both fixture damage and separation from utility hardware across views.
+    broken = fixture[:, :5].max(1) - fixture[:, 5:10].max(1)
+    hardware = fixture[:2, :13].max() - fixture[:2, 18:24].max()
     specialist = damage_scores(features, 'street')
     support = specialist[:2].mean(0)
     votes = specialist.argmax(1)
     pairs = contrast[:, ::2] - contrast[:, 1::2]
+    if target in (0, 2, 3):
+        updated = damage_scores(features, 'street9')
+        regional = updated.argmax(1)
+        if (target == 2 and hardware > margin and broken.mean() > margin / 2
+                and (detail[:, 0] - detail[:, 1]).mean() > margin / 2
+                and pairs[:, 0].mean() > margin / 2 and updated[:2, 0].mean() > .4
+                and ((regional[:2] == 0).all()
+                     or (regional[1] == 0 and support[0] > .6 and (votes == 0).sum() >= 4))):
+            return 'electricity'
+        # Ruptured pipes may look like cavities. Demand regional agreement
+        # and a strong leak-versus-standing-water contrast to override that cue.
+        if (target in (0, 3) and scene[3] >= floor and updated[:2, 1].mean() > .8
+                and (regional == 1).sum() >= 6 and pairs[:, 2].mean() > margin):
+            return 'water'
+    # A strong lamp identity alone is insufficient when housing appears intact.
+    if (target == 2 and housing[:2].mean() < 0 and broken.mean() < margin / 2
+            and hardware < margin and pairs[:, 0].mean() < margin):
+        return None
     if (target == 0 and support[2] > .8 and (votes == 2).sum() >= 5
             and scene[0] > scene[6] and (raw.argmax(1) == 0).sum() >= 4
             and (detail[:, 2] - detail[:, 3:].max(1)).mean() > 0

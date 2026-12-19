@@ -4,6 +4,7 @@ const {createHash}=require('node:crypto');
 const path=require('node:path');
 const assert=require('node:assert/strict');
 const suites = {
+  '--screen9': ['screen9.json', 'screen9-results.json'],
   '--screen8': ['screen8.json', 'screen8-results.json'],
   '--screen7': ['screen7.json', 'screen7-results.json'],
   '--screen6': ['screen6.json', 'screen6-results.json'],
@@ -16,7 +17,7 @@ const option = process.argv[2] || '--original';
 if (!Object.hasOwn(suites, option)) throw new Error('Unknown photo suite');
 const [manifest, outputFile] = suites[option];
 const entries = require('./' + manifest);
-const rows = ['--screen5', '--screen6', '--screen7', '--screen8'].includes(option) ? entries.filter(row => row.split === 'test') : entries;
+const rows = ['--screen5', '--screen6', '--screen7', '--screen8', '--screen9'].includes(option) ? entries.filter(row => row.split === 'test') : entries;
 assert(rows.length > 0);
 const folder=path.resolve(__dirname,'../.local/unseen');
 const labels={pothole:'Pothole / Road Damage',garbage:'Garbage / Littering',

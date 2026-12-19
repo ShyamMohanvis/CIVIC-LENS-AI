@@ -223,10 +223,37 @@ node tests/photo-screen.cjs --screen8
 
 The browser screen checks the displayed prediction and exits with a failure on any miss. Have an independent reviewer open `.local/unseen/review8.html` without the manifest, label the training images and export the CSV. Run `.local/venv/Scripts/python.exe tests/review_training.py --screen8 --compare .local/independent-review.csv` to flag disagreements for adjudication. This never applies labels automatically.
 
-To rebuild, fetch screen5 through screen8, then run `.local/venv/Scripts/python.exe vision_trial/train_street.py`. The resulting `.local/street8.npz` uses 24 lighting, 20 leak, 17 pothole and 69 background photos. The application checks the bundled weights separately and will not load a local rebuild automatically.
+To rebuild, fetch screen5 through screen8, then run `.local/venv/Scripts/python.exe vision_trial/train_street.py --screen8`. The resulting `.local/street8.npz` uses 24 lighting, 20 leak, 17 pothole and 69 background photos. The application checks the bundled weights separately and will not load a local rebuild automatically.
 
 The [screening results](tests/screen8-results.csv) show 35/43 correct (81.4%, seven-class macro F1 0.720), unchanged from 788ab0d. Counts were 7/9 potholes, 9/10 garbage, 0/2 damaged streetlights, 1/3 leaks, 2/2 open manholes, 6/6 infrastructure and 10/11 backgrounds. Seven positives went to manual review and one background triggered a streetlight suggestion. This small screen did not meet the accuracy or background targets.
 
 The two damaged lights received new mean scene scores of 0.49 and 0.59 for lighting damage, below the consensus requirement. An intact lamp scored 0.89. For the missed leaks the strongest general scene classes were pothole and infrastructure. One photo shows flooding attributed to a pipe by its caption, which does not establish a visible active leak. Collect independently labelled examples with visible damage, intact lookalikes and clear water sources before relying on these predictions. Do not reuse this screen as fresh acceptance evidence.
 
 The 207-entry historical replay went from 154 to 156 correct among 169 labelled cases, recovering two lighting faults. The remaining 38 entries lack reference labels. The earlier 45-photo screen gained one leak. Local dashboard tests use isolated records, simulated speech and GPS, and local emergency codes. They do not verify physical devices or provider delivery.
+
+## Fixture damage and escaping water
+
+The local advisor rechecks an uncertain scene using a class-balanced model trained on CLIP embeddings. It compares the full frame and padded view with local regions. Lighting suggestions need visual evidence of damage and separation from utility hardware. Weak damage evidence with an intact housing can veto a lighting suggestion. For road-like scenes, the new water check needs agreement in at least six of seven views and evidence against standing water. Existing suggestions and citizen correction remain available.
+
+The [source list](tests/screen9.json) includes per-photo attributions, licences and checksums. The 24 additional training photos comprise four lamp issues, six water leaks and 14 negatives. The combined training counts are 28 lighting, 26 water, 17 potholes and 83 backgrounds. These labels are provisional. Source captions and visual screening do not establish independent human verification. Some photos show only distant damage or the effects of a reported leak. No power-pole dataset was relabelled wholesale as streetlights.
+
+From the repository root, run the following with the default app active.
+
+~~~powershell
+.local/venv/Scripts/python.exe tests/fetch_screen.py --screen9
+.local/venv/Scripts/python.exe tests/test_damage.py
+node tests/photo-screen.cjs --screen9
+.local/venv/Scripts/python.exe tests/review_training.py --screen9 --pack
+~~~
+
+The browser command returns a nonzero exit code for any misclassification. For independent review, give the reviewer the generated `.local/unseen/review9.zip`. Extract it and open `index.html` before reading the attribution list, which may contain clues in photo titles. Have them export the completed CSV to `.local/independent-review.csv`. Compare decisions with `.local/venv/Scripts/python.exe tests/review_training.py --screen9 --compare .local/independent-review.csv`. Resolve disputed or uncertain labels before retraining. Agreement alone does not authenticate a reviewer.
+
+To reproduce training, fetch screen5 through screen9, then run `.local/venv/Scripts/python.exe vision_trial/train_street.py`. It writes `.local/street9.npz` without replacing bundled weights. The application checks the bundled model digest, dimensions and label order. The separate 22-photo screen was excluded from training. Use a new independently labelled set for any future acceptance decision.
+
+### Results and remaining errors
+
+On the [22 new screening photos](tests/screen9-results.csv), both f1c8da2 and the updated model scored 17/22 (77.3%, seven-class macro F1 0.658). Scores were 5/5 potholes, 3/4 garbage, 0/2 lighting, 0/2 leaks, 1/1 open manholes, 2/2 infrastructure and 6/6 backgrounds. The sample is small, unbalanced and lacks independent adjudication. It does not establish 90% accuracy.
+
+Four complaints went to manual review. The initial classifier suggested lighting on a night-time road with a leak sign. This decision precedes the new abstention check. The other water scene resembled road damage. The lighting cases show distant poles or a pole obscured by a tree. In some cases a caption supplies more information than the pixels. Keep these misses in the results and obtain independent labels for visible damage and escaping water before any further release decision.
+
+On screen8, now development data, the score increased from 35/43 to 38/43. One lighting case, one leak and one intact-lamp rejection improved. Lighting scored 1/2 and leaks 2/3. The 207 historical predictions were unchanged (156 correct of 169 labelled, 38 unlabelled). The local app continues to require confirmation.

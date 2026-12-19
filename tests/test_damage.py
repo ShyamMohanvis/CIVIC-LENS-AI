@@ -16,7 +16,12 @@ class DamageTests(unittest.TestCase):
         def manifest(name):
             return json.loads((ROOT / 'tests' / name).read_text(encoding='utf8'))
 
-        rows = manifest('screen5.json') + manifest('screen6.json') + manifest('screen7.json') + manifest('screen8.json')
+        rows = []
+        for version in range(5, 10):
+            batch = manifest(f'screen{version}.json')
+            self.assertEqual({r['expected'] for r in batch if r['split'] == 'test'},
+                             {key or 'background' for key in advisor.keys})
+            rows.extend(batch)
         self.assertEqual({r['split'] for r in rows}, {'train', 'test'})
         self.assertEqual(len(rows), len({r['sha256'] for r in rows}))
         self.assertEqual(len(rows), len({r['source'] for r in rows}))
@@ -24,7 +29,7 @@ class DamageTests(unittest.TestCase):
         earlier = {r['sha256'] for name in ['photo-screen.json', 'fresh-screen.json', 'screen4.json']
                    for r in manifest(name)}
         self.assertTrue(earlier.isdisjoint(r['sha256'] for r in rows))
-        self.assertEqual({r['expected'] for r in rows if r['split'] == 'test'}, {key or 'background' for key in advisor.keys})
+        self.assertEqual(len(rows), len({r['file'] for r in rows}))
 
     def check_abstention(self, category, cue, agree=True, dark=0):
         # Synthetic feature tensors isolate policy logic. No photo metrics here.
@@ -45,7 +50,7 @@ class DamageTests(unittest.TestCase):
         with patch.object(advisor, 'damage_scores', side_effect=predict):
             return advisor.street_check(None, None, raw, context, detail, np.zeros(7),
                                         np.zeros((7, 24)), np.zeros((7, 8)), None, contrast,
-                                        None, dark, .1, .02)
+                                        np.zeros(7), dark, .1, .02)
 
     def test_require_consensus_and_visual_evidence(self):
         for i, label in enumerate(['electricity', 'water']):
@@ -54,6 +59,34 @@ class DamageTests(unittest.TestCase):
                 self.assertIsNone(self.check_abstention(i, .005, agree=False))
                 self.assertIsNone(self.check_abstention(i, 0))
                 self.assertIsNone(self.check_abstention(i, .005, dark=.8))
+
+    def test_damage_recheck_requires_context(self):
+        # Policy checks use synthetic scores, separate from photograph evaluation.
+        raw = np.zeros((7, 7))
+        context = np.zeros((7, 13))
+        detail = np.zeros((7, 5))
+        fixture = np.zeros((7, 31))
+        contrast = np.zeros((7, 6))
+        inputs = (raw, context, detail, np.zeros(7), fixture, np.zeros((7, 8)),
+                  None, contrast, np.zeros(7), 0, .1, .02)
+
+        def check(class_id):
+            def scores(_, name):
+                return np.eye(4)[[class_id if name == 'street9' else 3] * 7]
+            with patch.object(advisor, 'damage_scores', side_effect=scores):
+                return advisor.street_check(None, None, *inputs)
+
+        raw[:, 2] = .4
+        detail[:, 0] = contrast[:, 0] = fixture[:, 0] = .05
+        self.assertEqual(check(0), 'electricity')
+        fixture[:, 18] = .1
+        self.assertIsNone(check(0))
+        raw[:, 0], raw[:, 3] = .6, .3
+        self.assertIsNone(check(1))
+        contrast[:, 4] = .05
+        self.assertEqual(check(1), 'water')
+        raw[:, 3] = 0
+        self.assertIsNone(check(1))
 
     def test_corruption_rejected(self):
         advisor.verification_head.cache_clear()
@@ -64,7 +97,7 @@ class DamageTests(unittest.TestCase):
 
     def test_scores(self):
         features = np.eye(7, 512, dtype=np.float32)
-        for name in ('damage', 'incident', 'street', 'street8'):
+        for name in ('damage', 'incident', 'street', 'street8', 'street9'):
             scores = advisor.damage_scores(features, name)
             self.assertEqual(scores.shape, (7, 4))
             np.testing.assert_allclose(scores.sum(1), 1, atol=1e-6)
