@@ -16,7 +16,7 @@ class DamageTests(unittest.TestCase):
         def manifest(name):
             return json.loads((ROOT / 'tests' / name).read_text(encoding='utf8'))
 
-        rows = manifest('screen5.json') + manifest('screen6.json')
+        rows = manifest('screen5.json') + manifest('screen6.json') + manifest('screen7.json')
         self.assertEqual({r['split'] for r in rows}, {'train', 'test'})
         self.assertEqual(len(rows), len({r['sha256'] for r in rows}))
         self.assertEqual(len(rows), len({r['source'] for r in rows}))
@@ -35,9 +35,10 @@ class DamageTests(unittest.TestCase):
 
     def test_scores(self):
         features = np.eye(7, 512, dtype=np.float32)
-        scores = advisor.damage_scores(features, 'incident')
-        self.assertEqual(scores.shape, (7, 4))
-        np.testing.assert_allclose(scores.sum(1), 1, atol=1e-6)
+        for name in ('damage', 'incident', 'street'):
+            scores = advisor.damage_scores(features, name)
+            self.assertEqual(scores.shape, (7, 4))
+            np.testing.assert_allclose(scores.sum(1), 1, atol=1e-6)
 
 
 if __name__ == '__main__':

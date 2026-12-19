@@ -181,3 +181,27 @@ To reproduce the candidate, also run the following with the training assets pres
 The [per-photo results](tests/screen6-results.csv) compare the classifier at 548170b with the update. The new screen improved from 25/40 to 26/40 (65%), with seven-class macro F1 rising from 0.578 to 0.619. A water leak was the only changed decision. Streetlights scored 0/3, water leaks 2/4, and open manholes 3/3. One of eight backgrounds received a false suggestion. These results fall short of the 90% target. No production promotion is justified.
 
 The older 38-photo set used for development improved from 32 to 35 correct. The 207-image replay improved from 152 to 153 correct on 169 labelled photos. The remaining 38 have no reference label.
+
+
+### Street scene classifier
+
+The 40-photo screen exposed three recurring problems. Distant potholes received high background scores, flooded roads resembled both leaks and standing water, and a roadside rubbish pile resembled a fallen fixture. Local mode now uses a class-balanced logistic regression on the existing CLIP features of the scene and overlapping crops. It checks uncertain road, lighting and water cases. For a lighting suggestion with conflicting evidence, a switch to garbage requires both strong MobileNet waste evidence and litter context.
+
+The [review manifest](tests/screen7.json) lists 54 additional training photos and a separate 45-photo test. Training added 17 potholes, 10 lighting faults, six leaks and 21 negatives. Including the two preceding manifests, the new model uses 108 training photos and their augmented views. A source caption and visual inspection informed each label. In some scenes the source, rather than the visible water alone, identifies the cause. These labels and event independence have not been independently verified.
+
+After local setup, use the following commands to reproduce the checks. The fetcher verifies normalized image hashes. The browser test uses only test rows and returns a failure status for any incorrect predictions.
+
+~~~powershell
+.local/venv/Scripts/python.exe tests/fetch_screen.py --screen7
+.local/venv/Scripts/python.exe tests/test_damage.py
+node tests/photo-screen.cjs --screen7
+~~~
+
+For an independent review of the new training split, run `.local/venv/Scripts/python.exe tests/review_training.py --screen7` and open `.local/unseen/review7.html`. Reviewers should mark ambiguous images uncertain and reconcile disagreements before retraining. No external review is included in the current results.
+
+To rebuild the model, fetch the screen5 and screen6 manifests as well, then run `.local/venv/Scripts/python.exe vision_trial/train_street.py`. This writes a candidate to `.local/street.npz` without overwriting the bundled weights. The classifier continues to require user confirmation.
+
+
+On the [45 held-out images](tests/screen7-results.csv), the previous commit scored 31/45 and the updated classifier scored 32/45 (71.1%, seven-class macro F1 0.702). The only improvement was one pothole. Potholes scored 7/10, streetlights 1/5, water leaks 1/3, garbage 5/7, infrastructure 6/8 and open manholes 2/2. All ten backgrounds were rejected. Twelve complaints received no suggestion and one received a wrong suggestion. Manual review counts as a miss on a complaint. Neither the small sample nor the results justify a 90% claim.
+
+The previous 40-photo development screen improved from 26/40 to 31/40. The 207-entry historical replay improved from 153 to 154 correct on the 169 labelled entries. Future improvements need independent labels for distant lamp damage, road cavities and visible water sources, including similar intact and rain-soaked scenes. Keep this screen as regression data.

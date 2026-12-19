@@ -1,10 +1,16 @@
 """Generate a local, blinded second-review page for new training photos only."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-rows = json.loads((root / 'tests/screen6.json').read_text(encoding='utf8'))
+parser = argparse.ArgumentParser()
+parser.add_argument('--screen7', action='store_true')
+current = parser.parse_args().screen7
+manifest = 'screen7.json' if current else 'screen6.json'
+output = 'review7.html' if current else 'review.html'
+rows = json.loads((root / 'tests' / manifest).read_text(encoding='utf8'))
 folder = root / '.local/unseen'
 photos = []
 for row in sorted(rows, key=lambda r: r['sha256']):
@@ -28,14 +34,14 @@ img{width:100%;height:245px;object-fit:contain;background:#eee}
 button,select{font:inherit;padding:.5rem}button{background:teal;color:white}
 </style>
 <h1>Independent photo review</h1>
-<p>Choose only what is visible. Require a damaged lamp or pole, active escaping water, or a visible uncovered shaft.
+<p>Choose only what is visible. Require a damaged lamp or pole, active escaping water, an uncovered shaft or a visible cavity in the road.
 Use uncertain for ambiguous scenes, multiple issues or unclear water sources. Open an image to inspect it.
 Save the CSV before leaving this page. No labels are uploaded or applied automatically.</p>
 <header><button disabled>Save review CSV</button> <output></output></header><main></main>
 <script>
 const photos=PHOTOS;
-const labels=['','electricity','water','open_manhole','other_issue','background','uncertain'];
-const names=['Select label','Damaged streetlight','Active water leak','Open manhole','Other issue','Background','Uncertain'];
+const labels=['','electricity','water','open_manhole','pothole','other_issue','background','uncertain'];
+const names=['Select label','Damaged streetlight','Active water leak','Open manhole','Pothole','Other issue','Background','Uncertain'];
 const button=document.querySelector('button');
 const choices=photos.map(({file},i)=>{
  const container=document.createElement('section');
@@ -63,5 +69,5 @@ button.onclick=()=>{
  a.download='independent-review.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 </script>"""
-(folder / 'review.html').write_text(page.replace('PHOTOS', json.dumps(photos)), encoding='utf8')
+(folder / output).write_text(page.replace('PHOTOS', json.dumps(photos)), encoding='utf8')
 print(len(photos), 'training photos ready for review')

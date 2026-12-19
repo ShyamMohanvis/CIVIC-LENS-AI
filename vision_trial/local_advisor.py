@@ -32,9 +32,10 @@ def background_score(features):
     return (scores[:, -1] / scores.sum(1)).mean()
 
 
-@lru_cache(maxsize=2)
+@lru_cache(maxsize=3)
 def verification_head(name):
     expected, labels = {
+        'street': ('8de9c42b6189cb20e3a3ca5360a361c2ba0db11931e8c1cf1704b585367f0bee', ['electricity', 'water', 'pothole', 'background']),
         'damage': ('b9f6f8655d02d1b3618612024594cfd3f40b8d36359c6f1160030325abfdea86', ['electricity', 'water', 'infrastructure', 'background']),
         'incident': ('54b97ae9e33e427219136f0d6a512a448996107dd8af6fdec48bb459904dc4a5', ['electricity', 'water', 'open_manhole', 'background']),
     }[name]
@@ -211,6 +212,46 @@ def decide_views(raw, context, detail, cnn, fixture, flow, references, contrast,
     return None
 
 
+def street_check(decision, features, raw, context, detail, cnn, fixture, flow,
+                 references, contrast, housing, dark, floor, margin):
+    scene = raw[:2].mean(0)
+    target = scene[:6].argmax()
+    # A cluttered roadside can resemble a fallen fixture. Require both a
+    # trained waste prediction and independent litter context to switch.
+    if (decision == 'electricity' and cnn[1] > .95 and scene[1] >= floor
+            and (context[:, 9] - context[:, 10]).mean() > margin):
+        return 'garbage'
+    if decision or dark > .5 or scene[target] < floor:
+        return decision
+    specialist = damage_scores(features, 'street')
+    support = specialist[:2].mean(0)
+    votes = specialist.argmax(1)
+    pairs = contrast[:, ::2] - contrast[:, 1::2]
+    if (target == 0 and support[2] > .8 and (votes == 2).sum() >= 5
+            and scene[0] > scene[6] and (raw.argmax(1) == 0).sum() >= 4
+            and (detail[:, 2] - detail[:, 3:].max(1)).mean() > 0
+            and (context[:, 11] - context[:, 12]).mean() < 0):
+        return 'pothole'
+    if (target == 2 and support[0] > .75 and (votes == 0).sum() >= 5
+            and scene[2] >= scene[6] - margin and pairs[:, 1].mean() > 0
+            and (context[:, 8] - context[:, 7]).mean() > margin
+            and (detail[:2, 0] > detail[:2, 1]).any()
+            and fixture[:2, 18:24].max() <= fixture[:2, :13].max() + margin):
+        return 'electricity'
+    if (target in (0, 2, 3) and support[1] > .5 and (votes == 1).sum() >= 4
+            and scene[3] >= floor and scene[3] >= scene[target] - margin * 2
+            and pairs[:, 2].mean() > 0 and (context[:, 11] - context[:, 12]).mean() > margin / 2):
+        return 'water'
+    # For diffuse flooding, require agreement across both learned checks,
+    # visible flow in a scene view and leak context across local regions.
+    if (target in (0, 2, 3) and scene[3] >= floor and scene[3] >= scene.max() - margin * 2
+            and (votes == 1).sum() >= 4 and (context[:, 11] - context[:, 12]).mean() > margin / 2
+            and (flow[:2, :4].max(1) > flow[:2, 4:].max(1)).any()
+            and (damage_scores(features, 'incident').argmax(1) == 1).sum() >= 4):
+        return 'water'
+    return None
+
+
 @torch.inference_mode()
 def suggest(image, model, cfg):
     w,h = image.size
@@ -234,4 +275,5 @@ def suggest(image, model, cfg):
     dark = np.mean(np.asarray(image.convert('L').resize((128,128)))<16)
     args = (*inputs, dark, params['floor'], params['margin'])
     decision = decide_views(*args, background_score(features), damage_scores(features))
-    return decision or recover_uncertain(*args, damage_scores(features, 'incident'))
+    decision = decision or recover_uncertain(*args, damage_scores(features, 'incident'))
+    return street_check(decision, features, *args)
