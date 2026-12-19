@@ -148,3 +148,36 @@ node tests/photo-screen.cjs --screen5
 ~~~
 
 The browser command uploads only the test split and exits nonzero on a miss. To retrain a candidate, run `.local/venv/Scripts/python.exe vision_trial/train_damage.py`. It reads only training photos and writes `.local/damage.npz` separately from the checksum-pinned model. Use a new independently reviewed set for future accuracy claims.
+
+
+### Checking uncertain reports
+
+When local mode would otherwise abstain, it now checks a second supervised classifier against region and scene evidence for a broken light, water leak or uncovered shaft. It cannot replace an existing suggestion. The score is not a calibrated probability. Citizens still confirm or change the result.
+
+The [additional photo manifest](tests/screen6.json) lists 30 new training photos and 40 held-out evaluation photos, with source attribution and checksums. The new training rows include six lighting faults, six leaks, three exposed manholes and fifteen negatives. The verification model also uses 27 relevant training photos from the previous review and 49 open manholes from the original training split. No evaluation rows are used for fitting.
+
+Photo review used visual inspection and external captions. Several leak reports show surface water with the cause identified by the photographer. An independent reviewer has not confirmed the labels or event separation. Treat these results as an internal comparison. Do not tune on these photos and then claim they remain unseen.
+
+After starting local mode, run the following from the repository root.
+
+~~~powershell
+.local/venv/Scripts/python.exe tests/fetch_screen.py --screen6
+.local/venv/Scripts/python.exe tests/test_damage.py
+.local/venv/Scripts/python.exe tests/review_training.py
+node tests/photo-screen.cjs --screen6
+~~~
+
+For independent review, open `.local/unseen/review.html` locally. A second reviewer should inspect all 30 training photos without reading the manifest or predictions. Select uncertain for unclear cases. Export the CSV and match rows by SHA-256. Keep discrepancies out of future training until resolved. Exporting a review does not modify the classifier.
+
+To reproduce the candidate, also run the following with the training assets present. The output is written separately to `.local/incident.npz`. The application only uses checksum-checked weights in `vision_trial/mvp5`.
+
+~~~powershell
+.local/venv/Scripts/python.exe resources.py train
+.local/venv/Scripts/python.exe tests/fetch_screen.py --screen5
+.local/venv/Scripts/python.exe vision_trial/train_incident.py
+~~~
+
+
+The [per-photo results](tests/screen6-results.csv) compare the classifier at 548170b with the update. The new screen improved from 25/40 to 26/40 (65%), with seven-class macro F1 rising from 0.578 to 0.619. A water leak was the only changed decision. Streetlights scored 0/3, water leaks 2/4, and open manholes 3/3. One of eight backgrounds received a false suggestion. These results fall short of the 90% target. No production promotion is justified.
+
+The older 38-photo set used for development improved from 32 to 35 correct. The 207-image replay improved from 152 to 153 correct on 169 labelled photos. The remaining 38 have no reference label.

@@ -16,7 +16,7 @@ class DamageTests(unittest.TestCase):
         def manifest(name):
             return json.loads((ROOT / 'tests' / name).read_text(encoding='utf8'))
 
-        rows = manifest('screen5.json')
+        rows = manifest('screen5.json') + manifest('screen6.json')
         self.assertEqual({r['split'] for r in rows}, {'train', 'test'})
         self.assertEqual(len(rows), len({r['sha256'] for r in rows}))
         self.assertEqual(len(rows), len({r['source'] for r in rows}))
@@ -27,15 +27,15 @@ class DamageTests(unittest.TestCase):
         self.assertEqual({r['expected'] for r in rows if r['split'] == 'test'}, {key or 'background' for key in advisor.keys})
 
     def test_corruption_rejected(self):
-        advisor.damage_head.cache_clear()
+        advisor.verification_head.cache_clear()
         with patch.object(Path, 'read_bytes', return_value=b'incomplete'):
             with self.assertRaisesRegex(ValueError, 'checksum'):
-                advisor.damage_head()
-        self.assertEqual(advisor.damage_head.cache_info().currsize, 0)
+                advisor.verification_head('damage')
+        self.assertEqual(advisor.verification_head.cache_info().currsize, 0)
 
     def test_scores(self):
         features = np.eye(7, 512, dtype=np.float32)
-        scores = advisor.damage_scores(features)
+        scores = advisor.damage_scores(features, 'incident')
         self.assertEqual(scores.shape, (7, 4))
         np.testing.assert_allclose(scores.sum(1), 1, atol=1e-6)
 

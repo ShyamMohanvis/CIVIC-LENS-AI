@@ -32,25 +32,66 @@ def background_score(features):
     return (scores[:, -1] / scores.sum(1)).mean()
 
 
-@lru_cache(maxsize=1)
-def damage_head():
-    path = Path(__file__).with_name('mvp5') / 'damage.npz'
-    if hashlib.sha256(path.read_bytes()).hexdigest() != 'b9f6f8655d02d1b3618612024594cfd3f40b8d36359c6f1160030325abfdea86':
-        raise ValueError('Damage model checksum mismatch')
+@lru_cache(maxsize=2)
+def verification_head(name):
+    expected, labels = {
+        'damage': ('b9f6f8655d02d1b3618612024594cfd3f40b8d36359c6f1160030325abfdea86', ['electricity', 'water', 'infrastructure', 'background']),
+        'incident': ('54b97ae9e33e427219136f0d6a512a448996107dd8af6fdec48bb459904dc4a5', ['electricity', 'water', 'open_manhole', 'background']),
+    }[name]
+    path = Path(__file__).with_name('mvp5') / (name + '.npz')
+    if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+        raise ValueError('Verification model checksum mismatch')
     with np.load(path, allow_pickle=False) as data:
         w, b = data['weight'], data['bias']
-        if (list(data['labels']) != ['electricity', 'water', 'infrastructure', 'background']
-                or w.shape != (4, 512) or b.shape != (4,)
+        if (list(data['labels']) != labels or w.shape != (4, 512) or b.shape != (4,)
                 or not np.isfinite(w).all() or not np.isfinite(b).all()):
-            raise ValueError('Invalid damage model')
+            raise ValueError('Invalid verification model')
     return w, b
 
 
-def damage_scores(features):
-    w, b = damage_head()
+def damage_scores(features, name='damage'):
+    w, b = verification_head(name)
     logits = features @ w.T + b
     scores = np.exp(logits - logits.max(1, keepdims=True))
     return scores / scores.sum(1, keepdims=True)
+
+
+def recover_uncertain(raw, context, detail, cnn, fixture, flow, references, contrast,
+                      housing, dark, floor, margin, scores):
+    """Only reconsider abstentions with corroborating scene and region evidence."""
+    scene = raw[:2].mean(0)
+    target = int(scene[:6].argmax())
+    choice = scores.argmax(1)
+    support = scores[:2].mean(0)
+    pairs = contrast[:, ::2] - contrast[:, 1::2]
+    if scene[target] < floor or dark > .5:
+        return None
+    if target == 2:
+        broken = fixture[:, :5].max(1) - fixture[:, 5:10].max(1)
+        if (support[0] >= .8 and (choice == 0).sum() >= 6 and scene[2] > scene[6]
+                and pairs[:, 1].mean() >= margin and pairs[:, 0].mean() > 0
+                and (detail[:2, 0] > detail[:2, 1]).any()
+                and (detail[2:, 0] > detail[2:, 1]).any()
+                and (context[:, 8] - context[:, 7]).mean() > margin
+                and broken.mean() > margin / 2
+                and fixture[:2, 18:24].max() <= fixture[:2, :13].max() + margin):
+            return 'electricity'
+    elif target in (0, 3):
+        # A water main failure may look like road damage in the full frame.
+        if (scene[3] >= floor and scene[3] >= scene.max() - margin
+                and (choice[2:] == 1).sum() >= 3 and support[1] >= .4
+                and (context[:, 11] - context[:, 12]).mean() > margin
+                and pairs[:, 2].mean() > 0):
+            return 'water'
+    elif target == 4:
+        openings = raw.argmax(1) == 4
+        if (openings[:2].any() and openings[2:].any() and scene[4] >= scene[6] - margin
+                and (pairs[:2, 3] > 0).all() and pairs[:, 3].mean() > 0
+                and (choice == 2).sum() >= 2 and scores[2:, 2].max() > .4
+                and (detail[:, 4] - detail[:, 3]).mean() > -margin
+                and (context[:, 5] - context[:, 4]).mean() > -margin):
+            return 'open_manhole'
+    return None
 
 
 def decide_views(raw, context, detail, cnn, fixture, flow, references, contrast, housing, dark, floor, margin, background=None, damage=None):
@@ -191,4 +232,6 @@ def suggest(image, model, cfg):
     if not all(np.isfinite(item).all() for item in inputs):
         raise ValueError('Invalid image features')
     dark = np.mean(np.asarray(image.convert('L').resize((128,128)))<16)
-    return decide_views(*inputs,dark,params['floor'],params['margin'],background_score(features),damage_scores(features))
+    args = (*inputs, dark, params['floor'], params['margin'])
+    decision = decide_views(*args, background_score(features), damage_scores(features))
+    return decision or recover_uncertain(*args, damage_scores(features, 'incident'))
