@@ -3,12 +3,12 @@ from calibrate import decide
 import specialist,regional
 from vision import *
 
-def load():
+def load(local=False):
  cfg=json.loads((root/'trial.json').read_text())
  if cfg['approved'] is not False or cfg['policy']!='confirm_uncertain_top_only':
   raise ValueError('unexpected policy')
  models={}
- for name in ('clip','mobile'):
+ for name in (('clip',) if local else ('clip','mobile')):
   c=cfg[name]
   if c['checkpoint']!=weights[name] or digest(root/(name+'_text.npy'))!=c['text_sha']:
    raise ValueError('trial manifest mismatch')
@@ -27,13 +27,14 @@ def load():
  if digest(path)!=cfg['probes']['context']:raise ValueError('fixture checksum')
  cfg['fixture']=np.load(path,allow_pickle=False)
  for key in ('contrast','contrast_mobile','housing_clip','housing_mobile','flow_clip','flow_mobile','outdoor_clip','outdoor_mobile','context24_clip','context24_mobile','detail_clip','detail_mobile'):
+  if local and key.endswith('_mobile'):continue
   path=root/(key+'.npy')
   if digest(path)!=cfg['probes'][key]:raise ValueError('specialist checksum')
   cfg[key]=np.load(path,allow_pickle=False)
- cfg['paired']={'clip':cfg['contrast'],'mobile':cfg['contrast_mobile']}
+ if not local:cfg['paired']={'clip':cfg['contrast'],'mobile':cfg['contrast_mobile']}
  if (root/'mvp5/bundle.json').exists():
   from mvp_advisor import Advisor
-  cfg['advisor']=Advisor()
+  cfg['advisor']=Advisor(local=local)
  return cfg,models
 
 def fixture_check(im,model,vectors,trace):
@@ -61,6 +62,12 @@ def predict(raw,cfg,models,trace=None,shadow=None):
  gray=np.asarray(im.convert('L').resize((256,256)),dtype=float)
  lap=4*gray[1:-1,1:-1]-gray[2:,1:-1]-gray[:-2,1:-1]-gray[1:-1,2:]-gray[1:-1,:-2]
  if lap.std()<2:return dict(result,error_code='image_quality')
+ if 'mobile' not in models:
+  from local_advisor import suggest
+  result['model_id']='clip-b32-mobilenet-local'
+  result['suggested_category']=suggest(im,models['clip'],cfg)
+  if not result['suggested_category']:result['error_code']='uncertain'
+  return result
  if shadow is not None:result["shadow"]=shadow(im)
  features={}
  def run(name):
@@ -135,7 +142,7 @@ def predict(raw,cfg,models,trace=None,shadow=None):
  return advisor.combine(im,features,first,second,response,trace)
 
 if __name__=='__main__':
- cfg,models=load()
+ cfg,models=load(local=os.getenv('CIVIC_LOCAL_MODE','run')!='research')
  shadow=None
  if 'advisor' not in cfg and (root/'supervised_lock.json').is_file():
   try:

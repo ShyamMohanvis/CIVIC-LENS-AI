@@ -1,3 +1,4 @@
+import sys
 import json,hashlib,io,urllib.request,time
 from pathlib import Path
 from PIL import Image,ImageOps
@@ -5,7 +6,8 @@ from PIL import Image,ImageOps
 root=Path(__file__).resolve().parents[1]
 dest=root/'.local'/'unseen'
 dest.mkdir(parents=True,exist_ok=True)
-rows=json.loads((root/'tests/photo-screen.json').read_text(encoding='utf8'))
+manifest='fresh-screen.json' if '--fresh' in sys.argv else 'photo-screen.json'
+rows=json.loads((root/'tests'/manifest).read_text(encoding='utf8'))
 for row in rows:
     file=dest/row['file']
     if file.exists():

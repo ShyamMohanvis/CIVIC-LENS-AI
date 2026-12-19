@@ -134,6 +134,7 @@ app.get('/health', (req, res) => {
   res.json({
     status: mongoose.connection.readyState === 1 ? 'healthy' : 'unavailable',
     visionTrial: require('./services/visionTrial').status(),
+    visionMode: require('./services/visionTrial').trial ? (process.env.CIVIC_LOCAL_MODE==='research'?'research':'run') : 'manual',
     version: 'Gen-6.0',
     security: 'Hardened (Phase B)',
     features: [

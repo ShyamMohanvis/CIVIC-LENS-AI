@@ -1,0 +1,527 @@
+[
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Bache_ENP1.jpg/960px-Bache_ENP1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b1/Bache_ENP1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "205.jpg",
+    "expected": "pothole",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Bache_ENP1.jpg",
+    "author": "AnonymousUnknown author",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "title": "Bache ENP1.jpg",
+    "sha256": "a5233ee7ecb60bfa5d49ad3c4ac61d160da82319da9631079a5698790cada3b2",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Bache_Noviembre.jpg/960px-Bache_Noviembre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/d/de/Bache_Noviembre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "213.jpg",
+    "expected": "pothole",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Bache_Noviembre.jpg",
+    "author": "Msofiaa",
+    "license": "https://creativecommons.org/licenses/by/4.0",
+    "title": "Bache Noviembre.jpg",
+    "sha256": "2196b67745f8d1dbd06b5f1344ebd89682c4fd5a63f0cdabac7bb85dd138efa4",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Nasienna_nitka_z_ka%C5%82u%C5%BCami.jpg/960px-Nasienna_nitka_z_ka%C5%82u%C5%BCami.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/3/30/Nasienna_nitka_z_ka%C5%82u%C5%BCami.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "291.jpg",
+    "expected": "pothole",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Nasienna_nitka_z_ka%C5%82u%C5%BCami.jpg",
+    "author": "Panek",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Nasienna nitka z kałużami.jpg",
+    "sha256": "624a862d7174ca5aaadf56641ebb78b5b1a8e82962a9aab08c573986f2c6747f",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Poland_-_potholes_%28Malopolska%29_01a.JPG/960px-Poland_-_potholes_%28Malopolska%29_01a.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/0/00/Poland_-_potholes_%28Malopolska%29_01a.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "293.jpg",
+    "expected": "pothole",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Poland_-_potholes_(Malopolska)_01a.JPG",
+    "author": "myself (User:Piotrus)",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Poland - potholes (Malopolska) 01a.JPG",
+    "sha256": "257fa89038a5c4bee93eb10a95240463a944463d0e518a97248a601b68061ded",
+    "distance": 14
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Water-filled_potholes%2C_Miss_Grace%27s_Lane%2C_Tidenham_Chase%2C_Gloucestershire_-_geograph.org.uk_-_7707442.jpg/960px-Water-filled_potholes%2C_Miss_Grace%27s_Lane%2C_Tidenham_Chase%2C_Gloucestershire_-_geograph.org.uk_-_7707442.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/1/15/Water-filled_potholes%2C_Miss_Grace%27s_Lane%2C_Tidenham_Chase%2C_Gloucestershire_-_geograph.org.uk_-_7707442.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "294.jpg",
+    "expected": "pothole",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Water-filled_potholes,_Miss_Grace%27s_Lane,_Tidenham_Chase,_Gloucestershire_-_geograph.org.uk_-_7707442.jpg",
+    "author": "Jaggery ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Water-filled potholes, Miss Grace's Lane, Tidenham Chase, Gloucestershire - geograph.org.uk - 7707442.jpg",
+    "sha256": "05aa0b50b9a59a7ab80bdbe829fe90405daf10dc681afdf9abeab3b35811819e",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Rubbish_and_fly-tipping_Tottenham_High_Road_Haringey_London_England_2.jpg/960px-Rubbish_and_fly-tipping_Tottenham_High_Road_Haringey_London_England_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/f/fc/Rubbish_and_fly-tipping_Tottenham_High_Road_Haringey_London_England_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "148.jpg",
+    "expected": "garbage",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Rubbish_and_fly-tipping_Tottenham_High_Road_Haringey_London_England_2.jpg",
+    "author": "Acabashi",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Rubbish and fly-tipping Tottenham High Road Haringey London England 2.jpg",
+    "sha256": "9465c3f336b2c679357fb3fbab3cbeb180aaafa7d3b0f5ae99918639b36036a3",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Fly-tipping._Corner_of_West_Green_Road_%26_Lawrence_Road.jpg/960px-Fly-tipping._Corner_of_West_Green_Road_%26_Lawrence_Road.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/3/3a/Fly-tipping._Corner_of_West_Green_Road_%26_Lawrence_Road.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "152.jpg",
+    "expected": "garbage",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Fly-tipping._Corner_of_West_Green_Road_%26_Lawrence_Road.jpg",
+    "author": "Alan Stanton",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Fly-tipping. Corner of West Green Road & Lawrence Road.jpg",
+    "sha256": "e960c7a7b08ffb34830ae67aa4aa8c87423e717da2be848f349b53b3051fe924",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Fly-tipping%2C_North_London_-_geograph.org.uk_-_3303091.jpg/960px-Fly-tipping%2C_North_London_-_geograph.org.uk_-_3303091.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b4/Fly-tipping%2C_North_London_-_geograph.org.uk_-_3303091.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "154.jpg",
+    "expected": "garbage",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Fly-tipping,_North_London_-_geograph.org.uk_-_3303091.jpg",
+    "author": "Jim Osley ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Fly-tipping, North London - geograph.org.uk - 3303091.jpg",
+    "sha256": "ad54df3dc1aba4da8115e24990b76fd4738c68f5f56de70aea1e5ae14a38677d",
+    "distance": 11
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/0/0c/No_Fly_Tipping_at_the_Elephant_and_Castle_-_geograph.org.uk_-_1289337.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/0/0c/No_Fly_Tipping_at_the_Elephant_and_Castle_-_geograph.org.uk_-_1289337.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "155.jpg",
+    "expected": "garbage",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:No_Fly_Tipping_at_the_Elephant_and_Castle_-_geograph.org.uk_-_1289337.jpg",
+    "author": "Arsons Den",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "No Fly Tipping at the Elephant and Castle - geograph.org.uk - 1289337.jpg",
+    "sha256": "b7fe436fcb4ce69df6a4bc0490d4b55f172bda8901f3a4587c5f1d2121cd63bc",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/a/a8/Broken_lamppost_-_streetlight_collision_on_A899_Livingston_Road_-_geograph.org.uk_-_990599.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a8/Broken_lamppost_-_streetlight_collision_on_A899_Livingston_Road_-_geograph.org.uk_-_990599.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "164.jpg",
+    "expected": "electricity",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Broken_lamppost_-_streetlight_collision_on_A899_Livingston_Road_-_geograph.org.uk_-_990599.jpg",
+    "author": "Simon Johnston",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Broken lamppost - streetlight collision on A899 Livingston Road - geograph.org.uk - 990599.jpg",
+    "sha256": "ee4a39d6917d32ea063687b1c9079f9fdc29d6da7ee901decff7ee8240256efc",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Broken_lamp_post%2C_Verhorechye.jpg/960px-Broken_lamp_post%2C_Verhorechye.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/e/ee/Broken_lamp_post%2C_Verhorechye.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "273.jpg",
+    "expected": "electricity",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Broken_lamp_post,_Verhorechye.jpg",
+    "author": "Дмитрий Cкляренко",
+    "license": "https://creativecommons.org/licenses/by/3.0",
+    "title": "Broken lamp post, Verhorechye.jpg",
+    "sha256": "86a7435bb1f4b3c7a8a6f1ac810a24aa04d269aa75880b759993160971561982",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Post_Cyclone_Amphan_situation_of_Shyambazar_in_Kolkata_49.jpg/960px-Post_Cyclone_Amphan_situation_of_Shyambazar_in_Kolkata_49.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/7/7f/Post_Cyclone_Amphan_situation_of_Shyambazar_in_Kolkata_49.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "330.jpg",
+    "expected": "electricity",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Post_Cyclone_Amphan_situation_of_Shyambazar_in_Kolkata_49.jpg",
+    "author": "Indrajit Das",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Post Cyclone Amphan situation of Shyambazar in Kolkata 49.jpg",
+    "sha256": "b6c5cd3221eeb46b11eb5526bdf891ee52fa308a621846e4f700cdd988781787",
+    "distance": 14
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/d/dd/Burst_water_main_-_Collier_Street_-_geograph.org.uk_-_1696834.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/d/dd/Burst_water_main_-_Collier_Street_-_geograph.org.uk_-_1696834.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "144.jpg",
+    "expected": "water",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Burst_water_main_-_Collier_Street_-_geograph.org.uk_-_1696834.jpg",
+    "author": "Stephen McKay ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Burst water main - Collier Street - geograph.org.uk - 1696834.jpg",
+    "sha256": "f6a80b1f7f10c9fb53ab516a9e3beed5b79029047ed73f645b16e9017db57bfc",
+    "distance": 13
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Fire_Hydrant_with_Defective_Temporary_Meter.jpg/960px-Fire_Hydrant_with_Defective_Temporary_Meter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/3/37/Fire_Hydrant_with_Defective_Temporary_Meter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "240.jpg",
+    "expected": "water",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Fire_Hydrant_with_Defective_Temporary_Meter.jpg",
+    "author": "Mark Cross",
+    "license": "https://creativecommons.org/licenses/by/4.0",
+    "title": "Fire Hydrant with Defective Temporary Meter.jpg",
+    "sha256": "c18a84bf960f53af00962811006f0cef474f36eed24aff75242f296802a1b2ba",
+    "distance": 19
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/f/fb/Leaking_hydrant_on_Washer_Lane_-_geograph.org.uk_-_2054711.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/f/fb/Leaking_hydrant_on_Washer_Lane_-_geograph.org.uk_-_2054711.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "332.jpg",
+    "expected": "water",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Leaking_hydrant_on_Washer_Lane_-_geograph.org.uk_-_2054711.jpg",
+    "author": "Stephen Craven ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Leaking hydrant on Washer Lane - geograph.org.uk - 2054711.jpg",
+    "sha256": "45a452495158a9ba7091f440c155d8c48cbaa41559abb65d010572ba2609eb7a",
+    "distance": 15
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Kabelschacht_in_Bau%2C_Kanaldeckel_offen.jpg/960px-Kabelschacht_in_Bau%2C_Kanaldeckel_offen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/4/48/Kabelschacht_in_Bau%2C_Kanaldeckel_offen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "222.jpg",
+    "expected": "open_manhole",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Kabelschacht_in_Bau,_Kanaldeckel_offen.jpg",
+    "author": "Leo Miregalitheo",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Kabelschacht in Bau, Kanaldeckel offen.jpg",
+    "sha256": "a4e32f51cb202eca0a019404c6538ba3f42e588a797ac29eb4a95b58970b9115",
+    "distance": 15
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/20150209%EC%86%8C%EB%B0%A9%EC%9A%A9%EC%88%98%EC%8B%9C%EC%84%A4102.jpg/960px-20150209%EC%86%8C%EB%B0%A9%EC%9A%A9%EC%88%98%EC%8B%9C%EC%84%A4102.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/8/81/20150209%EC%86%8C%EB%B0%A9%EC%9A%A9%EC%88%98%EC%8B%9C%EC%84%A4102.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "227.jpg",
+    "expected": "open_manhole",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:20150209%EC%86%8C%EB%B0%A9%EC%9A%A9%EC%88%98%EC%8B%9C%EC%84%A4102.jpg",
+    "author": "최광모",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "20150209소방용수시설102.jpg",
+    "sha256": "67e02f118af0a8fc0947a53231e96d420d3839b9951a31c855f75717553a2eb7",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Fina_Services._Carretera_de_Sta._Comba_%285337085199%29.jpg/960px-Fina_Services._Carretera_de_Sta._Comba_%285337085199%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/4/4e/Fina_Services._Carretera_de_Sta._Comba_%285337085199%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "232.jpg",
+    "expected": "open_manhole",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Fina_Services._Carretera_de_Sta._Comba_(5337085199).jpg",
+    "author": "Iñaki Quenerapú from Santiago de Compostela, Spain",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Fina Services. Carretera de Sta. Comba (5337085199).jpg",
+    "sha256": "ee12813226a8f13e6b7c148ea8b49574c22bdd733cee8723456305993106f743",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Hard-manhole-open-01ASD.jpg/960px-Hard-manhole-open-01ASD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b2/Hard-manhole-open-01ASD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "233.jpg",
+    "expected": "open_manhole",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Hard-manhole-open-01ASD.jpg",
+    "author": "Asurnipal",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Hard-manhole-open-01ASD.jpg",
+    "sha256": "9c753c84a18481cbfea779c0641f71074c4c2a0d12d73d013075a7f2ac056148",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/J%C5%ABrmala%2C_Latvia_-_panoramio_%28179%29.jpg/960px-J%C5%ABrmala%2C_Latvia_-_panoramio_%28179%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/4/45/J%C5%ABrmala%2C_Latvia_-_panoramio_%28179%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "234.jpg",
+    "expected": "open_manhole",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:J%C5%ABrmala,_Latvia_-_panoramio_(179).jpg",
+    "author": "Martins Smits",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Jūrmala, Latvia - panoramio (179).jpg",
+    "sha256": "8bfe16d085dd7dea211cbf931f54650eb8cfe2ecaf6dcc4ac2820e906196bb1e",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Wave_damaged_steps_at_Seaton_Point_-_geograph.org.uk_-_7698193.jpg/960px-Wave_damaged_steps_at_Seaton_Point_-_geograph.org.uk_-_7698193.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/4/4d/Wave_damaged_steps_at_Seaton_Point_-_geograph.org.uk_-_7698193.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "157.jpg",
+    "expected": "infrastructure",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Wave_damaged_steps_at_Seaton_Point_-_geograph.org.uk_-_7698193.jpg",
+    "author": "Russel Wills ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Wave damaged steps at Seaton Point - geograph.org.uk - 7698193.jpg",
+    "sha256": "781d3228950ea91e00be470aa970e6a6fa43097a9ab5374f3b6d0bc0643d7f4d",
+    "distance": 19
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/9/99/There_once_used_to_be_steps_here_-_geograph.org.uk_-_995201.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/9/99/There_once_used_to_be_steps_here_-_geograph.org.uk_-_995201.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "163.jpg",
+    "expected": "infrastructure",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:There_once_used_to_be_steps_here_-_geograph.org.uk_-_995201.jpg",
+    "author": "Evelyn Simak",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "There once used to be steps here - geograph.org.uk - 995201.jpg",
+    "sha256": "1aea1a2fc27c4203f546e74a3b9c6e3de8cdc9628251e41a0ca7d076cc9533f7",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/046_%C3%8Ele-Tudy.jpg/960px-046_%C3%8Ele-Tudy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/2/24/046_%C3%8Ele-Tudy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "260.jpg",
+    "expected": "infrastructure",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:046_%C3%8Ele-Tudy.jpg",
+    "author": "Moreau.henri",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "046 Île-Tudy.jpg",
+    "sha256": "7c94e6779093db113be05cb2d1acfc5365c244720269423af0a97d166e75dd28",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Underground_%28174099203%29.jpg/960px-Underground_%28174099203%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b9/Underground_%28174099203%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "263.jpg",
+    "expected": "infrastructure",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Underground_(174099203).jpg",
+    "author": "Vladimer Shioshvili",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Underground (174099203).jpg",
+    "sha256": "600426e087acc5d323d679fdf8ba8232134767ca3aa7189afd81d66d40f6d6c6",
+    "distance": 14
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Manhole_cover_in_the_Fengyang_County.jpg/960px-Manhole_cover_in_the_Fengyang_County.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/9/92/Manhole_cover_in_the_Fengyang_County.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "173.jpg",
+    "expected": "background",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Manhole_cover_in_the_Fengyang_County.jpg",
+    "author": "Yumeto",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Manhole cover in the Fengyang County.jpg",
+    "sha256": "580090d0c83d5a0f069c35a7eb271afb5d6462536343675babe940cf466bf30e",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Manhole_cover_in_Marklohe.jpg/960px-Manhole_cover_in_Marklohe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/5/57/Manhole_cover_in_Marklohe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "178.jpg",
+    "expected": "background",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Manhole_cover_in_Marklohe.jpg",
+    "author": "Anastasiya Lvova",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Manhole cover in Marklohe.jpg",
+    "sha256": "131179dec75217f8e21b01c0ac4ae0425f92c92b889eea3f20af6ce13c91b40f",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Soptunna_med_pantfack%2C_G%C3%B6teborg%2C_juli_2026.jpg/960px-Soptunna_med_pantfack%2C_G%C3%B6teborg%2C_juli_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/0/04/Soptunna_med_pantfack%2C_G%C3%B6teborg%2C_juli_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "188.jpg",
+    "expected": "background",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Soptunna_med_pantfack,_G%C3%B6teborg,_juli_2026.jpg",
+    "author": "Christoffre",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "title": "Soptunna med pantfack, Göteborg, juli 2026.jpg",
+    "sha256": "7d60def1f3e21eb52fddc52e959108c7126d9975aee732e10481d6ff3a70f446",
+    "distance": 14
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Bottrop_-_Kardinal-Hengsbach-Stra%C3%9Fe_-_Prosper_Haniel_-_Prosper_III_-_Schacht6_02_ies.jpg/960px-Bottrop_-_Kardinal-Hengsbach-Stra%C3%9Fe_-_Prosper_Haniel_-_Prosper_III_-_Schacht6_02_ies.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/d/df/Bottrop_-_Kardinal-Hengsbach-Stra%C3%9Fe_-_Prosper_Haniel_-_Prosper_III_-_Schacht6_02_ies.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "226.jpg",
+    "expected": "background",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Bottrop_-_Kardinal-Hengsbach-Stra%C3%9Fe_-_Prosper_Haniel_-_Prosper_III_-_Schacht6_02_ies.jpg",
+    "author": "Frank Vincentz",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Bottrop - Kardinal-Hengsbach-Straße - Prosper Haniel - Prosper III - Schacht6 02 ies.jpg",
+    "sha256": "87591fc39878ddcef1dec5e0e54191610f15fe35eb67cf3536e689f62b230ded",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/The_water_leak_at_Camberwell_Place_is_fixed_2022-10-10_2.jpg/960px-The_water_leak_at_Camberwell_Place_is_fixed_2022-10-10_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/e/ea/The_water_leak_at_Camberwell_Place_is_fixed_2022-10-10_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "247.jpg",
+    "expected": "background",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:The_water_leak_at_Camberwell_Place_is_fixed_2022-10-10_2.jpg",
+    "author": "Thomas Booker (CoderThomasB)",
+    "license": "https://creativecommons.org/licenses/by/4.0",
+    "title": "The water leak at Camberwell Place is fixed 2022-10-10 2.jpg",
+    "sha256": "7f9d624a90985dbb8d32777433766d1d0bd6f8d815a9b06b723fd9d7844486a2",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/KY_1796_western_terminus.jpg/960px-KY_1796_western_terminus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/a/ab/KY_1796_western_terminus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "266.jpg",
+    "expected": "background",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:KY_1796_western_terminus.jpg",
+    "author": "SamuelNelsonGISP",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "title": "KY 1796 western terminus.jpg",
+    "sha256": "7d265d260de82b1b52a5fa43544dcfcfb56c8c25e3ba3f5cb2726fee2cc66dc3",
+    "distance": 13
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/SC_460_western_terminus.jpg/960px-SC_460_western_terminus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f2/SC_460_western_terminus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "270.jpg",
+    "expected": "background",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:SC_460_western_terminus.jpg",
+    "author": "NoobThreePointOh",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "SC 460 western terminus.jpg",
+    "sha256": "f381e919ebfc4a628eb3c2c52503344c58e0ebef5ed3b078045c4934722e1b34",
+    "distance": 15
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Fire-fighting-facility_node-3796771833.jpg/960px-Fire-fighting-facility_node-3796771833.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/4/4d/Fire-fighting-facility_node-3796771833.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "303.jpg",
+    "expected": "background",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Fire-fighting-facility_node-3796771833.jpg",
+    "author": "zbyszekrzepka",
+    "license": "https://creativecommons.org/licenses/by/2.0",
+    "title": "Fire-fighting-facility node-3796771833.jpg",
+    "sha256": "6950260f419012e733e0a0f92fb9b42a8fad629bb0d6b61061fcc22ad6512a2a",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/European_standard_fire_hydrant_labeled_EN-14384_and_EN-1074-6.jpg/960px-European_standard_fire_hydrant_labeled_EN-14384_and_EN-1074-6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d7/European_standard_fire_hydrant_labeled_EN-14384_and_EN-1074-6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "314.jpg",
+    "expected": "background",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:European_standard_fire_hydrant_labeled_EN-14384_and_EN-1074-6.jpg",
+    "author": "Oleg Yunakov",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "European standard fire hydrant labeled EN-14384 and EN-1074-6.jpg",
+    "sha256": "0594b5f10b802024876df02c56d04d2c178388bd49b2f43c49c192b645f74950",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/M%C3%BCnster%2C_Liudgerhaus_und_Di%C3%B6zesanbibliothek_--_2014_--_6790.jpg/960px-M%C3%BCnster%2C_Liudgerhaus_und_Di%C3%B6zesanbibliothek_--_2014_--_6790.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/1/1d/M%C3%BCnster%2C_Liudgerhaus_und_Di%C3%B6zesanbibliothek_--_2014_--_6790.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "319.jpg",
+    "expected": "background",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_Liudgerhaus_und_Di%C3%B6zesanbibliothek_--_2014_--_6790.jpg",
+    "author": "Dietmar Rabich",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Münster, Liudgerhaus und Diözesanbibliothek -- 2014 -- 6790.jpg",
+    "sha256": "f5ac38f98ecbdcd7e427843b6d22fe1d80d1090898e3786ba8a37cdc332febb2",
+    "distance": 15
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Surveillance_camera_in_public_roads.jpg/960px-Surveillance_camera_in_public_roads.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f2/Surveillance_camera_in_public_roads.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "324.jpg",
+    "expected": "background",
+    "split": "fresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Surveillance_camera_in_public_roads.jpg",
+    "author": "Babacar Dioum",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Surveillance camera in public roads.jpg",
+    "sha256": "acec79eade48ffb85bdd0402597cbbc6ba526145361765ac6157025214ec8209",
+    "distance": 16
+  }
+]

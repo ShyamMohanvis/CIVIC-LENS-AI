@@ -13,8 +13,11 @@ function Save-DemoProcess($name,$process) {
 function Read-TrialStatus {
     try { (Invoke-RestMethod -Uri 'http://127.0.0.1:5074/health' -TimeoutSec 2).visionTrial } catch { 'offline' }
 }
-$expected=if ($env:CIVIC_LOCAL_MODE -eq 'run') {'disabled'} else {'ready'}
+$expected=if ($env:CIVIC_LOCAL_MODE -eq 'manual') {'disabled'} else {'ready'}
 $backend=Read-TrialStatus
+if ($backend -ne 'offline' -and (Invoke-RestMethod http://127.0.0.1:5074/health).visionMode -ne $env:CIVIC_LOCAL_MODE) {
+    throw 'Another mode is active. Run .\civic.ps1 stop before switching modes.'
+}
 if ($backend -ne 'offline' -and $backend -ne $expected -and $backend -ne 'warming') {throw 'A different mode is running. Stop the previous demo first.'}
 if ($backend -eq 'offline') {
     if (Get-NetTCPConnection -LocalPort 5074 -State Listen -ErrorAction SilentlyContinue) {throw 'Port 5074 is occupied.'}
@@ -23,10 +26,14 @@ if ($backend -eq 'offline') {
 }
 for($i=0;$i -lt 100;$i++){
     if($worker -and $worker.HasExited){ throw 'Trial failed to start. Check start.err and MongoDB.' }
-    if((Read-TrialStatus) -eq $expected){break}
+    $state=Read-TrialStatus
+    if($state -eq $expected -or ($state -eq 'unavailable' -and $env:CIVIC_LOCAL_MODE -eq 'run')){break}
     Start-Sleep -Seconds 1
 }
-if((Read-TrialStatus) -ne $expected){throw 'Trial worker unavailable. Check model checksums and logs.'}
+if((Read-TrialStatus) -ne $expected){
+    if ($env:CIVIC_LOCAL_MODE -ne 'run' -or (Read-TrialStatus) -eq 'offline') {throw 'Trial worker unavailable. Check logs.'}
+    Write-Warning 'AI unavailable. Manual category selection is available.'
+}
 if (!(Get-NetTCPConnection -LocalPort 5174 -State Listen -ErrorAction SilentlyContinue)){
     Push-Location $repo
     try {

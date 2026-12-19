@@ -4,7 +4,7 @@ Report a civic problem, confirm its category and location, then track the repair
 
 ## Start locally
 
-Install [Git](https://git-scm.com/downloads/win), [Node.js 22.12+](https://nodejs.org/en/download) with npm and [MongoDB Community](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-windows/) as a running Windows service. Use PowerShell on D: with at least 11 GB free. No API keys or .env file are needed for the demo.
+Install [Git](https://git-scm.com/downloads/win), [Node.js 22.12+](https://nodejs.org/en/download) with npm and [MongoDB Community](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-windows/) as a running Windows service. Use PowerShell on D: with 19 GB free for initial AI setup or 11 GB for manual mode. Install Python 3.12 and the Windows Python launcher for automatic suggestions. No API keys or .env file are needed for the demo.
 
 ~~~powershell
 Set-Location D:\
@@ -13,9 +13,11 @@ Set-Location CIVIC-LENS-AI
 .\civic.ps1 run
 ~~~
 
-Open [Civic Lens](http://localhost:5174/demo.html). Register with demo details, upload a photo from [demo-photos](vision_trial/hack/demo-photos), choose the category, allow GPS and submit. Track CL-AF4DB0B0 for an example. The six sample records are inserted once in civic_clip_trial. The API runs at http://127.0.0.1:5074/health. Sessions expire on server restart.
+Open [Civic Lens](http://localhost:5174/demo.html). Register with demo details, upload a photo from [demo-photos](vision_trial/hack/demo-photos), confirm or change the suggested category, allow GPS and submit. Track CL-AF4DB0B0 for an example. The six sample records are inserted once in civic_clip_trial. The API runs at http://127.0.0.1:5074/health. Sessions expire on server restart.
 
-The default mode uses manual category selection. For staff accounts run the following in a private terminal, keeping the password and authenticator key private. Other roles include MUNICIPAL_ADMIN and STATE_ADMIN.
+Running `.\civic.ps1` or `.\civic.ps1 run` starts local AI by default. The first run downloads OpenAI CLIP ViT-B/32 and installs the inference dependencies. The advisor combines scene and crop comparisons with the bundled MobileNetV3 checkpoint and CLIP reference features. It uses six complaint categories. Uncertain inputs require manual selection. Setup failures show a warning and start in manual mode. Check `visionMode` and `visionTrial` at the health URL to confirm `run` and `ready`.
+
+For staff accounts run the following in a private terminal, keeping the password and authenticator key private. Other roles include MUNICIPAL_ADMIN and STATE_ADMIN.
 
 ~~~powershell
 node vision_trial/hackEnroll.cjs MUNICIPAL_OPERATOR
@@ -27,7 +29,9 @@ Install [64-bit Python 3.12 with the Windows launcher](https://www.python.org/do
 
 | Command | Result |
 | --- | --- |
-| `.\civic.ps1 research` | Local six-category suggestions with citizen confirmation. Downloads verified CLIP and MobileCLIP resources. |
+| `.\civic.ps1 run` | Default local suggestions with confirmation, correction and fallback. |
+| `.\civic.ps1 manual` | No AI installation or model required. |
+| `.\civic.ps1 research` | Optional research comparison with both encoders. Downloads verified CLIP and MobileCLIP resources. |
 | `.\civic.ps1 train` | Downloads and verifies the [training archive](datasets/README.md) and both backbones. Trains MobileNetV3 and EfficientNet-B0 heads on CUDA. No app or database required. |
 
 Choose research mode instead of run at startup only for permitted noncommercial scientific research under the [Apple terms](classifier_v3/Apple.license). Product development is excluded. See also the [OpenAI license](classifier_v3/OpenAI.license). Run `.\civic.ps1 stop` before switching modes. This stops the two servers launched by this checkout and leaves MongoDB running. If PowerShell script execution is restricted, use a process-scoped invocation such as `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\civic.ps1 run` for the locally cloned script.
@@ -42,8 +46,10 @@ After starting a mode, run the matching browser test from the repository root. T
 npm.cmd --prefix tests ci --no-audit --no-fund --cache .local/npm
 node tests/smoke.cjs run
 .\civic.ps1 stop
-.\civic.ps1 research
-node tests/smoke.cjs research
+.\civic.ps1 manual
+node tests/smoke.cjs manual
+.\civic.ps1 stop
+.\civic.ps1 run
 ~~~
 
 Run `node tests/workflow.cjs` after installing the server dependencies to check citizen authentication, complaint submission and retries, tracking, duplicate hints, staff MFA and assignment races. It starts a separate loopback API on 5097 using a randomly named test database, then drops only that database. Keep this port free. A demo pass is a regression check on known examples, not a measurement of generalization.
@@ -66,15 +72,34 @@ In the citizen SOS panel keep the receipt open. In the admin emergency dashboard
 - [Original hackathon snapshot](https://github.com/ShyamMohanvis/CIVIC-LENS-AI/tree/hackathon-mvp-2436) preserves the older experiments, QA scripts and historical results.
 ## Real-photo classification check
 
-Use the research mode and Chrome setup above. The screen is separate from the six demo examples and from the training script. It sends identically named uploads through the browser, checks that the displayed text agrees with the actual API response, and writes per-photo results to `.local/unseen/observed.json`. A wrong suggestion or a missed positive makes the command exit nonzero.
+Use default mode and the Chrome setup above. The screen is separate from the six demo examples and from the training script. It sends identically named uploads through the browser, checks that the displayed text agrees with the actual API response, and writes per-photo results to `.local/unseen/observed.json`. A wrong suggestion or a missed positive makes the command exit nonzero.
 
 ~~~powershell
 .\.local\venv\Scripts\python.exe tests\fetch_screen.py
 node tests/photo-screen.cjs
+.\.local\venv\Scripts\python.exe tests\fetch_screen.py --fresh
+node tests/photo-screen.cjs --fresh
 ~~~
 
 [Photo manifest](tests/photo-screen.json) lists author credits, source pages, license terms and exact hashes. The downloader uses Pillow 11.3.0 to normalize orientation, fit within 960 pixels and re-encode JPEGs at quality 92. Source hosts may change files or throttle requests. The images stay local. Preserve attribution, indicate modifications and follow each source license, including share-alike terms where applicable.
 
 The labels reflect visual review and publisher descriptions. They concern visible conditions only. For example, an open shaft at a construction site does not establish a reportable incident. A manual response counts as a miss for a positive and a correct rejection for a negative. The distance field is the minimum 64-bit difference-hash Hamming distance against the local comparison pool and preceding samples. The pool included the training exports, demo images and historical regression inputs. This check cannot prove that events are distinct or that pretrained encoders never saw a photo.
 
-The 20 development cases informed the changes. The separate 17-photo screen was scored after freezing them. It is a small, internally labelled holdout, now a regression set. It should not be reused to certify future models. In the first run development improved from 15/20 to 17/20 and the holdout stayed at 13/17. Three holdout complaints received no suggestion and one hanging waste bin was mistaken for a damaged streetlight. Keep citizen confirmation enabled.
+The original research evaluation used 20 development cases. The separate 17-photo screen was scored after freezing them. It is a small, internally labelled holdout, now a regression set. It should not be reused to certify future models. In the first run development improved from 15/20 to 17/20 and the holdout stayed at 13/17. Three holdout complaints received no suggestion and one hanging waste bin was mistaken for a damaged streetlight. Keep citizen confirmation enabled.
+
+### Default-mode evaluation
+
+The [35-photo screen](tests/fresh-screen.json) was selected from new Wikimedia Commons downloads before inference. Labels are based on visual review and source captions. Photos were filtered against local source lists and difference hashes. The set includes small defects, distant objects and ambiguous views. For example, the leaking hydrant caption identifies the cause, while the road surface is the main visible clue. Event independence and external annotation are unverified.
+
+| Expected class | Correct in run mode | Correct in research mode |
+| --- | ---: | ---: |
+| Pothole | 2/5 | 3/5 |
+| Garbage | 4/4 | 3/4 |
+| Streetlight issue | 0/3 | 1/3 |
+| Water leakage | 2/3 | 1/3 |
+| Open manhole | 5/5 | 5/5 |
+| Damaged infrastructure | 2/4 | 2/4 |
+| Background | 10/11 | 10/11 |
+| Total | 25/35 | 25/35 |
+
+[Per-photo results](tests/fresh-results.csv) show nine abstentions on complaint photos and one false suggestion per mode. Default mode missed all three damaged streetlights. A bin was misclassified as an open manhole. Both modes fell below the 90% accuracy goal. Use these examples as regression data going forward. The `--fresh` option identifies this fixed set and writes `.local/unseen/fresh-results.json`. It does not fetch a different sample each run.

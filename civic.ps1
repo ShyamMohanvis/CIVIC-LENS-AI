@@ -1,4 +1,4 @@
-param([ValidateSet('run','research','train','stop')][string]$Mode='run')
+param([ValidateSet('run','manual','research','train','stop')][string]$Mode='run')
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 if ($Mode -eq 'stop') {
@@ -28,7 +28,8 @@ function Invoke-CheckedCommand($Program, [string[]]$Options) {
     & $Program @Options
     if ($LASTEXITCODE) {throw "$Program failed with code $LASTEXITCODE"}
 }
-if ($Mode -ne 'run') {
+try {
+if ($Mode -ne 'manual') {
     $python=$env:CIVIC_PYTHON
     if (!$python) {
         $python="$localDir/venv/Scripts/python.exe"
@@ -51,6 +52,11 @@ if ($Mode -ne 'run') {
         Invoke-CheckedCommand $python @('vision_trial/mvp_train.py')
         return
     }
+}
+} catch {
+    if ($Mode -ne 'run') {throw}
+    Write-Warning "Automatic suggestions unavailable. Continuing with manual selection. $($_.Exception.Message)"
+    $Mode='manual'
 }
 foreach ($folder in 'server','client') {
     $lock=(Get-FileHash "$folder/package-lock.json").Hash

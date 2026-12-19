@@ -21,7 +21,7 @@ function start(){
     const env={};
     for(const k of ['SystemRoot','PATH','WINDIR','PATHEXT','USERPROFILE','LOCALAPPDATA','CUDA_PATH']) if(process.env[k]) env[k]=process.env[k];
     const child=spawn(python,['-B','-u','worker.py'],{cwd:folder,windowsHide:true,stdio:['pipe','pipe','inherit'],
-        env:{...env,TEMP:folder,TMP:folder,PYTHONUTF8:'1',HF_HUB_OFFLINE:'1',HF_HOME:path.resolve(folder,'../classifier_v3/hf'),
+        env:{...env,CIVIC_LOCAL_MODE:process.env.CIVIC_LOCAL_MODE==='research'?'research':'run',TEMP:folder,TMP:folder,PYTHONUTF8:'1',HF_HUB_OFFLINE:'1',HF_HOME:path.resolve(folder,'../classifier_v3/hf'),
         TORCH_HOME:path.resolve(folder,'../../torch-cache'),CUDA_CACHE_PATH:path.join(folder,'cuda'),
         PYTHONPATH:[path.resolve(folder,'../classifier_v2/runtime'),path.resolve(folder,'../classifier_v3/lib')].join(path.delimiter)}});
     const s=instance={child,ready:false,job:null};

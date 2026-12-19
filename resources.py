@@ -83,6 +83,11 @@ def extract(archive, target):
     temp.rename(target)
 
 
+def local():
+    sha = "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af"
+    fetch(f"https://openaipublic.azureedge.net/clip/models/{sha}/ViT-B-32.pt", root / "classifier_v3/clip.pt", sha, 353976522)
+
+
 def research():
     models = root / "classifier_v3"
     revision = "48faa0fea4b08d74188b3841771aca6ff2c92852"
@@ -93,8 +98,7 @@ def research():
     target = models / "lib/ml-mobileclip-main"
     if not target.exists():
         shutil.copytree(code, target)
-    sha = "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af"
-    fetch(f"https://openaipublic.azureedge.net/clip/models/{sha}/ViT-B-32.pt", models / "clip.pt", sha, 353976522)
+    local()
     fetch("https://huggingface.co/apple/MobileCLIP-S0/resolve/71aa3e13dda93115871afbd017336535ba29886c/mobileclip_s0.pt",
           models / "mobile.pt", "809b408eff74f8058843e86a1f92967097d42ba782450e85b8f4867b7f0ca0b7", 215934653)
 
@@ -119,4 +123,4 @@ if __name__ == "__main__":
         reserve += 750_000_000
     if root.drive.upper() != "D:" or shutil.disk_usage(root).free < reserve:
         sys.exit(f"Use D: with at least {reserve / 1e9:g} GB free for resources")
-    {"research": research, "train": training}[sys.argv[1]]()
+    {"run": local, "research": research, "train": training}[sys.argv[1]]()

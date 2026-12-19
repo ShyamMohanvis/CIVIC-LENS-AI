@@ -1,7 +1,7 @@
 from supervised_model import *
 from mvp_train import C,net,O
 class Advisor:
- def __init__(self):
+ def __init__(self,local=False):
   cfg=json.loads((O/'bundle.json').read_text());p=O/(cfg['pick']+'.pt')
   if sha(p)!=cfg['sha'] or sha(O/'refs.npz')!=cfg['refs']:raise ValueError('model integrity')
   state=torch.load(p,map_location='cpu',weights_only=True)
@@ -9,7 +9,7 @@ class Advisor:
   self.model=net(cfg['pick']);self.model.load_state_dict(state['net']);self.model.eval()
   self.head=nn.Linear(len(state['mean']),5);self.head.load_state_dict(state['head'])
   self.s=state
-  with np.load(O/'refs.npz')as bank:self.bank=dict(bank)
+  with np.load(O/'refs.npz')as bank:self.bank={k:bank[k] for k in bank.files if not local or k.startswith("clip")}
  @torch.inference_mode()
  def combine(self,im,features,first,second,result,trace):
   s=self.s

@@ -3,7 +3,8 @@ const {readFileSync,writeFileSync}=require('node:fs');
 const {createHash}=require('node:crypto');
 const path=require('node:path');
 const assert=require('node:assert/strict');
-const rows=require('./photo-screen.json');
+const fresh=process.argv.includes('--fresh');
+const rows=fresh?require('./fresh-screen.json'):require('./photo-screen.json');
 const folder=path.resolve(__dirname,'../.local/unseen');
 const labels={pothole:'Pothole / Road Damage',garbage:'Garbage / Littering',
   electricity:'Streetlight Issue',water:'Water Leakage',open_manhole:'Open Manhole',
@@ -39,9 +40,9 @@ async function run(){
       const correct=predicted===row.expected;
       results.push({file:row.file,split:row.split,expected:row.expected,predicted,reason:output.error_code||null,correct});
       console.log(row.split,row.file,row.expected,predicted,correct?'PASS':'MISS');
-      writeFileSync(path.join(folder,'observed.json'),JSON.stringify(results,null,2));
+      writeFileSync(path.join(folder,fresh?'fresh-results.json':'observed.json'),JSON.stringify(results,null,2));
     }
-    for(const split of ['development','holdout']){
+    for(const split of new Set(rows.map(row=>row.split))){
       const entries=results.filter(r=>r.split===split);
       const bg=entries.filter(r=>r.expected==='background');
       console.log(split,entries.filter(r=>r.correct).length,'/',entries.length,'false positives',bg.filter(r=>!r.correct).length,'/',bg.length);

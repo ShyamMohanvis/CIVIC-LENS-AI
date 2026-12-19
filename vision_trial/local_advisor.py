@@ -1,0 +1,108 @@
+"""Local CLIP image verification. All returned suggestions require confirmation."""
+import numpy as np
+import torch
+from PIL import ImageOps
+from regional import concepts
+from specialist import paired, lens
+from vision import keys, scores, supplement
+from mvp_advisor import C, transform, letterbox
+
+
+def decide_views(raw, context, detail, cnn, fixture, flow, references, contrast, housing, dark, floor, margin):
+    # Two scene views preserve context. The other views cover overlapping details.
+    scene = raw[:2].mean(axis=0)
+    target = int(scene[:6].argmax())
+    gap = raw[:, target] - np.delete(raw, target, axis=1).max(axis=1)
+    support = int((gap[2:] >= margin).sum())
+    consensus = int((gap >= 0).sum())
+    strong = gap[:2].mean() >= margin
+    visible = scene[target] >= floor
+    if not visible:
+        return None
+    # Contrast groups compare damaged fixtures, pole types, leaks, open
+    # shafts and collapsed structures against their corresponding negatives.
+    differences = contrast[:, ::2] - contrast[:, 1::2]
+    paired_gaps = differences[:2].mean(axis=0)
+    c = context[:2].mean(axis=0)
+    d = detail[:2].mean(axis=0)
+    trained = C[int(cnn.argmax())] if cnn.max() >= .9 else None
+    if target in (0, 4):
+        if c[2] > max(c[3:6]) or (target == 0 and c[6] >= c[3] + margin):
+            return None
+        if target == 4:
+            if d[2] > max(d[3:]) and c[3] > c[6] and (raw[2:].argmax(1)==0).sum() >= 2:
+                return 'pothole'
+            if paired_gaps[3] < 0 or (d[3] > d[4] + margin and c[4] > c[5]):
+                return None
+            if strong or (paired_gaps[3] >= margin and consensus >= 2) or (consensus >= 4 and gap[:2].mean() >= 0 and d[4] >= d[3] - margin) or (
+                (gap[2:] > 0).sum() >= 2 and d[4] > d[2] + margin and c[5] >= c[4] - margin):
+                return keys[target]
+            return None
+        if strong or (c[3] > c[6] and d[2] > max(d[3:]) + margin and (support >= 2 or consensus >= 4) and gap[:2].mean() > 0):
+            return keys[target]
+    elif target == 2:
+        # A working lamp, pole or overhead cables alone are not evidence of damage.
+        # In storm scenes a fallen tree or displaced pavement can look
+        # like a fallen pole. Defer when the scene margin is small and
+        # two or more local views consistently point to another issue.
+        other = np.bincount(raw[2:].argmax(axis=1), minlength=7)[:6]
+        other[target] = 0
+        if not strong and other.max() >= 2 and references[0].argmax() != 1:
+            return None
+        broken = fixture[:, :5].max(1) - fixture[:, 5:10].max(1)
+        fallen = fixture[:, 24:28].max(1) - fixture[:, 28:].max(1)
+        if c[7] > c[8] + margin or paired_gaps[1] < -margin or dark > .5:
+            return None
+        if (housing[:2] >= margin).all() and paired_gaps[0] > 0 and consensus >= 2 and c[8] > c[7]:
+            return keys[target]
+        if c[1] > c[0] + margin and (d[1] > d[0] + margin/2 or (gap[2:] <= 0).any()):
+            return None
+        if fixture[:2,18:24].max() > fixture[:2,:13].max() + margin:
+            return None
+        if consensus >= 5 and paired_gaps[1] >= margin and references[0].argmax() == 1 and c[0] >= floor and d[0] + margin > d[1] and c[0] > c[1] - 2 * margin:
+            return keys[target]
+        if broken[:2].mean() < 0 and c[0] - c[1] < margin and support < 2:
+            return None
+        if (broken[:2].mean() > 0 or c[0] > c[1]) and consensus >= 3:
+            return keys[target]
+        if consensus >= 5 and fallen[:2].mean() >= margin and d[0] >= d[1]:
+            return keys[target]
+    elif target == 1:
+        if strong or (trained == 'garbage' and consensus >= 4) or (support >= 2 and c[9] > c[10]):
+            return keys[target]
+    elif target == 3:
+        outflow = flow[:,:4].max(1) - flow[:,4:].max(1)
+        if paired_gaps[2] < 0 and c[11] < c[12]:
+            return None
+        if (strong or (consensus >= 5 and (gap.max() >= margin or outflow[:2].mean() >= margin))
+                or (paired_gaps[2] >= margin and c[11] > c[12] and references[0].argmax() == 0)):
+            return keys[target]
+    elif target == 5:
+        wall = (differences[2:,4] >= margin) & (context[2:,13] > context[2:,14])
+        if strong or (gap[:2].mean() > 0 and c[13] - c[14] >= margin) or (wall.sum() >= 2 and paired_gaps[4] > 0 and c[13] > c[14]):
+            return keys[target]
+    return None
+
+
+@torch.inference_mode()
+def suggest(image, model, cfg):
+    w,h = image.size
+    padded = ImageOps.pad(image,(336,336),color=image.resize((1,1)).getpixel((0,0)))
+    crops = [image.crop((round(w*x),round(h*y),round(w*(x+.65)),round(h*(y+.65))))
+             for x,y in [(0,0),(.35,0),(0,.35),(.35,.35),(.175,.175)]]
+    features = model.encode([image,padded,*crops])
+    params = cfg['clip']
+    raw = supplement(scores(features,model.text,params['expanded'],params['alpha']),features,cfg['vectors'])
+    ctx,detail = concepts(features,cfg,'clip')
+    advisor = cfg['advisor']
+    state = advisor.s
+    vector = advisor.model(transform(letterbox(image))[None])
+    prob = (advisor.head((vector-state['mean'])/state['sd'])/state['temp']).softmax(1)[0].numpy()
+    bank = np.stack([advisor.bank['clip'+k] for k in ['water','electricity','background']])
+    inputs = (raw-np.asarray(params['offset']),ctx,detail,prob,features@cfg['fixture'].T,
+              features@cfg['flow_clip'].T,features@bank.T,
+              paired(features,cfg['contrast']),np.subtract(*lens(features,cfg['housing_clip'])))
+    if not all(np.isfinite(item).all() for item in inputs):
+        raise ValueError('Invalid image features')
+    dark = np.mean(np.asarray(image.convert('L').resize((128,128)))<16)
+    return decide_views(*inputs,dark,params['floor'],params['margin'])
