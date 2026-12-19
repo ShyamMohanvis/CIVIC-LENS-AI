@@ -257,3 +257,16 @@ On the [22 new screening photos](tests/screen9-results.csv), both f1c8da2 and th
 Four complaints went to manual review. The initial classifier suggested lighting on a night-time road with a leak sign. This decision precedes the new abstention check. The other water scene resembled road damage. The lighting cases show distant poles or a pole obscured by a tree. In some cases a caption supplies more information than the pixels. Keep these misses in the results and obtain independent labels for visible damage and escaping water before any further release decision.
 
 On screen8, now development data, the score increased from 35/43 to 38/43. One lighting case, one leak and one intact-lamp rejection improved. Lighting scored 1/2 and leaks 2/3. The 207 historical predictions were unchanged (156 correct of 169 labelled, 38 unlabelled). The local app continues to require confirmation.
+
+## Offline lighting candidate
+
+The live confirmation model remains unchanged. The [training manifest](tests/lighting10.json) selects 17 of 51 publisher-labelled training images with the broken streetlight class. The [Kaggle mirror](https://www.kaggle.com/datasets/skeditz/streetlight) lists an unknown licence. Its embedded README attributes [Damages detection v3](https://universe.roboflow.com/john-saint-suarnaba/damages-detection-ixvjc-zolih) under CC BY 4.0. Images were resized and JPEG encoded. The manifest excludes known prior examples and records perceptual distances. Visual screening and publisher labels still require independent review. No new water images qualified.
+
+After fetching the previous screens and downloading the mirror ZIP, run these commands from the repository root.
+
+~~~powershell
+.local/venv/Scripts/python.exe vision_trial/train_lighting.py --archive D:/path/to/streetlight.zip
+.local/venv/Scripts/python.exe tests/replay_lighting.py
+~~~
+
+The candidate stays in `.local/street10.npz`. The [310-photo development replay](tests/lighting10-results.csv) improved from 263 to 264 correct. The earlier 207 predictions were unchanged. The [separate diagnostic](tests/lighting10-diagnostic.csv) screened 153 [civic issue reporting images](https://www.kaggle.com/datasets/harirajharsh/civic-issue-reporting) and retained 122 after perceptual filtering. The candidate agreed with 26/91 bad and 23/31 good folder labels. Repeated scenes, stylized imagery, unclear origins and unverified labels prevent treating these as independent real-photo acceptance results. No production promotion.

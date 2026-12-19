@@ -88,6 +88,21 @@ class DamageTests(unittest.TestCase):
         raw[:, 3] = 0
         self.assertIsNone(check(1))
 
+    def test_lighting_candidate_isolation(self):
+        def read(name):
+            return json.loads((ROOT / 'tests' / name).read_text(encoding='utf8'))
+
+        rows = read('lighting10.json')
+        self.assertEqual(len(rows), 17)
+        self.assertTrue(all(r['split'] == 'train' and r['expected'] == 'electricity'
+                            and r['distance'] > 8 for r in rows))
+        previous = ['photo-screen.json', 'fresh-screen.json'] + [
+            f'screen{i}.json' for i in range(4, 10)]
+        for field in ('sha256', 'file'):
+            values = {r[field] for r in rows}
+            self.assertEqual(len(values), len(rows))
+            self.assertTrue(values.isdisjoint(r[field] for name in previous for r in read(name)))
+
     def test_corruption_rejected(self):
         advisor.verification_head.cache_clear()
         with patch.object(Path, 'read_bytes', return_value=b'incomplete'):
