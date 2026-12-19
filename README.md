@@ -270,3 +270,23 @@ After fetching the previous screens and downloading the mirror ZIP, run these co
 ~~~
 
 The candidate stays in `.local/street10.npz`. The [310-photo development replay](tests/lighting10-results.csv) improved from 263 to 264 correct. The earlier 207 predictions were unchanged. The [separate diagnostic](tests/lighting10-diagnostic.csv) screened 153 [civic issue reporting images](https://www.kaggle.com/datasets/harirajharsh/civic-issue-reporting) and retained 122 after perceptual filtering. The candidate agreed with 26/91 bad and 23/31 good folder labels. Repeated scenes, stylized imagery, unclear origins and unverified labels prevent treating these as independent real-photo acceptance results. No production promotion.
+
+## Additional hydrant and lighting screen
+
+The [photo manifest](tests/screen11.json) includes source pages, author credits, licences and checksums. Six training images add three lighting faults, one hydrant rupture and two backgrounds. The [Monrovia source](https://commons.wikimedia.org/wiki/File:Monrovia_Geyser_1_-_Flickr_-_RBerteig.jpg) describes an impact that knocked off a hydrant. The separate [held-out hydrant](https://www.flickr.com/photos/41184028@N04/5869931578) shows a different scene. Captions and visual review informed provisional labels. Independent adjudication remains outstanding. We excluded similar images by perceptual hash and avoided known shared events, but cannot establish event independence from hashes alone.
+
+After preparing screens 5 through 9 and the lighting10 training files as described above, run the following from the root. The new commands write only local candidates and test outputs.
+
+~~~powershell
+.local/venv/Scripts/python.exe tests/fetch_screen.py --screen11
+.local/venv/Scripts/python.exe tests/review_training.py --screen11 --pack
+.local/venv/Scripts/python.exe vision_trial/train_lighting.py --screen11
+.local/venv/Scripts/python.exe tests/replay_lighting.py --screen11
+node tests/photo-screen.cjs --screen11
+~~~
+
+The offline comparison uses the bundled model as the baseline. It temporarily substitutes the new verifier in the evaluation process only. The browser test uses the running app and exits with failure on a miss. The review ZIP includes training photos only.
+
+The [23-image screen](tests/screen11-results.csv) scored 16/23 for the bundled model and 17/23 (73.9%) for the candidate. Lighting scored 1/1 and leakage 0/1. These single cases cannot establish category performance. Other candidate results were 4/5 potholes, 6/6 garbage, 0/3 damaged infrastructure, 1/1 open manholes and 5/6 backgrounds. The manhole was open for maintenance, so this tests the visible opening only. The candidate incorrectly flagged an intact lamp. It remains offline.
+
+The candidate matched the prior experimental model on the 310 development images (264 correct), with one gain against the bundled model. All 207 historical predictions matched the bundled model, with 156 correct among 169 labelled cases. Do not reuse the new screen as independent release evidence.

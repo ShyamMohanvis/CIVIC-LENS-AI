@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--archive', type=Path, help='Original skeditz/streetlight Kaggle ZIP')
+    parser.add_argument('--screen11', action='store_true', help='Include the additional lamp and hydrant training split')
     args = parser.parse_args()
     folder = ROOT / '.local/unseen'
     folder.mkdir(parents=True, exist_ok=True)
@@ -42,8 +43,11 @@ def main():
                     dest.write_bytes(data)
     sys.path.insert(0, str(ROOT / 'vision_trial'))
     from train_damage import fit
-    fit([f'screen{i}.json' for i in range(5, 10)] + ['lighting10.json'],
-        ['electricity', 'water', 'pothole', 'background'], 'street10.npz')
+    sources = [f'screen{i}.json' for i in range(5, 10)] + ['lighting10.json']
+    if args.screen11:
+        sources.append('screen11.json')
+    fit(sources,
+        ['electricity', 'water', 'pothole', 'background'], 'street11.npz' if args.screen11 else 'street10.npz')
 
 
 if __name__ == '__main__':

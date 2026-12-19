@@ -11,7 +11,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--pack', action='store_true', help='Bundle the review page, training images and attribution locally')
 parser.add_argument('--compare', type=Path, help='Compare a completed blind review CSV without changing training labels')
 group = parser.add_mutually_exclusive_group()
-for version in (7, 8, 9):
+for version in (7, 8, 9, 11):
     group.add_argument(f'--screen{version}', action='store_const', const=version, dest='screen')
 args = parser.parse_args()
 manifest = f'screen{args.screen or 6}.json'

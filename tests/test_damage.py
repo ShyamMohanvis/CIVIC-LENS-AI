@@ -17,7 +17,7 @@ class DamageTests(unittest.TestCase):
             return json.loads((ROOT / 'tests' / name).read_text(encoding='utf8'))
 
         rows = []
-        for version in range(5, 10):
+        for version in (5, 6, 7, 8, 9, 11):
             batch = manifest(f'screen{version}.json')
             self.assertEqual({r['expected'] for r in batch if r['split'] == 'test'},
                              {key or 'background' for key in advisor.keys})
@@ -96,7 +96,7 @@ class DamageTests(unittest.TestCase):
         self.assertEqual(len(rows), 17)
         self.assertTrue(all(r['split'] == 'train' and r['expected'] == 'electricity'
                             and r['distance'] > 8 for r in rows))
-        previous = ['photo-screen.json', 'fresh-screen.json'] + [
+        previous = ['photo-screen.json', 'fresh-screen.json', 'screen11.json'] + [
             f'screen{i}.json' for i in range(4, 10)]
         for field in ('sha256', 'file'):
             values = {r[field] for r in rows}

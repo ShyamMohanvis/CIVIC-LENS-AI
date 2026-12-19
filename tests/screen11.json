@@ -1,0 +1,432 @@
+[
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Small_HPS_street_lamp.jpg/960px-Small_HPS_street_lamp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/8/8a/Small_HPS_street_lamp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "35009.jpg",
+    "expected": "electricity",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:Small_HPS_street_lamp.jpg",
+    "author": "Bidgee",
+    "license": "https://creativecommons.org/licenses/by/3.0",
+    "title": "Small HPS street lamp.jpg",
+    "sha256": "03f1e1de439364c6856907d484378c2cefeaff3f264ef275a8edea217451fb18",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Damaged_dangerous_street_light_pole_20180524.jpg/960px-Damaged_dangerous_street_light_pole_20180524.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/4/4e/Damaged_dangerous_street_light_pole_20180524.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "35011.jpg",
+    "expected": "electricity",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:Damaged_dangerous_street_light_pole_20180524.jpg",
+    "author": "Santeri Viinamäki",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Damaged dangerous street light pole 20180524.jpg",
+    "sha256": "ee1ffacbc0e098d54a539bcc5b904ff04407929c1a18c721757d4fb05583f51d",
+    "distance": 15
+  },
+  {
+    "downloads": [
+      "https://live.staticflickr.com/84/279272902_30dfc3499f_b.jpg"
+    ],
+    "file": "36003.jpg",
+    "expected": "electricity",
+    "split": "train",
+    "source": "https://www.flickr.com/photos/49462908@N00/279272902",
+    "author": "DocChewbacca",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "title": "Fallen // Tombé",
+    "sha256": "81dce6e8c5c1a3e75a732761812008ab73d009d21c2e5b17c896cda7fa9181ce",
+    "distance": 13
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Monrovia_Geyser_1_-_Flickr_-_RBerteig.jpg/960px-Monrovia_Geyser_1_-_Flickr_-_RBerteig.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/0/0e/Monrovia_Geyser_1_-_Flickr_-_RBerteig.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "35008.jpg",
+    "expected": "water",
+    "split": "train",
+    "source": "https://commons.wikimedia.org/wiki/File:Monrovia_Geyser_1_-_Flickr_-_RBerteig.jpg",
+    "author": "RBerteig",
+    "license": "https://creativecommons.org/licenses/by/2.0",
+    "title": "Monrovia Geyser 1 - Flickr - RBerteig.jpg",
+    "sha256": "38d41eaa4cd3a4f18998d07ed8527cbf9462292192d3da30a9676e51f5b1d1c0",
+    "distance": 13
+  },
+  {
+    "downloads": [
+      "https://live.staticflickr.com/2851/33300952114_7cd10af202_b.jpg"
+    ],
+    "file": "36002.jpg",
+    "expected": "background",
+    "split": "train",
+    "source": "https://www.flickr.com/photos/39415781@N06/33300952114",
+    "author": "ell brown",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "title": "No motor vehicles or cycles on mown verge - Swanshurst Lane, Moseley",
+    "sha256": "37be68cf698ad62906246e49ac10ea253f1444edabcf6c13ee6d27ba34db0b6d",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://live.staticflickr.com/5227/5642332077_7b9cfe4715_b.jpg"
+    ],
+    "file": "36007.jpg",
+    "expected": "background",
+    "split": "train",
+    "source": "https://www.flickr.com/photos/7612504@N07/5642332077",
+    "author": "Sam Hames",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "title": "Mono-Sodium-Roundabout-Lighting",
+    "sha256": "6e2c8eeda82997f75175e314b74c71be8361b88286cb0208b188b6c820c3093b",
+    "distance": 12
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/6/66/Gamajet_8_above_manhole.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/6/66/Gamajet_8_above_manhole.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "39007.jpg",
+    "expected": "open_manhole",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Gamajet_8_above_manhole.jpg",
+    "author": "Impingement",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Gamajet 8 above manhole.jpg",
+    "sha256": "e4c9edb77e518194e4a7da61ab20ca4e46293204bcbcc7e33f08fa9a71a5fff0",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Seattle_-_Damaged_light_pole_in_front_of_Ebenezer_Zion_A.M.E._Church%2C_circa_1960_%2854456478474%29.jpg/960px-Seattle_-_Damaged_light_pole_in_front_of_Ebenezer_Zion_A.M.E._Church%2C_circa_1960_%2854456478474%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/9/90/Seattle_-_Damaged_light_pole_in_front_of_Ebenezer_Zion_A.M.E._Church%2C_circa_1960_%2854456478474%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "35010.jpg",
+    "expected": "electricity",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Seattle_-_Damaged_light_pole_in_front_of_Ebenezer_Zion_A.M.E._Church,_circa_1960_(54456478474).jpg",
+    "author": "Seattle Municipal Archives from Seattle, WA",
+    "license": "https://creativecommons.org/licenses/by/2.0",
+    "title": "Seattle - Damaged light pole in front of Ebenezer Zion A.M.E. Church, circa 1960 (54456478474).jpg",
+    "sha256": "446c9a444ddeaa0700efab88a0f3611050b59c0674275b167307c3249675c14d",
+    "distance": 15
+  },
+  {
+    "downloads": [
+      "https://live.staticflickr.com/5267/5869931578_1b26ca1b70_b.jpg"
+    ],
+    "file": "36012.jpg",
+    "expected": "water",
+    "split": "test",
+    "source": "https://www.flickr.com/photos/41184028@N04/5869931578",
+    "author": "briweldon",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "title": "Leaky Hydrant",
+    "sha256": "239a7623bf6212594596facfb02d2b3c7ca39490fdb0a25358ea19ad52043802",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://live.staticflickr.com/150/434568410_d45416c4a5_b.jpg"
+    ],
+    "file": "36004.jpg",
+    "expected": "background",
+    "split": "test",
+    "source": "https://www.flickr.com/photos/18966792@N00/434568410",
+    "author": "Näystin",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "title": "03242007186",
+    "sha256": "bfaa88734e869ce227a2d534b773893852a5c6160696c6216bf24e60d91cb190",
+    "distance": 12
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/8/81/Manhole%2C_Killarney_-_geograph.org.uk_-_4944363.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/8/81/Manhole%2C_Killarney_-_geograph.org.uk_-_4944363.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "38019.jpg",
+    "expected": "background",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Manhole,_Killarney_-_geograph.org.uk_-_4944363.jpg",
+    "author": "Rossographer ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Manhole, Killarney - geograph.org.uk - 4944363.jpg",
+    "sha256": "cf5b180006f640fa7ef0157af4489d629dfbe24fc22c7a9ab94872b8ff2d5740",
+    "distance": 15
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Manhole_cover_on_Maudlin_Street.jpg/960px-Manhole_cover_on_Maudlin_Street.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a4/Manhole_cover_on_Maudlin_Street.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "38020.jpg",
+    "expected": "background",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Manhole_cover_on_Maudlin_Street.jpg",
+    "author": "A.-K. D.",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "title": "Manhole cover on Maudlin Street.jpg",
+    "sha256": "2ab96f4fb9a2dabbb16e607ea9c4263941c29a6612172ededd57d8ea9c8e18c4",
+    "distance": 15
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Streetlights_on_Nega_Bu_Haja_Street_in_Mesaieed.jpg/960px-Streetlights_on_Nega_Bu_Haja_Street_in_Mesaieed.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/8/80/Streetlights_on_Nega_Bu_Haja_Street_in_Mesaieed.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "38032.jpg",
+    "expected": "background",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Streetlights_on_Nega_Bu_Haja_Street_in_Mesaieed.jpg",
+    "author": "Doha2022 @ Mapillary.com",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Streetlights on Nega Bu Haja Street in Mesaieed.jpg",
+    "sha256": "6b4b5f7917ef211a27200729eb62231c9115f22f15d3d0eee68c3d52c72e554c",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Streetlights_on_the_flight_path_to_Broome_airport%2C_WA%2C_Australia_kept_low_03.jpg/960px-Streetlights_on_the_flight_path_to_Broome_airport%2C_WA%2C_Australia_kept_low_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/5/55/Streetlights_on_the_flight_path_to_Broome_airport%2C_WA%2C_Australia_kept_low_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "38033.jpg",
+    "expected": "background",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Streetlights_on_the_flight_path_to_Broome_airport,_WA,_Australia_kept_low_03.jpg",
+    "author": "Ridiculopathy",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "title": "Streetlights on the flight path to Broome airport, WA, Australia kept low 03.jpg",
+    "sha256": "8c8947fee1d09b27efd03f04bf9f9658555e5180baf03e4beaacc4987d8bd7a7",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Madison_Street_Bridge_Streetlight.jpg/960px-Madison_Street_Bridge_Streetlight.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f4/Madison_Street_Bridge_Streetlight.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "38035.jpg",
+    "expected": "background",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Madison_Street_Bridge_Streetlight.jpg",
+    "author": "DanTD",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Madison Street Bridge Streetlight.jpg",
+    "sha256": "13503f772700be93a4dc7cc2bfb707993604d18068ca9d27297e0b7d737e7255",
+    "distance": 14
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Pothole%2C_Crocknacor_Road_-_geograph.org.uk_-_6733663.jpg/960px-Pothole%2C_Crocknacor_Road_-_geograph.org.uk_-_6733663.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/c/c5/Pothole%2C_Crocknacor_Road_-_geograph.org.uk_-_6733663.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "38000.jpg",
+    "expected": "pothole",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Pothole,_Crocknacor_Road_-_geograph.org.uk_-_6733663.jpg",
+    "author": "Kenneth  Allen ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Pothole, Crocknacor Road - geograph.org.uk - 6733663.jpg",
+    "sha256": "3deca7b7678793676cea2379182818793e7597abf9f2c3dbc9e7c401b1b2e93f",
+    "distance": 12
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Large_pothole_along_Drumhirk_Road_-_geograph.org.uk_-_6917827.jpg/960px-Large_pothole_along_Drumhirk_Road_-_geograph.org.uk_-_6917827.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/6/6c/Large_pothole_along_Drumhirk_Road_-_geograph.org.uk_-_6917827.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "38001.jpg",
+    "expected": "pothole",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Large_pothole_along_Drumhirk_Road_-_geograph.org.uk_-_6917827.jpg",
+    "author": "Kenneth  Allen ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Large pothole along Drumhirk Road - geograph.org.uk - 6917827.jpg",
+    "sha256": "8b622464b77869bc4beada4ee0a5ec9d1b51507d38994b2a13fc40b13367f401",
+    "distance": 11
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Pothole_along_Hospital_Road%2C_Omagh_-_geograph.org.uk_-_7946018.jpg/960px-Pothole_along_Hospital_Road%2C_Omagh_-_geograph.org.uk_-_7946018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/6/6b/Pothole_along_Hospital_Road%2C_Omagh_-_geograph.org.uk_-_7946018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "38002.jpg",
+    "expected": "pothole",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Pothole_along_Hospital_Road,_Omagh_-_geograph.org.uk_-_7946018.jpg",
+    "author": "Kenneth  Allen ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Pothole along Hospital Road, Omagh - geograph.org.uk - 7946018.jpg",
+    "sha256": "5970e06579d2b8c76e885048006a120165b69e0ee0a82fe19ab9cd7f2e740218",
+    "distance": 14
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Pothole_along_Tattynagole_Road_-_geograph.org.uk_-_8368084.jpg/960px-Pothole_along_Tattynagole_Road_-_geograph.org.uk_-_8368084.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/1/15/Pothole_along_Tattynagole_Road_-_geograph.org.uk_-_8368084.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "38003.jpg",
+    "expected": "pothole",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Pothole_along_Tattynagole_Road_-_geograph.org.uk_-_8368084.jpg",
+    "author": "Kenneth  Allen ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Pothole along Tattynagole Road - geograph.org.uk - 8368084.jpg",
+    "sha256": "cb1fa8a3cd26e1361b2d2921ecbdc6af7837bfe800ad786114beb76273c7bc28",
+    "distance": 12
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Large_pothole_along_a_muddy_road%2C_Mullawinny_-_geograph.org.uk_-_7399155.jpg/960px-Large_pothole_along_a_muddy_road%2C_Mullawinny_-_geograph.org.uk_-_7399155.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/2/2c/Large_pothole_along_a_muddy_road%2C_Mullawinny_-_geograph.org.uk_-_7399155.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "38004.jpg",
+    "expected": "pothole",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Large_pothole_along_a_muddy_road,_Mullawinny_-_geograph.org.uk_-_7399155.jpg",
+    "author": "Kenneth  Allen ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Large pothole along a muddy road, Mullawinny - geograph.org.uk - 7399155.jpg",
+    "sha256": "d55b6e3c978909400668ae196846d5e3f4ed1da8b1f5e7a424aee901c7c10268",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/5/5d/Flytipping_beside_disused_railway_track_-_geograph.org.uk_-_607292.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/5/5d/Flytipping_beside_disused_railway_track_-_geograph.org.uk_-_607292.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "38006.jpg",
+    "expected": "garbage",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Flytipping_beside_disused_railway_track_-_geograph.org.uk_-_607292.jpg",
+    "author": "Evelyn Simak",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Flytipping beside disused railway track - geograph.org.uk - 607292.jpg",
+    "sha256": "fb111945269f3a6d3a9d958e5b4b94e14d243f38d06b7e8c9ec7c99e6a72bdee",
+    "distance": 12
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/6/64/Flytipping%2C_West_Winterslow_-_geograph.org.uk_-_984840.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/6/64/Flytipping%2C_West_Winterslow_-_geograph.org.uk_-_984840.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "38007.jpg",
+    "expected": "garbage",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Flytipping,_West_Winterslow_-_geograph.org.uk_-_984840.jpg",
+    "author": "Trish Steel",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Flytipping, West Winterslow - geograph.org.uk - 984840.jpg",
+    "sha256": "931ec947a589bd6197373b45e7ea3ea2f9b787876c939535b2206353cb7af822",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Flytipping_on_Hill_Road%2C_near_Wouldham_-_geograph.org.uk_-_3935737.jpg/960px-Flytipping_on_Hill_Road%2C_near_Wouldham_-_geograph.org.uk_-_3935737.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/4/4f/Flytipping_on_Hill_Road%2C_near_Wouldham_-_geograph.org.uk_-_3935737.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "38008.jpg",
+    "expected": "garbage",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Flytipping_on_Hill_Road,_near_Wouldham_-_geograph.org.uk_-_3935737.jpg",
+    "author": "Chris Whippet ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Flytipping on Hill Road, near Wouldham - geograph.org.uk - 3935737.jpg",
+    "sha256": "c8c06b5dcae2b54a2ab22479bbca4fd8b2d60563846b09a7302b47d7087e8af4",
+    "distance": 15
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/a/a9/Flytipping_on_Tilden_Lane_-_geograph.org.uk_-_346398.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a9/Flytipping_on_Tilden_Lane_-_geograph.org.uk_-_346398.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "38009.jpg",
+    "expected": "garbage",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Flytipping_on_Tilden_Lane_-_geograph.org.uk_-_346398.jpg",
+    "author": "Robin Webster",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Flytipping on Tilden Lane - geograph.org.uk - 346398.jpg",
+    "sha256": "921bd06703b08b116456a8f15deca36fb85d65e98a82d8ac2c496ffd0ecca7e7",
+    "distance": 13
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/1/15/Flytipping_at_Ronague%2C_Isle_of_Man_-_geograph.org.uk_-_118056.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/1/15/Flytipping_at_Ronague%2C_Isle_of_Man_-_geograph.org.uk_-_118056.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "38010.jpg",
+    "expected": "garbage",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Flytipping_at_Ronague,_Isle_of_Man_-_geograph.org.uk_-_118056.jpg",
+    "author": "kevin rothwell",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Flytipping at Ronague, Isle of Man - geograph.org.uk - 118056.jpg",
+    "sha256": "6414c7bf2017bcdd64f952bc3a04ba98c1c36ce7b8e75d3d526593383e3a4f2a",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Flytipped_tyres_on_Cross_Lane_-_geograph.org.uk_-_6741016.jpg/960px-Flytipped_tyres_on_Cross_Lane_-_geograph.org.uk_-_6741016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/c/c6/Flytipped_tyres_on_Cross_Lane_-_geograph.org.uk_-_6741016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "38011.jpg",
+    "expected": "garbage",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Flytipped_tyres_on_Cross_Lane_-_geograph.org.uk_-_6741016.jpg",
+    "author": "Jonathan Hutchins ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Flytipped tyres on Cross Lane - geograph.org.uk - 6741016.jpg",
+    "sha256": "447fb6027dcd6a8f4a823d6ce292a8e610fc98dfbb9cc42470e6cd0c90a9df67",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Collapsed_wall%2C_Kingson_on_Soar_-_geograph.org.uk_-_7469499.jpg/960px-Collapsed_wall%2C_Kingson_on_Soar_-_geograph.org.uk_-_7469499.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/6/6a/Collapsed_wall%2C_Kingson_on_Soar_-_geograph.org.uk_-_7469499.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "38012.jpg",
+    "expected": "infrastructure",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Collapsed_wall,_Kingson_on_Soar_-_geograph.org.uk_-_7469499.jpg",
+    "author": "Jonathan Thacker ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Collapsed wall, Kingson on Soar - geograph.org.uk - 7469499.jpg",
+    "sha256": "577f999562bc9423aa4659bdab7ec471ac880a3935264ad633fc316929b6ab45",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Collapsed_riverbank_retaining_wall%2C_Cumberland_Road_-_geograph.org.uk_-_6615659.jpg/960px-Collapsed_riverbank_retaining_wall%2C_Cumberland_Road_-_geograph.org.uk_-_6615659.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/7/7c/Collapsed_riverbank_retaining_wall%2C_Cumberland_Road_-_geograph.org.uk_-_6615659.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "38013.jpg",
+    "expected": "infrastructure",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Collapsed_riverbank_retaining_wall,_Cumberland_Road_-_geograph.org.uk_-_6615659.jpg",
+    "author": "Eirian Evans ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Collapsed riverbank retaining wall, Cumberland Road - geograph.org.uk - 6615659.jpg",
+    "sha256": "8fa9999c119f3c158673c5e8973418b1e00043631171e30be135c48e6734b479",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Collapsed_stone_wall_on_Brown_Clee_Hill_-_geograph.org.uk_-_7099720.jpg/960px-Collapsed_stone_wall_on_Brown_Clee_Hill_-_geograph.org.uk_-_7099720.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/a/ab/Collapsed_stone_wall_on_Brown_Clee_Hill_-_geograph.org.uk_-_7099720.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "38016.jpg",
+    "expected": "infrastructure",
+    "split": "test",
+    "source": "https://commons.wikimedia.org/wiki/File:Collapsed_stone_wall_on_Brown_Clee_Hill_-_geograph.org.uk_-_7099720.jpg",
+    "author": "Mat Fascione ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Collapsed stone wall on Brown Clee Hill - geograph.org.uk - 7099720.jpg",
+    "sha256": "e7d8d3b553accccdcd85f7e461e33e62655ac6968c5e897e55709360d93dcd78",
+    "distance": 17
+  }
+]
