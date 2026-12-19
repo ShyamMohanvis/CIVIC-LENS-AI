@@ -51,6 +51,15 @@ module.exports=async function dashboards(users,password,id) {
     const citizenToken=await citizen.evaluate(()=>localStorage.getItem('token'));
     const forbidden=await citizen.request.patch(api+'/complaints/'+id+'/claim',{headers:{Authorization:'Bearer '+citizenToken}});
     assert.equal(forbidden.status(),403);
+    const sanctions=citizen.waitForResponse(r=>r.url()===api+'/moderation/my-penalties' && r.request().method()==='GET');
+    await citizen.goto(ui+'/dashboard/appeal');
+    assert.equal((await sanctions).status(),200);
+    await citizen.getByText(/No penalties found/).waitFor();
+    await admin.goto(ui+'/admin');
+    await admin.getByRole('heading',{name:'Admin Dashboard',exact:true}).waitFor();
+    await admin.goto(ui+'/dashboard/admin');
+    await admin.getByRole('heading',{name:'Municipal Admin Dashboard'}).first().waitFor();
+    console.log('PASS citizen appeal status and administrator overview');
     await citizen.goto(ui+'/sos');
     await citizen.getByText(/Location Detected: 26.8400, 80.9100/).waitFor();
     await citizen.goto(ui+'/register');
@@ -193,6 +202,40 @@ module.exports=async function dashboards(users,password,id) {
     const list=await listing.json();
     assert(list.data.some(row=>row._id===sos && row.status==='resolved' && !row.verificationCode));
     console.log('PASS emergency closure and replay prevention');
+    { // Simulate only the microphone and browser speech engine. Send the
+    // final result after stop(), as real recognizers can do.
+    await citizen.addInitScript(() => {
+      class SpeechFixture {
+        start() {}
+        stop() {
+          const result=[{transcript:'The streetlight is broken outside the school'}];
+          result.isFinal=true;
+          this.onresult({resultIndex:0,results:[result]});
+          this.onend();
+        }
+        abort() {}
+      }
+      window.SpeechRecognition=window.webkitSpeechRecognition=SpeechFixture;
+    });
+    await citizen.goto(ui+'/voice');
+    await button(citizen,'Start recording').click();
+    const analyzed=post(citizen,'/voice/analyze');
+    await button(citizen,'Stop recording').click();
+    assert.equal((await (await analyzed).json()).analysis.category,'electricity');
+    const saved=post(citizen,'/complaints/voice');
+    await button(citizen,'Submit Complaint').click();
+    const voice=await saved;
+    assert.equal(voice.status(),201);
+    const report=(await voice.json()).data;
+    assert.equal(report.locationSource,'gps');
+    assert.equal(report.locationAccuracy,8);
+    assert.equal(report.category,'electricity');
+    assert(report.userId);
+    const tracking='CL-'+report._id.slice(-8).toUpperCase();
+    await citizen.waitForURL(ui+'/track?id='+tracking);
+    assert.equal(await citizen.getByRole('searchbox').inputValue(),tracking);
+    console.log('PASS speech fixture, analysis, authenticated complaint and tracking');
+    }
     assert.deepEqual(errors,[]);
   }finally{
     if(errors.length)console.log(errors);

@@ -6,7 +6,7 @@ from PIL import Image,ImageOps
 root=Path(__file__).resolve().parents[1]
 dest=root/'.local'/'unseen'
 dest.mkdir(parents=True,exist_ok=True)
-suites = {'--screen7': 'screen7.json', '--screen6': 'screen6.json', '--screen5': 'screen5.json', '--screen4': 'screen4.json',
+suites = {'--screen8': 'screen8.json', '--screen7': 'screen7.json', '--screen6': 'screen6.json', '--screen5': 'screen5.json', '--screen4': 'screen4.json',
           '--fresh': 'fresh-screen.json', '--original': 'photo-screen.json'}
 manifest = suites[sys.argv[1] if len(sys.argv) > 1 else '--original']
 rows=json.loads((root/'tests'/manifest).read_text(encoding='utf8'))

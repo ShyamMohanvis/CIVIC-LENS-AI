@@ -13,10 +13,11 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
+import { API_ORIGIN } from '@/apiOrigin';
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
-const API = axios.create({ baseURL: '/api' });
+const API = axios.create({ baseURL: API_ORIGIN + '/api' });
 
 API.interceptors.request.use(cfg => {
   const token = localStorage.getItem('token');

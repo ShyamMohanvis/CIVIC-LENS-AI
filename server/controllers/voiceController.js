@@ -32,9 +32,10 @@ const analyzeVoiceIncident = async (req, res) => {
  */
 const createVoiceComplaint = async (req, res) => {
     try {
-        const { transcript, analysis, lat, lng } = req.body;
+        const { transcript, lat, lng, accuracy } = req.body;
+        const analysis = await analyzeIncidentWithAI(transcript);
 
-        if (!transcript || !analysis || !lat || !lng) {
+        if (!transcript || !analysis || !Number.isFinite(lat) || !Number.isFinite(lng)) {
             return res.status(400).json({ success: false, error: 'Missing required fields' });
         }
 
@@ -49,8 +50,8 @@ const createVoiceComplaint = async (req, res) => {
                 type: 'Point',
                 coordinates: [parseFloat(lng), parseFloat(lat)]
             },
-            locationSource: 'mock',
-            locationAccuracy: 10,
+            locationSource: 'gps',
+            locationAccuracy: accuracy,
             isDuplicate: false,
             userId: req.user ? req.user._id : null,
             source: 'voice',
@@ -117,7 +118,7 @@ async function analyzeIncidentWithAI(transcript) {
     const text = transcript.toLowerCase();
 
     const categoryKeywords = {
-        electricity: ['electric', 'wire', 'pole', 'power', 'shock', 'electrocuted', 'transformer', 'cable'],
+        electricity: ['streetlight', 'street light', 'lamp post', 'electric', 'wire', 'pole', 'power', 'shock', 'electrocuted', 'transformer', 'cable'],
         road: ['road', 'pothole', 'street', 'pavement', 'crack', 'collapse', 'accident'],
         water: ['water', 'leak', 'pipe', 'drainage', 'flood', 'overflow', 'tap'],
         sanitation: ['sewage', 'drain', 'toilet', 'sanitation', 'smell', 'waste water'],

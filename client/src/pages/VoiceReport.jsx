@@ -17,6 +17,7 @@ export default function VoiceReport() {
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState(null);
 
+    const speech = useRef(null);
     const recognitionRef = useRef(null);
     const timeoutRef = useRef(null);
 
@@ -37,14 +38,25 @@ export default function VoiceReport() {
                     }
                 }
                 if (finalTranscript) {
-                    setTranscript(prev => prev + finalTranscript);
+                    if (speech.current === null) return;
+                    speech.current += finalTranscript;
+                    setTranscript(speech.current);
                 }
             };
 
+            recognitionRef.current.onend = () => {
+                clearTimeout(timeoutRef.current);
+                setIsListening(false);
+                const text = speech.current?.trim();
+                speech.current = null;
+                if (text) analyzeIncident(text);
+            };
             recognitionRef.current.onerror = (event) => {
                 console.error('Speech recognition error:', event.error);
                 setError('Could not understand. Please try again.');
-                stopListening();
+                speech.current = null;
+                clearTimeout(timeoutRef.current);
+                setIsListening(false);
             };
         }
 
@@ -53,7 +65,8 @@ export default function VoiceReport() {
 
         return () => {
             if (recognitionRef.current) {
-                recognitionRef.current.stop();
+                recognitionRef.current.onend = null;
+                recognitionRef.current.abort?.();
             }
             if (timeoutRef.current) {
                 clearTimeout(timeoutRef.current);
@@ -67,7 +80,7 @@ export default function VoiceReport() {
             return;
         }
         navigator.geolocation.getCurrentPosition(
-            ({ coords }) => setLocation({ lat: coords.latitude, lng: coords.longitude }),
+            ({ coords }) => setLocation({ lat: coords.latitude, lng: coords.longitude, accuracy: coords.accuracy }),
             () => setError('Allow location access and retry before submitting.'),
             { enableHighAccuracy: true, timeout: 12000 }
         );
@@ -82,6 +95,7 @@ export default function VoiceReport() {
         setTranscript("");
         setAnalysis(null);
         setError(null);
+        speech.current = "";
         setIsListening(true);
 
         try {
@@ -93,13 +107,14 @@ export default function VoiceReport() {
             }, 15000);
         } catch (err) {
             console.error('Error starting recognition:', err);
+            speech.current = null;
             setError('Could not start voice recognition');
             setIsListening(false);
         }
     };
 
     const stopListening = () => {
-        if (recognitionRef.current && isListening) {
+        if (recognitionRef.current && speech.current !== null) {
             recognitionRef.current.stop();
         }
         setIsListening(false);
@@ -107,24 +122,16 @@ export default function VoiceReport() {
         if (timeoutRef.current) {
             clearTimeout(timeoutRef.current);
         }
-
-        // Analyze if we have transcript
-        if (transcript.trim()) {
-            analyzeIncident();
-        }
     };
 
-    const analyzeIncident = async () => {
+    const analyzeIncident = async (text) => {
         setAnalyzing(true);
         setError(null);
 
         try {
-            // Call AI analysis API
             const response = await axios.post(API_ORIGIN + '/api/complaints/voice/analyze', {
-                transcript: transcript.trim(),
-                location
+                transcript: text
             });
-
             if (response.data.success) {
                 setAnalysis(response.data.analysis);
             }
@@ -152,14 +159,13 @@ export default function VoiceReport() {
                 transcript: transcript.trim(),
                 analysis,
                 lat: location.lat,
-                lng: location.lng
+                lng: location.lng,
+                accuracy: location.accuracy
             });
 
             if (response.data.success) {
-                // Show success and redirect
-                setTimeout(() => {
-                    navigate('/track');
-                }, 2000);
+                const id = response.data.data._id.slice(-8).toUpperCase();
+                navigate('/track?id=CL-' + id);
             }
         } catch (err) {
             console.error('Submission error:', err);
@@ -209,6 +215,7 @@ export default function VoiceReport() {
                             {/* Microphone Button */}
                             <div className="flex justify-center">
                                 <button
+                                    aria-label={isListening ? "Stop recording" : "Start recording"}
                                     onClick={isListening ? stopListening : startListening}
                                     disabled={analyzing || submitting}
                                     className={`w-32 h-32 rounded-full flex items-center justify-center transition shadow-2xl ${isListening

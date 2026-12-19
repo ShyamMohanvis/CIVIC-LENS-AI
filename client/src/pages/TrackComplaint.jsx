@@ -189,7 +189,7 @@ function getSLAStatus(complaint) {
 
 export default function TrackComplaint() {
     const [allTickets, setComplaints] = useState([]);
-    const [query, setQuery] = useState('');
+    const [query, setQuery] = useState(() => new URLSearchParams(window.location.search).get('id')?.slice(0, 11) || '');
     const needle = query.trim().toUpperCase().replace(/^CL-/, '');
     const complaints = needle ? allTickets.filter(c => String(c._id).slice(-8).toUpperCase().includes(needle)) : allTickets;
     const [emergencies, setEmergencies] = useState([]);

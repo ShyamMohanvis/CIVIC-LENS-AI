@@ -1,15 +1,20 @@
 """Generate a local, blinded second-review page for new training photos only."""
 import argparse
+import csv
 import hashlib
 import json
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
-parser.add_argument('--screen7', action='store_true')
-current = parser.parse_args().screen7
-manifest = 'screen7.json' if current else 'screen6.json'
-output = 'review7.html' if current else 'review.html'
+parser.add_argument('--compare', type=Path, help='Compare a completed blind review CSV without changing training labels')
+group = parser.add_mutually_exclusive_group()
+group.add_argument('--screen7', action='store_true')
+group.add_argument('--screen8', action='store_true')
+args = parser.parse_args()
+current = args.screen7
+manifest = 'screen8.json' if args.screen8 else 'screen7.json' if current else 'screen6.json'
+output = 'review8.html' if args.screen8 else 'review7.html' if current else 'review.html'
 rows = json.loads((root / 'tests' / manifest).read_text(encoding='utf8'))
 folder = root / '.local/unseen'
 photos = []
@@ -23,6 +28,25 @@ for row in sorted(rows, key=lambda r: r['sha256']):
     if digest != row['sha256']:
         raise ValueError('Photo checksum mismatch')
     photos.append({'id': digest, 'file': image.name})
+
+if args.compare:
+    expected = {r['sha256']: r for r in rows if r['split'] == 'train'}
+    with args.compare.open(encoding='utf-8-sig', newline='') as stream:
+        reviews = list(csv.DictReader(stream))
+    if len(reviews) != len(expected) or {r.get('sha256') for r in reviews} != set(expected):
+        parser.error('Require one decision for each training photo and no other images')
+    matches = 0
+    for item in reviews:
+        row = expected[item['sha256']]
+        label = item.get('review')
+        if label not in {'electricity', 'water', 'open_manhole', 'pothole', 'other_issue', 'background', 'uncertain'}:
+            parser.error('Missing or invalid review decision')
+        if label == row['expected']:
+            matches += 1
+        else:
+            print('Needs adjudication', row['file'], row['expected'], label)
+    print(matches, 'of', len(expected), 'agree. No labels changed.')
+    raise SystemExit(0 if matches == len(expected) else 1)
 
 page = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
 <title>Civic Lens | Independent photo review</title>

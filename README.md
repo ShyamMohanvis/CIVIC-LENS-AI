@@ -199,9 +199,34 @@ node tests/photo-screen.cjs --screen7
 
 For an independent review of the new training split, run `.local/venv/Scripts/python.exe tests/review_training.py --screen7` and open `.local/unseen/review7.html`. Reviewers should mark ambiguous images uncertain and reconcile disagreements before retraining. No external review is included in the current results.
 
-To rebuild the model, fetch the screen5 and screen6 manifests as well, then run `.local/venv/Scripts/python.exe vision_trial/train_street.py`. This writes a candidate to `.local/street.npz` without overwriting the bundled weights. The classifier continues to require user confirmation.
+To rebuild the model, fetch the screen5 and screen6 manifests as well, then run `.local/venv/Scripts/python.exe vision_trial/train_street.py --legacy`. This writes a candidate to `.local/street.npz` without overwriting the bundled weights. The classifier continues to require user confirmation.
 
 
 On the [45 held-out images](tests/screen7-results.csv), the previous commit scored 31/45 and the updated classifier scored 32/45 (71.1%, seven-class macro F1 0.702). The only improvement was one pothole. Potholes scored 7/10, streetlights 1/5, water leaks 1/3, garbage 5/7, infrastructure 6/8 and open manholes 2/2. All ten backgrounds were rejected. Twelve complaints received no suggestion and one received a wrong suggestion. Manual review counts as a miss on a complaint. Neither the small sample nor the results justify a 90% claim.
 
 The previous 40-photo development screen improved from 26/40 to 31/40. The 207-entry historical replay improved from 153 to 154 correct on the 169 labelled entries. Future improvements need independent labels for distant lamp damage, road cavities and visible water sources, including similar intact and rain-soaked scenes. Keep this screen as regression data.
+
+## Streetlight and leak recheck
+
+In local confirmation mode, an abstention gets one additional check for visible lighting damage or escaping water. The two classifiers share training data. They must agree across scene and regional views and have supporting visual cues. The citizen still confirms or changes the category.
+
+The [new manifest](tests/screen8.json) contains 22 provisional training images (two streetlights, four leaks and 16 backgrounds) and 43 separate screening images. Source captions and visual inspection informed the labels. Independent human review remains pending. A checksum or perceptual distance check cannot prove that two photographs show different events.
+
+With the app running in default mode, use these commands from the repository root.
+
+~~~powershell
+.local/venv/Scripts/python.exe tests/fetch_screen.py --screen8
+.local/venv/Scripts/python.exe tests/test_damage.py
+node tests/photo-screen.cjs --screen8
+.local/venv/Scripts/python.exe tests/review_training.py --screen8
+~~~
+
+The browser screen checks the displayed prediction and exits with a failure on any miss. Have an independent reviewer open `.local/unseen/review8.html` without the manifest, label the training images and export the CSV. Run `.local/venv/Scripts/python.exe tests/review_training.py --screen8 --compare .local/independent-review.csv` to flag disagreements for adjudication. This never applies labels automatically.
+
+To rebuild, fetch screen5 through screen8, then run `.local/venv/Scripts/python.exe vision_trial/train_street.py`. The resulting `.local/street8.npz` uses 24 lighting, 20 leak, 17 pothole and 69 background photos. The application checks the bundled weights separately and will not load a local rebuild automatically.
+
+The [screening results](tests/screen8-results.csv) show 35/43 correct (81.4%, seven-class macro F1 0.720), unchanged from 788ab0d. Counts were 7/9 potholes, 9/10 garbage, 0/2 damaged streetlights, 1/3 leaks, 2/2 open manholes, 6/6 infrastructure and 10/11 backgrounds. Seven positives went to manual review and one background triggered a streetlight suggestion. This small screen did not meet the accuracy or background targets.
+
+The two damaged lights received new mean scene scores of 0.49 and 0.59 for lighting damage, below the consensus requirement. An intact lamp scored 0.89. For the missed leaks the strongest general scene classes were pothole and infrastructure. One photo shows flooding attributed to a pipe by its caption, which does not establish a visible active leak. Collect independently labelled examples with visible damage, intact lookalikes and clear water sources before relying on these predictions. Do not reuse this screen as fresh acceptance evidence.
+
+The 207-entry historical replay went from 154 to 156 correct among 169 labelled cases, recovering two lighting faults. The remaining 38 entries lack reference labels. The earlier 45-photo screen gained one leak. Local dashboard tests use isolated records, simulated speech and GPS, and local emergency codes. They do not verify physical devices or provider delivery.

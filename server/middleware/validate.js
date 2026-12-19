@@ -112,6 +112,7 @@ const voiceAnalysisSchema = Joi.object({
 const voiceComplaintSchema = Joi.object({
     transcript: Joi.string().trim().min(5).max(2000).required(),
     analysis:   Joi.object().required(),
+    accuracy:   Joi.number().min(0).optional(),
     lat:        Joi.number().min(-90).max(90).required(),
     lng:        Joi.number().min(-180).max(180).required(),
     userId:     Joi.string().optional()

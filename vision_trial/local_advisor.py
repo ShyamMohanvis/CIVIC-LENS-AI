@@ -32,9 +32,10 @@ def background_score(features):
     return (scores[:, -1] / scores.sum(1)).mean()
 
 
-@lru_cache(maxsize=3)
+@lru_cache(maxsize=4)
 def verification_head(name):
     expected, labels = {
+        'street8': ('3c11e4ae6fa73cb0366061d5f482599685c6261e083dd6b07602a62e8f31254e', ['electricity', 'water', 'pothole', 'background']),
         'street': ('8de9c42b6189cb20e3a3ca5360a361c2ba0db11931e8c1cf1704b585367f0bee', ['electricity', 'water', 'pothole', 'background']),
         'damage': ('b9f6f8655d02d1b3618612024594cfd3f40b8d36359c6f1160030325abfdea86', ['electricity', 'water', 'infrastructure', 'background']),
         'incident': ('54b97ae9e33e427219136f0d6a512a448996107dd8af6fdec48bb459904dc4a5', ['electricity', 'water', 'open_manhole', 'background']),
@@ -249,6 +250,20 @@ def street_check(decision, features, raw, context, detail, cnn, fixture, flow,
             and (flow[:2, :4].max(1) > flow[:2, 4:].max(1)).any()
             and (damage_scores(features, 'incident').argmax(1) == 1).sum() >= 4):
         return 'water'
+    # Recheck abstentions only. The two training sets overlap, so require
+    # additional visual context rather than multiplying model probabilities.
+    if target in (0, 2, 3):
+        extended = damage_scores(features, 'street8')
+        consensus = np.minimum(support, extended[:2].mean(0))
+        agreement = votes == extended.argmax(1)
+        if (target == 2 and scene[2] >= scene[6] - margin / 4 and consensus[0] > .6
+                and (agreement & (votes == 0)).sum() >= 4
+                and pairs[:, 1].mean() > 0 and (detail[:, 0] - detail[:, 1]).mean() > 0):
+            return 'electricity'
+        if (scene[3] >= floor and consensus[1] > .8
+                and (agreement & (votes == 1)).sum() >= 5
+                and pairs[:, 2].mean() > 0 and (context[:, 11] - context[:, 12]).mean() > 0):
+            return 'water'
     return None
 
 
