@@ -268,7 +268,7 @@ function SOSModal({ onClose }) {
                         </div>
                         <div>
                             <h2 className="text-white font-black text-lg tracking-wide leading-tight">EMERGENCY SOS</h2>
-                            <p className="text-red-200 text-xs font-medium">Life-threatening situations only</p>
+                            <p className="text-red-200 text-xs font-medium">Local simulation · No emergency dispatch</p>
                         </div>
                     </div>
                     {step !== "countdown" && step !== "listening" && (

@@ -167,81 +167,34 @@ export default function HeatMap() {
     const defaultCenter = [28.4612, 77.4983];
 
     useEffect(() => {
-        fetchHeatmapData();
-    }, [timeRange]);
-
-    // GENERATE DUMMY DATA FOR DEMO (Greater Noida Region)
-    useEffect(() => {
-        const generateDummyPoints = () => {
-            const centerLat = 28.4612;
-            const centerLng = 77.4983;
-            const points = [];
-
-            // Create a dense cluster (Circular)
-            for (let i = 0; i < 80; i++) {
-                // Random angle and radius
-                const angle = Math.random() * Math.PI * 2;
-                const radius = Math.random() * 0.008; // Small radius (~800m)
-
-                const lat = centerLat + radius * Math.cos(angle);
-                const lng = centerLng + radius * Math.sin(angle);
-
-                points.push({
-                    lat: lat,
-                    lng: lng,
-                    weight: 0.5 + Math.random() * 0.5 // High intensity
-                });
-            }
-            return points;
-        };
-
-        const dummyPoints = generateDummyPoints();
-        setHeatmapData(prev => [...prev, ...dummyPoints]);
-    }, []);
-
-    // GENERATE CLUSTER MARKERS (numbered red circles)
-    useEffect(() => {
-        const generateClusters = () => {
-            const centerLat = 28.4612;
-            const centerLng = 77.4983;
-            const clusters = [];
-
-            // Create 12-15 random cluster markers
-            const numClusters = 12 + Math.floor(Math.random() * 4);
-
-            for (let i = 0; i < numClusters; i++) {
-                const angle = Math.random() * Math.PI * 2;
-                const radius = 0.005 + Math.random() * 0.015; // Spread across ~2km
-
-                const lat = centerLat + radius * Math.cos(angle);
-                const lng = centerLng + radius * Math.sin(angle);
-
-                clusters.push({
-                    lat: lat,
-                    lng: lng,
-                    count: Math.floor(15 + Math.random() * 40) // Random count 15-55
-                });
-            }
-            return clusters;
-        };
-
-        setClusterData(generateClusters());
-    }, []);
-
-    const fetchHeatmapData = async () => {
+        const controller = new AbortController();
         setLoading(true);
-        try {
-            // Using correct port 5000 and route structure
-            const res = await axios.get(`${API_ORIGIN}/api/analytics/heatmaps/${ulbCode}?timeRange=${timeRange}`);
-            if (res.data.success) {
-                setHeatmapData(res.data.data);
+        setHeatmapData([]);
+        setClusterData([]);
+        axios.get(API_ORIGIN + '/api/analytics/heatmaps/' + ulbCode, {
+            params: { timeRange }, signal: controller.signal
+        }).then(({ data }) => {
+            if (controller.signal.aborted || !data.success) return;
+            // Show counts per approximate neighbourhood, never individual pins.
+            const cells = new Map();
+            for (const point of data.data?.densityMap ?? []) {
+                if (!Number.isFinite(point?.lat) || !Number.isFinite(point?.lng)) continue;
+                const lat = Number(point.lat.toFixed(2));
+                const lng = Number(point.lng.toFixed(2));
+                const key = [lat, lng].join(',');
+                const count = (cells.get(key)?.count ?? 0) + 1;
+                cells.set(key, { lat, lng, count, weight: count });
             }
-        } catch (error) {
-            console.error("Failed to load heatmap data", error);
-        } finally {
-            setLoading(false);
-        }
-    };
+            const groups = Array.from(cells.values());
+            setClusterData(groups);
+            setHeatmapData(groups);
+        }).catch(error => {
+            if (!controller.signal.aborted) console.error('Heatmap unavailable', error.message);
+        }).finally(() => {
+            if (!controller.signal.aborted) setLoading(false);
+        });
+        return () => controller.abort();
+    }, [timeRange, ulbCode]);
 
     return (
         <Card className="bg-slate-900/50 border-slate-700 backdrop-blur-sm h-full w-full">

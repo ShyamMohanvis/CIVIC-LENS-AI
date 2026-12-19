@@ -23,10 +23,6 @@ const StateAdminDashboard = lazy(() => import('./pages/StateAdminDashboard'));
 function App() {
   return (
     <AuthProvider>
-      {import.meta.env.VITE_CIVIC_TRIAL === 'true' &&
-        <div role="note" className="bg-amber-100 text-amber-950 text-center text-sm px-3 py-2">
-          Hackathon demo · Sample records · No emergency dispatch
-        </div>}
       <Suspense fallback={<div role="status" className="p-6">Loading…</div>}>
       <Routes>
         {/* IMMERSIVE ROUTES (No Navbar, Footer, or SOS to allow 100vh HUD/Gateway) */}

@@ -204,6 +204,7 @@ export default function EmergencyDashboard() {
         <div className="page-wrapper bg-red-50 dark:bg-red-950/20">
             <div className="page-container page-section space-y-6">
                 {actionError && <p role="alert">{actionError}</p>}
+                <p role="note">Local simulation · No emergency dispatch</p>
                 {/* Header */}
                 <div className="flex items-center justify-between">
                     <div>

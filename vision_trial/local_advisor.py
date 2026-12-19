@@ -1,4 +1,8 @@
 """Local CLIP image verification. All returned suggestions require confirmation."""
+from functools import lru_cache
+import hashlib
+from pathlib import Path
+
 import numpy as np
 import torch
 from PIL import ImageOps
@@ -8,11 +12,33 @@ from vision import keys, scores, supplement
 from mvp_advisor import C, transform, letterbox
 
 
-def decide_views(raw, context, detail, cnn, fixture, flow, references, contrast, housing, dark, floor, margin):
+@lru_cache(maxsize=1)
+def scene_head():
+    path = Path(__file__).with_name('mvp5') / 'scene-head.npz'
+    if hashlib.sha256(path.read_bytes()).hexdigest() != 'b98fee7cb75b72c5cbddd6e5887f386e8f7d1451c93b9531e5a4359cfacf61f8':
+        raise ValueError('Scene model checksum mismatch')
+    with np.load(path, allow_pickle=False) as data:
+        w, b = data['weight'], data['bias']
+        if (list(data['classes']) != list(C) or w.shape != (5, 512) or b.shape != (5,)
+                or not np.isfinite(w).all() or not np.isfinite(b).all()):
+            raise ValueError('Invalid scene model')
+    return w, b
+
+
+def background_score(features):
+    w, b = scene_head()
+    logits = features[:2] @ w.T + b
+    scores = np.exp(logits - logits.max(1, keepdims=True))
+    return (scores[:, -1] / scores.sum(1)).mean()
+
+
+def decide_views(raw, context, detail, cnn, fixture, flow, references, contrast, housing, dark, floor, margin, background=None):
     # Two scene views preserve context. The other views cover overlapping details.
     scene = raw[:2].mean(axis=0)
     target = int(scene[:6].argmax())
     gap = raw[:, target] - np.delete(raw, target, axis=1).max(axis=1)
+    votes = (raw[:, :6].argmax(1) == target).sum()
+    wins = (gap > 0).sum()
     support = int((gap[2:] >= margin).sum())
     consensus = int((gap >= 0).sum())
     strong = gap[:2].mean() >= margin
@@ -34,10 +60,19 @@ def decide_views(raw, context, detail, cnn, fixture, flow, references, contrast,
                 return 'pothole'
             if paired_gaps[3] < 0 or (d[3] > d[4] + margin and c[4] > c[5]):
                 return None
+            if background is not None and background > .60 and scene[4] < scene[6]:
+                return None
             if strong or (paired_gaps[3] >= margin and consensus >= 2) or (consensus >= 4 and gap[:2].mean() >= 0 and d[4] >= d[3] - margin) or (
                 (gap[2:] > 0).sum() >= 2 and d[4] > d[2] + margin and c[5] >= c[4] - margin):
                 return keys[target]
             return None
+        # Require road texture and reject water jets, covers and smooth roads.
+        if (background is not None and background < .60 and votes >= 6 and wins >= 3
+                and (detail[:, 2] - detail[:, 3:].max(1)).mean() >= margin
+                and (context[:, 3] - context[:, 6]).mean() >= 0
+                and (context[:, 3] > context[:, 2]).sum() >= 5
+                and (flow[:, :4].max(1) - flow[:, 4:].max(1)).mean() < -margin):
+            return keys[target]
         if strong or (c[3] > c[6] and d[2] > max(d[3:]) + margin and (support >= 2 or consensus >= 4) and gap[:2].mean() > 0):
             return keys[target]
     elif target == 2:
@@ -51,7 +86,13 @@ def decide_views(raw, context, detail, cnn, fixture, flow, references, contrast,
             return None
         broken = fixture[:, :5].max(1) - fixture[:, 5:10].max(1)
         fallen = fixture[:, 24:28].max(1) - fixture[:, 28:].max(1)
-        if c[7] > c[8] + margin or paired_gaps[1] < -margin or dark > .5:
+        # A pole in the wide shot can obscure a damaged lamp. Require
+        # corroborating damage and pole-type evidence across the crops.
+        regional_damage = (votes >= 6 and wins >= 5 and dark < .5
+                           and (detail[:, 0] - detail[:, 1]).mean() >= margin
+                           and (context[:, 8] - context[:, 7]).mean() > 0
+                           and differences[:, 1].mean() > -margin)
+        if c[7] > c[8] + margin or dark > .5 or (paired_gaps[1] < -margin and not regional_damage):
             return None
         if (housing[:2] >= margin).all() and paired_gaps[0] > 0 and consensus >= 2 and c[8] > c[7]:
             return keys[target]
@@ -60,6 +101,8 @@ def decide_views(raw, context, detail, cnn, fixture, flow, references, contrast,
         if fixture[:2,18:24].max() > fixture[:2,:13].max() + margin:
             return None
         if consensus >= 5 and paired_gaps[1] >= margin and references[0].argmax() == 1 and c[0] >= floor and d[0] + margin > d[1] and c[0] > c[1] - 2 * margin:
+            return keys[target]
+        if regional_damage:
             return keys[target]
         if broken[:2].mean() < 0 and c[0] - c[1] < margin and support < 2:
             return None
@@ -78,6 +121,9 @@ def decide_views(raw, context, detail, cnn, fixture, flow, references, contrast,
                 or (paired_gaps[2] >= margin and c[11] > c[12] and references[0].argmax() == 0)):
             return keys[target]
     elif target == 5:
+        if (votes >= 5 and wins >= 4 and gap.max() >= margin
+                and (context[:, 13] - context[:, 14]).mean() > 0):
+            return keys[target]
         wall = (differences[2:,4] >= margin) & (context[2:,13] > context[2:,14])
         if strong or (gap[:2].mean() > 0 and c[13] - c[14] >= margin) or (wall.sum() >= 2 and paired_gaps[4] > 0 and c[13] > c[14]):
             return keys[target]
@@ -105,4 +151,4 @@ def suggest(image, model, cfg):
     if not all(np.isfinite(item).all() for item in inputs):
         raise ValueError('Invalid image features')
     dark = np.mean(np.asarray(image.convert('L').resize((128,128)))<16)
-    return decide_views(*inputs,dark,params['floor'],params['margin'])
+    return decide_views(*inputs,dark,params['floor'],params['margin'],background_score(features))

@@ -1,0 +1,747 @@
+[
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Road_in_Nairobi%2C_Kenya_with_large_pothole_Aug_10%2C_2025_04-27-36_PM.jpeg/960px-Road_in_Nairobi%2C_Kenya_with_large_pothole_Aug_10%2C_2025_04-27-36_PM.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/e/e0/Road_in_Nairobi%2C_Kenya_with_large_pothole_Aug_10%2C_2025_04-27-36_PM.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "340.jpg",
+    "expected": "pothole",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Road_in_Nairobi,_Kenya_with_large_pothole_Aug_10,_2025_04-27-36_PM.jpeg",
+    "author": "Brihaspati",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Road in Nairobi, Kenya with large pothole Aug 10, 2025 04-27-36 PM.jpeg",
+    "sha256": "d0af7cbe8f0366f14c856181deb51da9ce140e7336e04492d2576507cba02b60",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Uhlerborn_-_Geparkte_LKWs_am_Bahnhof.jpg/960px-Uhlerborn_-_Geparkte_LKWs_am_Bahnhof.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/3/39/Uhlerborn_-_Geparkte_LKWs_am_Bahnhof.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "341.jpg",
+    "expected": "pothole",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Uhlerborn_-_Geparkte_LKWs_am_Bahnhof.jpg",
+    "author": "ManuelB701",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "title": "Uhlerborn - Geparkte LKWs am Bahnhof.jpg",
+    "sha256": "cce7863853151ddf9380f30e7f32a3edeb648dda42a0070d6574bafb9ab98e78",
+    "distance": 15
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Lubang_jalan_di_persimpangan_Jalan_Cyber_1_%2C_Senai_Johor.jpg/960px-Lubang_jalan_di_persimpangan_Jalan_Cyber_1_%2C_Senai_Johor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/9/9a/Lubang_jalan_di_persimpangan_Jalan_Cyber_1_%2C_Senai_Johor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "342.jpg",
+    "expected": "pothole",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Lubang_jalan_di_persimpangan_Jalan_Cyber_1_,_Senai_Johor.jpg",
+    "author": "Encik Tekateki",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Lubang jalan di persimpangan Jalan Cyber 1 , Senai Johor.jpg",
+    "sha256": "56bd0e0185f17f5b7549b0f947fb1b643a88633b307de6b20c816a47ec3c1ab4",
+    "distance": 14
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Pothole_in_limerock_road_gilchrist_county_florida.jpg/960px-Pothole_in_limerock_road_gilchrist_county_florida.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/c/c7/Pothole_in_limerock_road_gilchrist_county_florida.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "343.jpg",
+    "expected": "pothole",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Pothole_in_limerock_road_gilchrist_county_florida.jpg",
+    "author": "Cosmicray",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Pothole in limerock road gilchrist county florida.jpg",
+    "sha256": "94319048797cb3709f4462fd258fa2c702710cf34986986e50dfbc1f2127a12f",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Pothole_in_Villeray%2C_Montr%C3%A9al.jpg/960px-Pothole_in_Villeray%2C_Montr%C3%A9al.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/8/86/Pothole_in_Villeray%2C_Montr%C3%A9al.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "345.jpg",
+    "expected": "pothole",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Pothole_in_Villeray,_Montr%C3%A9al.jpg",
+    "author": "Miguel Tremblay",
+    "license": "Public domain",
+    "title": "Pothole in Villeray, Montréal.jpg",
+    "sha256": "096162c5764c7ada6d029bf6d5c5445418c5fe5aa7b60f507178ee6116fd279f",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/b/b7/Potholes%2C_Shanley_Road_-_geograph.org.uk_-_4783778.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b7/Potholes%2C_Shanley_Road_-_geograph.org.uk_-_4783778.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "346.jpg",
+    "expected": "pothole",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Potholes,_Shanley_Road_-_geograph.org.uk_-_4783778.jpg",
+    "author": "Kenneth  Allen ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Potholes, Shanley Road - geograph.org.uk - 4783778.jpg",
+    "sha256": "f8ebfc1c54e7a749c14a99e816d77d64d3f68af36ecd4451d4bc8209dc6ebff2",
+    "distance": 14
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Bache_en_Coyoacan.jpg/960px-Bache_en_Coyoacan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/7/7e/Bache_en_Coyoacan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "428.jpg",
+    "expected": "pothole",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Bache_en_Coyoacan.jpg",
+    "author": "Msofiaa",
+    "license": "https://creativecommons.org/licenses/by/4.0",
+    "title": "Bache en Coyoacan.jpg",
+    "sha256": "7bb113409dc5e8449d3a6a51c8189168806ace2e89371e408008525fbb16b333",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Lcb-2.jpg/960px-Lcb-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a1/Lcb-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "430.jpg",
+    "expected": "pothole",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Lcb-2.jpg",
+    "author": "Wrleo",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Lcb-2.jpg",
+    "sha256": "d8e408982a484ab16d8e19293729a1538d634f1459a61c6a511e5a5dad68009c",
+    "distance": 13
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/6/62/Bache_mediano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/6/62/Bache_mediano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "431.jpg",
+    "expected": "pothole",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Bache_mediano.jpg",
+    "author": "Dan crxs",
+    "license": "https://creativecommons.org/licenses/by/4.0",
+    "title": "Bache mediano.jpg",
+    "sha256": "fee6281fdbe852fa384d6011fae0cd14a6bb2bd9160ef30e8521fb45951d8536",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Lcb-1.jpg/960px-Lcb-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/9/98/Lcb-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "433.jpg",
+    "expected": "pothole",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Lcb-1.jpg",
+    "author": "Wrleo",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Lcb-1.jpg",
+    "sha256": "c55a2ea295179944502473690de7ebc44ab4689e1ba5ca489572cee998a68a9f",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/More_Fly_Tipping_off_Beal_Lane_-_geograph.org.uk_-_8348863.jpg/960px-More_Fly_Tipping_off_Beal_Lane_-_geograph.org.uk_-_8348863.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/7/75/More_Fly_Tipping_off_Beal_Lane_-_geograph.org.uk_-_8348863.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "364.jpg",
+    "expected": "garbage",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:More_Fly_Tipping_off_Beal_Lane_-_geograph.org.uk_-_8348863.jpg",
+    "author": "Chris Heaton ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "More Fly Tipping off Beal Lane - geograph.org.uk - 8348863.jpg",
+    "sha256": "30f95d35ab1cc0c07fac37da651c80acef8d64459d30301e9ca5ff48ec866843",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Fly-tipping_construction_waste_in_Parco_Alto_Milanese_-_Busto_Arsizio%2C_Lombardy%2C_Italy.jpg/960px-Fly-tipping_construction_waste_in_Parco_Alto_Milanese_-_Busto_Arsizio%2C_Lombardy%2C_Italy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/3/31/Fly-tipping_construction_waste_in_Parco_Alto_Milanese_-_Busto_Arsizio%2C_Lombardy%2C_Italy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "366.jpg",
+    "expected": "garbage",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Fly-tipping_construction_waste_in_Parco_Alto_Milanese_-_Busto_Arsizio,_Lombardy,_Italy.jpg",
+    "author": "Mænsard vokser",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Fly-tipping construction waste in Parco Alto Milanese - Busto Arsizio, Lombardy, Italy.jpg",
+    "sha256": "7698da969bc863b1f286c9c57398d3f71095b43063c0f286504ff260cec3f4b9",
+    "distance": 12
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Fly_Tipping_-_geograph.org.uk_-_6456561.jpg/960px-Fly_Tipping_-_geograph.org.uk_-_6456561.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/1/1e/Fly_Tipping_-_geograph.org.uk_-_6456561.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "368.jpg",
+    "expected": "garbage",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Fly_Tipping_-_geograph.org.uk_-_6456561.jpg",
+    "author": "Stephen Burton ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Fly Tipping - geograph.org.uk - 6456561.jpg",
+    "sha256": "45ec5d15b005d60869ca5c01cac3661fe89d717ab620b0131bdbdc17615ea276",
+    "distance": 13
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Fly_tipping_-_geograph.org.uk_-_5264058.jpg/960px-Fly_tipping_-_geograph.org.uk_-_5264058.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/1/16/Fly_tipping_-_geograph.org.uk_-_5264058.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "369.jpg",
+    "expected": "garbage",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Fly_tipping_-_geograph.org.uk_-_5264058.jpg",
+    "author": "Bob Harvey ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Fly tipping - geograph.org.uk - 5264058.jpg",
+    "sha256": "9a47b660cd1f51cdcfd13d53afbd0fda04161b36903cfab72f0f1a26582437f9",
+    "distance": 14
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Fly_Tipping_-_geograph.org.uk_-_6438445.jpg/960px-Fly_Tipping_-_geograph.org.uk_-_6438445.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/c/cd/Fly_Tipping_-_geograph.org.uk_-_6438445.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "370.jpg",
+    "expected": "garbage",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Fly_Tipping_-_geograph.org.uk_-_6438445.jpg",
+    "author": "valenta ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Fly Tipping - geograph.org.uk - 6438445.jpg",
+    "sha256": "ff00f829ddd560cfc5df90d6a3614b933dec38a75f399be53cd0514ad402f902",
+    "distance": 13
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Milina_Lafkos_Fly-tipping_01.jpg/960px-Milina_Lafkos_Fly-tipping_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/4/4e/Milina_Lafkos_Fly-tipping_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "371.jpg",
+    "expected": "garbage",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Milina_Lafkos_Fly-tipping_01.jpg",
+    "author": "Chondriammos",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Milina Lafkos Fly-tipping 01.jpg",
+    "sha256": "076a254fd0d87b136e895761d4cb85420a921619ef52e79f19021476a2e92ea2",
+    "distance": 11
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Dumping_in_Cameroon.jpg/960px-Dumping_in_Cameroon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/d/dc/Dumping_in_Cameroon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "409.jpg",
+    "expected": "garbage",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Dumping_in_Cameroon.jpg",
+    "author": "James Emery from Douglasville, United States",
+    "license": "https://creativecommons.org/licenses/by/2.0",
+    "title": "Dumping in Cameroon.jpg",
+    "sha256": "555a671fb52e6b2d1c87309e35fd041022a4a0b7a6cc2f57bfaa96b9f944534e",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Illegal_dumping_of_vehicles_on_public_land_in_the_Eugene_District._-_19183913371.jpg/960px-Illegal_dumping_of_vehicles_on_public_land_in_the_Eugene_District._-_19183913371.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b2/Illegal_dumping_of_vehicles_on_public_land_in_the_Eugene_District._-_19183913371.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "411.jpg",
+    "expected": "garbage",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Illegal_dumping_of_vehicles_on_public_land_in_the_Eugene_District._-_19183913371.jpg",
+    "author": "BLM Oregon & Washington",
+    "license": "https://creativecommons.org/licenses/by/2.0",
+    "title": "Illegal dumping of vehicles on public land in the Eugene District. - 19183913371.jpg",
+    "sha256": "465d9e9cfe3518b8ae96729f386e0758e72541095599e0ee4202735bcd464696",
+    "distance": 13
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Bicaz_Lake_RO_wilde_M%C3%BCllkippe.jpg/960px-Bicaz_Lake_RO_wilde_M%C3%BCllkippe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/d/da/Bicaz_Lake_RO_wilde_M%C3%BCllkippe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "413.jpg",
+    "expected": "garbage",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Bicaz_Lake_RO_wilde_M%C3%BCllkippe.jpg",
+    "author": "Diether",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Bicaz Lake RO wilde Müllkippe.jpg",
+    "sha256": "eb369fc5c8c1e105cfd5ff366d8fc9c8ae91063da09873fc436c160e1fe2da3f",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Cleaning_illegal_camp_on_public_land_-_50189292167.jpg/960px-Cleaning_illegal_camp_on_public_land_-_50189292167.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/1/1d/Cleaning_illegal_camp_on_public_land_-_50189292167.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "416.jpg",
+    "expected": "garbage",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Cleaning_illegal_camp_on_public_land_-_50189292167.jpg",
+    "author": "BLM Oregon & Washington",
+    "license": "https://creativecommons.org/licenses/by/2.0",
+    "title": "Cleaning illegal camp on public land - 50189292167.jpg",
+    "sha256": "27d858632164a9ee4a50300b73b8a399d1894dc7de21231b1de674d55f7d2ae5",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://live.staticflickr.com/4072/4720463498_8c399755d9_b.jpg"
+    ],
+    "file": "374.jpg",
+    "expected": "electricity",
+    "split": "screen4",
+    "source": "https://www.flickr.com/photos/99941383@N00/4720463498",
+    "author": "Cambridge Cat",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "title": "Another one down",
+    "sha256": "57a16da8f53e6daf72dacb8d661713b89d180329cf1a0ab574062631f3079701",
+    "distance": 20
+  },
+  {
+    "downloads": [
+      "https://live.staticflickr.com/5489/12040213094_ef0a2d560f_b.jpg"
+    ],
+    "file": "377.jpg",
+    "expected": "electricity",
+    "split": "screen4",
+    "source": "https://www.flickr.com/photos/39415781@N06/12040213094",
+    "author": "ell brown",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "title": "Stratford-upon-Avon Station - Stratford Cattle Market works - fallen lamppost",
+    "sha256": "267aa7d29b291740062727bc8f8d77d34f736a6eb04030a9f373f2b4cf6b4502",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://live.staticflickr.com/1496/25125089793_f2ebc7a8f0_b.jpg"
+    ],
+    "file": "387.jpg",
+    "expected": "electricity",
+    "split": "screen4",
+    "source": "https://www.flickr.com/photos/95914901@N08/25125089793",
+    "author": "joegoauk73",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "title": "corroded lamp post falling down",
+    "sha256": "cc6449e2395cf19fd064ad3e6833e7514c341457d5c4053d44b0d7057b1a1130",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Broken_fire_hydrant_leak_high_pressure_water_spout_%282023%2C_Vero_Beach%2C_Florida%29_02.jpg/960px-Broken_fire_hydrant_leak_high_pressure_water_spout_%282023%2C_Vero_Beach%2C_Florida%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/7/78/Broken_fire_hydrant_leak_high_pressure_water_spout_%282023%2C_Vero_Beach%2C_Florida%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "336.jpg",
+    "expected": "water",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Broken_fire_hydrant_leak_high_pressure_water_spout_(2023,_Vero_Beach,_Florida)_02.jpg",
+    "author": "Kiran891",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Broken fire hydrant leak high pressure water spout (2023, Vero Beach, Florida) 02.jpg",
+    "sha256": "25040dd143cdde63e47d5118f4244dc1d00f9173a88389de51bb6c0701e96ea2",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/8/86/Leaking_Fire_Hydrant_-_geograph.org.uk_-_1219371.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/8/86/Leaking_Fire_Hydrant_-_geograph.org.uk_-_1219371.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "338.jpg",
+    "expected": "water",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Leaking_Fire_Hydrant_-_geograph.org.uk_-_1219371.jpg",
+    "author": "PAUL FARMER",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Leaking Fire Hydrant - geograph.org.uk - 1219371.jpg",
+    "sha256": "978fcfe61fc1ca14ba4dc1c503da143b54d130e30ecc4863df55094feb4ccd0e",
+    "distance": 14
+  },
+  {
+    "downloads": [
+      "https://live.staticflickr.com/2894/11718038445_a0b09c88dc_b.jpg"
+    ],
+    "file": "389.jpg",
+    "expected": "water",
+    "split": "screen4",
+    "source": "https://www.flickr.com/photos/50693818@N08/11718038445",
+    "author": "Grand Canyon NPS",
+    "license": "https://creativecommons.org/licenses/by/2.0/",
+    "title": "Grand Canyon National Park: Trans Canyon Pipeline: TCP 01",
+    "sha256": "2d7eae41a0957ffb99b3e23d7da3f4150ba2ba713328fb2ec5edf309c57dbc2f",
+    "distance": 14
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Sewer_MH_Steps.jpg/960px-Sewer_MH_Steps.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/4/44/Sewer_MH_Steps.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "352.jpg",
+    "expected": "open_manhole",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Sewer_MH_Steps.jpg",
+    "author": "Silenzio76",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Sewer MH Steps.jpg",
+    "sha256": "cc62d137dacb2beb691eeb09d7631e7b5e70f3547a7e46ecb5a0098655b373ae",
+    "distance": 13
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/SEWER_-_Open_Manhole_-_New_Orleans_September_2020.jpg/960px-SEWER_-_Open_Manhole_-_New_Orleans_September_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/5/5a/SEWER_-_Open_Manhole_-_New_Orleans_September_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "354.jpg",
+    "expected": "open_manhole",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:SEWER_-_Open_Manhole_-_New_Orleans_September_2020.jpg",
+    "author": "Bart Everson",
+    "license": "https://creativecommons.org/licenses/by/2.0",
+    "title": "SEWER - Open Manhole - New Orleans September 2020.jpg",
+    "sha256": "e67f68d86b8dac8158c1233cefa010ce8e557227e8f42ff5a6ebaeef3625d5b2",
+    "distance": 19
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/A_glimpse_inside_the_manhole_%286833014166%29.jpg/960px-A_glimpse_inside_the_manhole_%286833014166%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/8/88/A_glimpse_inside_the_manhole_%286833014166%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "396.jpg",
+    "expected": "open_manhole",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:A_glimpse_inside_the_manhole_(6833014166).jpg",
+    "author": "SuSanA Secretariat",
+    "license": "https://creativecommons.org/licenses/by/2.0",
+    "title": "A glimpse inside the manhole (6833014166).jpg",
+    "sha256": "e5ceba59f0b84fe6429dbb51842d5adff33abd0bda03841f285d722c90d48b9f",
+    "distance": 13
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/c/cb/Collapsed_retaining_wall%2C_Macclesfield_Canal_-_geograph.org.uk_-_751013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/c/cb/Collapsed_retaining_wall%2C_Macclesfield_Canal_-_geograph.org.uk_-_751013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "357.jpg",
+    "expected": "infrastructure",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Collapsed_retaining_wall,_Macclesfield_Canal_-_geograph.org.uk_-_751013.jpg",
+    "author": "Ray Folwell",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Collapsed retaining wall, Macclesfield Canal - geograph.org.uk - 751013.jpg",
+    "sha256": "838bcdc7d19c7cda7b720f51c71f760be04b2e2289f0d6d72489aef82db27335",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Collapsed_retaining_wall_next_to_Halifax_Bridleway_428_-_geograph.org.uk_-_5379467.jpg/960px-Collapsed_retaining_wall_next_to_Halifax_Bridleway_428_-_geograph.org.uk_-_5379467.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/1/1b/Collapsed_retaining_wall_next_to_Halifax_Bridleway_428_-_geograph.org.uk_-_5379467.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "358.jpg",
+    "expected": "infrastructure",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Collapsed_retaining_wall_next_to_Halifax_Bridleway_428_-_geograph.org.uk_-_5379467.jpg",
+    "author": "Humphrey Bolton ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Collapsed retaining wall next to Halifax Bridleway 428 - geograph.org.uk - 5379467.jpg",
+    "sha256": "dc3bdcfc5b7e6bf8dbf1fa0c75bda55eaf171b8d952151314948c25f7c5d7dfb",
+    "distance": 12
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Midgley_Road_closed_due_to_collapsed_retaining_wall_-_geograph.org.uk_-_4994995.jpg/960px-Midgley_Road_closed_due_to_collapsed_retaining_wall_-_geograph.org.uk_-_4994995.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/e/ed/Midgley_Road_closed_due_to_collapsed_retaining_wall_-_geograph.org.uk_-_4994995.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "359.jpg",
+    "expected": "infrastructure",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Midgley_Road_closed_due_to_collapsed_retaining_wall_-_geograph.org.uk_-_4994995.jpg",
+    "author": "Humphrey Bolton ",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Midgley Road closed due to collapsed retaining wall - geograph.org.uk - 4994995.jpg",
+    "sha256": "e8eaf82ff1465a228e2ba9c684ea00ce7b34f102c8fc93fa0e29d837a0dfae92",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Recherche_d%27une_fuite_d%27eau_%C3%A0_l%27aide_d%27un_Hydreka_MicroCorr%2C_Mont%C3%A9e_de_la_Paroche_%C3%A0_Saint-Maurice-de-Beynost_%28avril_2019%29.jpg/960px-Recherche_d%27une_fuite_d%27eau_%C3%A0_l%27aide_d%27un_Hydreka_MicroCorr%2C_Mont%C3%A9e_de_la_Paroche_%C3%A0_Saint-Maurice-de-Beynost_%28avril_2019%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/c/c8/Recherche_d%27une_fuite_d%27eau_%C3%A0_l%27aide_d%27un_Hydreka_MicroCorr%2C_Mont%C3%A9e_de_la_Paroche_%C3%A0_Saint-Maurice-de-Beynost_%28avril_2019%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "337.jpg",
+    "expected": "background",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Recherche_d%27une_fuite_d%27eau_%C3%A0_l%27aide_d%27un_Hydreka_MicroCorr,_Mont%C3%A9e_de_la_Paroche_%C3%A0_Saint-Maurice-de-Beynost_(avril_2019).jpg",
+    "author": "Benoît Prieur",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "title": "Recherche d'une fuite d'eau à l'aide d'un Hydreka MicroCorr, Montée de la Paroche à Saint-Maurice-de-Beynost (avril 2019).jpg",
+    "sha256": "b1a1ac1ca5a00614b5856e713f3977112dde759d4a00f02261fdf1be96992727",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Potholes_-_Markfield_Road_N15.jpg/960px-Potholes_-_Markfield_Road_N15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/1/10/Potholes_-_Markfield_Road_N15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "344.jpg",
+    "expected": "background",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Potholes_-_Markfield_Road_N15.jpg",
+    "author": "Alan Stanton",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Potholes - Markfield Road N15.jpg",
+    "sha256": "335e5a53c871976056b1fd12e852c1f9b2b2ac2bed425754333b4000e23000ce",
+    "distance": 17
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Washington_DC_sewer_manhole_cover.jpg/960px-Washington_DC_sewer_manhole_cover.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/3/35/Washington_DC_sewer_manhole_cover.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "349.jpg",
+    "expected": "background",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Washington_DC_sewer_manhole_cover.jpg",
+    "author": "Kurt Kaiser",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "title": "Washington DC sewer manhole cover.jpg",
+    "sha256": "b9f205dd223cd356db98ebb402e9eae7ee48e4ecb3e271a280f38040e196d9b7",
+    "distance": 13
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Manhole_Vall%C3%A9e-Jonction.jpg/960px-Manhole_Vall%C3%A9e-Jonction.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/0/0c/Manhole_Vall%C3%A9e-Jonction.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "350.jpg",
+    "expected": "background",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Manhole_Vall%C3%A9e-Jonction.jpg",
+    "author": "Wolfy13399",
+    "license": "https://creativecommons.org/licenses/by/4.0",
+    "title": "Manhole Vallée-Jonction.jpg",
+    "sha256": "a10600f3da8762fd4048586a0582db5a5fd4e5995141d00e6741f3c3c166f527",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://live.staticflickr.com/2554/4087579716_3065d44688_b.jpg"
+    ],
+    "file": "372.jpg",
+    "expected": "background",
+    "split": "screen4",
+    "source": "https://www.flickr.com/photos/35051723@N05/4087579716",
+    "author": "Very Quiet",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "title": "London Rain",
+    "sha256": "bfce4be200dc89237adb6f3fccec096e36ee5a3d6fc4fe702ebe7158e49fa891",
+    "distance": 15
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Gas_manhole_in_Dnipro_2.jpg/960px-Gas_manhole_in_Dnipro_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/3/35/Gas_manhole_in_Dnipro_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "404.jpg",
+    "expected": "background",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Gas_manhole_in_Dnipro_2.jpg",
+    "author": "Alex Blokha",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Gas manhole in Dnipro 2.jpg",
+    "sha256": "cbd1ddf99eed663c1c2b1f4fdcd80dfbf27bbb22d68d6c289e1eabf6deb3a8e5",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Gas_manhole_in_Dnipro.jpg/960px-Gas_manhole_in_Dnipro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/e/e0/Gas_manhole_in_Dnipro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "405.jpg",
+    "expected": "background",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Gas_manhole_in_Dnipro.jpg",
+    "author": "Alex Blokha",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Gas manhole in Dnipro.jpg",
+    "sha256": "bfc3e7119512e16fb5954817f144ef3afe131776c7d38882a82d30ff2c832eda",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Millennium_Bridge_River_Thames_London_England_from_Paul%27s_Walk_03.jpg/960px-Millennium_Bridge_River_Thames_London_England_from_Paul%27s_Walk_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/e/e9/Millennium_Bridge_River_Thames_London_England_from_Paul%27s_Walk_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "440.jpg",
+    "expected": "background",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Millennium_Bridge_River_Thames_London_England_from_Paul%27s_Walk_03.jpg",
+    "author": "Acabashi",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Millennium Bridge River Thames London England from Paul's Walk 03.jpg",
+    "sha256": "80f339ed8ff5e209e01cbf6c8acffa792e794d5319e89c8666d9bb8c4f0a24f1",
+    "distance": 15
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/3/38/Amazing_leaf-shaped_street_lights_on_A1306_Ripple_Road_-_geograph.org.uk_-_1480058.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/3/38/Amazing_leaf-shaped_street_lights_on_A1306_Ripple_Road_-_geograph.org.uk_-_1480058.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "442.jpg",
+    "expected": "background",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Amazing_leaf-shaped_street_lights_on_A1306_Ripple_Road_-_geograph.org.uk_-_1480058.jpg",
+    "author": "Robert Lamb",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Amazing leaf-shaped street lights on A1306 Ripple Road - geograph.org.uk - 1480058.jpg",
+    "sha256": "08067efc7f3a4ca64b3216f6908d6490bb680f1dfc4f129e3ffd10255ffbcf06",
+    "distance": 13
+  },
+  {
+    "downloads": [
+      "https://upload.wikimedia.org/wikipedia/commons/9/99/Beam_me_up_Scotty_-_geograph.org.uk_-_681914.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "https://upload.wikimedia.org/wikipedia/commons/9/99/Beam_me_up_Scotty_-_geograph.org.uk_-_681914.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "443.jpg",
+    "expected": "background",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Beam_me_up_Scotty_-_geograph.org.uk_-_681914.jpg",
+    "author": "Steve  F",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0",
+    "title": "Beam me up Scotty - geograph.org.uk - 681914.jpg",
+    "sha256": "2b55a8f170c4dca5195a2563d2c1ba7844fc1b5ca8f50cc8f3eac7e9363d21ff",
+    "distance": 12
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Black_as_black_%281648018480%29.jpg/960px-Black_as_black_%281648018480%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/8/85/Black_as_black_%281648018480%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "446.jpg",
+    "expected": "background",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Black_as_black_(1648018480).jpg",
+    "author": "torbakhopper",
+    "license": "https://creativecommons.org/licenses/by/2.0",
+    "title": "Black as black (1648018480).jpg",
+    "sha256": "367442718ca18c49a56d8f565a656af2b0c5719848cbe9cfae05b9d9c4ba40a3",
+    "distance": 14
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Black_swan_puddle.jpg/960px-Black_swan_puddle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/9/95/Black_swan_puddle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "447.jpg",
+    "expected": "background",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:Black_swan_puddle.jpg",
+    "author": "Peterdownunder",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Black swan puddle.jpg",
+    "sha256": "85a313af0be04356229e0a9c90aba6496a765922e0db8a85f00363711a193f8b",
+    "distance": 16
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/NC_62_NORTH_AT_NC_610_WEST.jpg/960px-NC_62_NORTH_AT_NC_610_WEST.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/b/be/NC_62_NORTH_AT_NC_610_WEST.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "449.jpg",
+    "expected": "background",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:NC_62_NORTH_AT_NC_610_WEST.jpg",
+    "author": "Markkos1992",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "NC 62 NORTH AT NC 610 WEST.jpg",
+    "sha256": "5963b188d925802ec7364d6f8544f48f5a1c7d1188868895dd011394febb9d63",
+    "distance": 15
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/CO-021-016NR.jpg/960px-CO-021-016NR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/d/de/CO-021-016NR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "450.jpg",
+    "expected": "background",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:CO-021-016NR.jpg",
+    "author": "paulthemapguy",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "CO-021-016NR.jpg",
+    "sha256": "7d1b7186e008d2d565e8fa1f0246199fab0db6847c3f1ac9ac36d8bef56d8553",
+    "distance": 9
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/US_58_WEST_AT_US_311_SOUTH_AND_SR_1260_%282%29.jpg/960px-US_58_WEST_AT_US_311_SOUTH_AND_SR_1260_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f5/US_58_WEST_AT_US_311_SOUTH_AND_SR_1260_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "451.jpg",
+    "expected": "background",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:US_58_WEST_AT_US_311_SOUTH_AND_SR_1260_(2).jpg",
+    "author": "Markkos1992",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "US 58 WEST AT US 311 SOUTH AND SR 1260 (2).jpg",
+    "sha256": "ed03250c84cc4774764d4be4c318acdc8ad40aa4ac4638f030a889e6a3f0d71b",
+    "distance": 12
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/KY_1858_eastern_terminus.jpg/960px-KY_1858_eastern_terminus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/0/04/KY_1858_eastern_terminus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "452.jpg",
+    "expected": "background",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:KY_1858_eastern_terminus.jpg",
+    "author": "SamuelNelsonGISP",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "title": "KY 1858 eastern terminus.jpg",
+    "sha256": "eba60b444a099000404f0144a376ca5995f73e2516a3a185d3d0e0efeaaf6ba2",
+    "distance": 13
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/TN_299_NORTH_AT_TN_328.jpg/960px-TN_299_NORTH_AT_TN_328.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/8/88/TN_299_NORTH_AT_TN_328.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "453.jpg",
+    "expected": "background",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:TN_299_NORTH_AT_TN_328.jpg",
+    "author": "Markkos1992",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "TN 299 NORTH AT TN 328.jpg",
+    "sha256": "1c83119deafa459f2f0b07f49aa4f4cbe77a6abd41063cf81e2460dd28c3c751",
+    "distance": 18
+  },
+  {
+    "downloads": [
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/KY_529_eastern_terminus.jpg/960px-KY_529_eastern_terminus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "https://upload.wikimedia.org/wikipedia/commons/6/6d/KY_529_eastern_terminus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    ],
+    "file": "454.jpg",
+    "expected": "background",
+    "split": "screen4",
+    "source": "https://commons.wikimedia.org/wiki/File:KY_529_eastern_terminus.jpg",
+    "author": "SamuelNelsonGISP",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "title": "KY 529 eastern terminus.jpg",
+    "sha256": "091c042a72db3ef42e509ad31db80cd4dcfc2e4fd8aab4706d2a78c1b50d87dc",
+    "distance": 16
+  }
+]

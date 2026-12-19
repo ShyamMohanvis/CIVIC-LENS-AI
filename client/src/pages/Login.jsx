@@ -4,15 +4,8 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
     Shield, Loader2, AlertCircle, Eye, EyeOff,
-    ChevronRight, ArrowLeft, Cpu, Users
+    ArrowLeft, Cpu
 } from 'lucide-react';
-
-const QUICK_CREDENTIALS = [
-    { role: 'State Admin',      sub: 'Full system access',          id: 'ADMIN001',  badge: 'SA', color: 'border-red-200 bg-red-50 hover:bg-red-100 text-red-700' },
-    { role: 'Municipal Admin',  sub: 'City-level management',       id: 'ADMIN002',  badge: 'MA', color: 'border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-700' },
-    { role: 'Operator',         sub: 'Field operator dashboard',    id: 'EMP001',      badge: 'OP', color: 'border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700' },
-    { role: 'Citizen',          sub: 'Report & track complaints',   id: 'CIT001',      badge: 'C',  color: 'border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700' },
-];
 
 export default function Login() {
     const navigate = useNavigate();
@@ -25,8 +18,6 @@ export default function Login() {
     const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
-    const [quickLoading, setQuickLoading] = useState(null);
-
     const getDashboardRoute = (userRole) => ({
         'CITIZEN':            '/dashboard/citizen',
         'MUNICIPAL_OPERATOR': '/dashboard/operator',
@@ -50,10 +41,6 @@ export default function Login() {
         setLoading(false);
     };
 
-    const handleQuickLogin = async (cred) => {
-        setEmployeeId(cred.id); setProof(null);setPassword('');document.getElementById('password')?.focus();
-    };
-
     return (
         <div className="min-h-screen bg-gradient-to-br from-teal-700 via-teal-600 to-cyan-600 flex items-center justify-center px-4 py-12 relative overflow-hidden">
 
@@ -65,7 +52,7 @@ export default function Login() {
 
             <div className="relative w-full max-w-5xl grid lg:grid-cols-2 gap-6">
 
-                {/* ── LEFT — Branding + Quick Boot ── */}
+                {/* ── LEFT — Branding ── */}
                 <div className="flex flex-col justify-between bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 shadow-2xl">
 
                     {/* Back link */}
@@ -91,40 +78,6 @@ export default function Login() {
                         <p className="text-teal-100 text-sm leading-relaxed">
                             Government-grade civic intelligence. Sign in to access your jurisdiction portal.
                         </p>
-                    </div>
-
-                    {/* Quick Boot */}
-                    <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-4">
-                            <Users className="w-4 h-4 text-teal-200" />
-                            <p className="text-xs font-bold text-teal-200 uppercase tracking-widest">Role shortcuts — password required</p>
-                        </div>
-                        <div className="space-y-2.5">
-                            {QUICK_CREDENTIALS.map((cred) => (
-                                <button
-                                    key={cred.id}
-                                    onClick={() => handleQuickLogin(cred)}
-                                    disabled={!!quickLoading || loading}
-                                    className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl border bg-white transition-all text-left group disabled:opacity-60 disabled:cursor-not-allowed shadow-sm hover:shadow-md`}
-                                >
-                                    <div className="flex items-center gap-3">
-                                        <span className={`w-8 h-8 rounded-xl flex items-center justify-center text-[10px] font-black border ${cred.color}`}>
-                                            {cred.badge}
-                                        </span>
-                                        <div>
-                                            <p className="text-sm font-bold text-slate-800">{cred.role}</p>
-                                            <p className="text-xs text-slate-500">{cred.sub}</p>
-                                        </div>
-                                    </div>
-                                    {quickLoading === cred.id ? (
-                                        <Loader2 className="w-4 h-4 animate-spin text-teal-500" />
-                                    ) : (
-                                        <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-teal-600 group-hover:translate-x-0.5 transition-all" />
-                                    )}
-                                </button>
-                            ))}
-                        </div>
-                        <p className="text-[11px] text-teal-300/70 mt-3 text-center">One-click access for demonstration purposes</p>
                     </div>
 
                     {/* Control Room shortcut */}
@@ -164,7 +117,7 @@ export default function Login() {
                             <input
                                 id="employeeId"
                                 type="text"
-                                placeholder="e.g. ADMIN001, CIT001"
+                                placeholder="Email, phone or employee ID"
                                 value={employeeId}
                                 onChange={(e) => setEmployeeId(e.target.value)}
                                 required

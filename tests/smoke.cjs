@@ -30,6 +30,7 @@ async function main() {
     console.log('PASS corrupt image rejected');
     for(const [key,label] of Object.entries(cases)) {
       await page.goto(ui+'/register');
+      assert.equal(await page.getByText(/Hackathon demo|Sample records/i).count(),0);
       const response = page.waitForResponse(r => r.url().endsWith('/api/complaints/classify') && r.request().method()==='POST');
       await page.locator('input[type=file]').first().setInputFiles(path.join(root,'vision_trial/hack/demo-photos',key+'.jpg'));
       const result = await (await response).json();

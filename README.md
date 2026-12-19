@@ -1,10 +1,10 @@
 # Civic Lens AI
 
-Report a civic problem, confirm its category and location, then track the repair. This Windows demo uses a local MongoDB database. Emergency dispatch is simulated.
+Report a civic problem, confirm its category and location, then track the repair. The Windows application uses a local MongoDB database. Emergency dispatch is simulated.
 
 ## Start locally
 
-Install [Git](https://git-scm.com/downloads/win), [Node.js 22.12+](https://nodejs.org/en/download) with npm and [MongoDB Community](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-windows/) as a running Windows service. Use PowerShell on D: with 19 GB free for initial AI setup or 11 GB for manual mode. Install Python 3.12 and the Windows Python launcher for automatic suggestions. No API keys or .env file are needed for the demo.
+Install [Git](https://git-scm.com/downloads/win), [Node.js 22.12+](https://nodejs.org/en/download) with npm and [MongoDB Community](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-windows/) as a running Windows service. Use PowerShell on D: with 19 GB free for initial AI setup or 11 GB for manual mode. Install Python 3.12 and the Windows Python launcher for automatic suggestions. No API keys or .env file are needed for local use.
 
 ~~~powershell
 Set-Location D:\
@@ -13,7 +13,7 @@ Set-Location CIVIC-LENS-AI
 .\civic.ps1 run
 ~~~
 
-Open [Civic Lens](http://localhost:5174/demo.html). Register with demo details, upload a photo from [demo-photos](vision_trial/hack/demo-photos), confirm or change the suggested category, allow GPS and submit. Track CL-AF4DB0B0 for an example. The six sample records are inserted once in civic_clip_trial. The API runs at http://127.0.0.1:5074/health. Sessions expire on server restart.
+Open [Civic Lens](http://localhost:5174/register), upload a photo and confirm or change the suggested category. Allow GPS, check the location and submit. Startup uses the existing local database without inserting sample records. The API runs at http://127.0.0.1:5074/health. Sessions expire on server restart.
 
 Running `.\civic.ps1` or `.\civic.ps1 run` starts local AI by default. The first run downloads OpenAI CLIP ViT-B/32 and installs the inference dependencies. The advisor combines scene and crop comparisons with the bundled MobileNetV3 checkpoint and CLIP reference features. It uses six complaint categories. Uncertain inputs require manual selection. Setup failures show a warning and start in manual mode. Check `visionMode` and `visionTrial` at the health URL to confirm `run` and `ready`.
 
@@ -40,11 +40,12 @@ Training writes checkpoints, split assignments and benchmark.json to a new times
 
 ## Verify a local checkout
 
-After starting a mode, run the matching browser test from the repository root. These checks use installed Google Chrome and a simulated mobile viewport with simulated GPS. The browser uploads the bundled demo images to the real local API, checks rejection of a corrupted upload and exercises manual correction. No report is submitted to the demo database.
+After starting a mode, run the matching browser test from the repository root. These checks use installed Google Chrome and a simulated mobile viewport with simulated GPS. The browser uploads the bundled regression images to the real local API, checks rejection of a corrupted upload and exercises manual correction. No report is submitted to the local database.
 
 ~~~powershell
 npm.cmd --prefix tests ci --no-audit --no-fund --cache .local/npm
 node tests/smoke.cjs run
+node tests/local-ui.cjs
 .\civic.ps1 stop
 .\civic.ps1 manual
 node tests/smoke.cjs manual
@@ -52,7 +53,7 @@ node tests/smoke.cjs manual
 .\civic.ps1 run
 ~~~
 
-Run `node tests/workflow.cjs` after installing the server dependencies to check citizen authentication, complaint submission and retries, tracking, duplicate hints, staff MFA and assignment races. It starts a separate loopback API on 5097 using a randomly named test database, then drops only that database. Keep this port free. A demo pass is a regression check on known examples, not a measurement of generalization.
+Run `node tests/workflow.cjs` after installing the server dependencies to check citizen authentication, complaint submission and retries, tracking, duplicate hints, staff MFA and assignment races. It starts a separate loopback API on 5097 using a randomly named test database, then drops only that database. Keep this port free. These checks exercise known examples.
 
 If a download is interrupted, run the same launcher command again. Keep .local on D: and out of Git. The first setup requires network access. If a checksum fails, move the mismatched file aside before retrying.
 
@@ -87,7 +88,7 @@ The labels reflect visual review and publisher descriptions. They concern visibl
 
 The original research evaluation used 20 development cases. The separate 17-photo screen was scored after freezing them. It is a small, internally labelled holdout, now a regression set. It should not be reused to certify future models. In the first run development improved from 15/20 to 17/20 and the holdout stayed at 13/17. Three holdout complaints received no suggestion and one hanging waste bin was mistaken for a damaged streetlight. Keep citizen confirmation enabled.
 
-### Default-mode evaluation
+### Historical default-mode evaluation at c0d8475
 
 The [35-photo screen](tests/fresh-screen.json) was selected from new Wikimedia Commons downloads before inference. Labels are based on visual review and source captions. Photos were filtered against local source lists and difference hashes. The set includes small defects, distant objects and ambiguous views. For example, the leaking hydrant caption identifies the cause, while the road surface is the main visible clue. Event independence and external annotation are unverified.
 
@@ -103,3 +104,28 @@ The [35-photo screen](tests/fresh-screen.json) was selected from new Wikimedia C
 | Total | 25/35 | 25/35 |
 
 [Per-photo results](tests/fresh-results.csv) show nine abstentions on complaint photos and one false suggestion per mode. Default mode missed all three damaged streetlights. A bin was misclassified as an open manhole. Both modes fell below the 90% accuracy goal. Use these examples as regression data going forward. The `--fresh` option identifies this fixed set and writes `.local/unseen/fresh-results.json`. It does not fetch a different sample each run.
+
+
+### Updated local classifier
+
+The default upload path checks the full image and overlapping regions. A five-class logistic regression on frozen CLIP features supplies a background check for ambiguous manholes and potholes. The streetlight and infrastructure decisions use regional evidence. Users must confirm or correct every suggestion. Uncertain results require manual selection.
+
+The bundled scene weights are checked on load. After preparing the local training data, run `.local/venv/Scripts/python.exe vision_trial/train_scene.py` to train a separate candidate at `.local/scene-head.npz`. Training uses 1,825 examples from the fixed training split. The command leaves the active model unchanged.
+
+With the default server running, use these commands to replay the [50-photo screen](tests/screen4.json).
+
+~~~powershell
+.local/venv/Scripts/python.exe tests/fetch_screen.py --screen4
+node tests/photo-screen.cjs --screen4
+~~~
+
+The script checks the API response and displayed suggestion. It exits nonzero on classification misses. See [per-photo comparisons](tests/screen4-results.csv). Labels were assigned from source captions and visual inspection before inference. Two near-duplicates were excluded by difference hash. Independent annotation and event separation are unverified. This set is now regression data.
+
+| Screen | c0d8475 | Updated |
+| --- | ---: | ---: |
+| New 50 photos | 40/50 | 41/50 |
+| Previous 35 photos used for development | 25/35 | 31/35 |
+| Earlier 37 regression photos | 33/37 | 33/37 |
+| Historical replay with labels | 152/169 | 152/169 |
+
+All 207 historical predictions were unchanged, including 38 with no ground truth. On the 50 new photos, accuracy was 82% and macro F1 was 0.703 across six categories plus background. Six complaints received no suggestion and two received an incorrect category. One of 18 backgrounds was falsely accepted. The classifier missed the accuracy target and still needs broader testing, particularly for damaged streetlights, water leaks and damaged infrastructure.

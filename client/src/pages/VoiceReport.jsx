@@ -62,13 +62,15 @@ export default function VoiceReport() {
     }, []);
 
     const fetchLocation = () => {
-        // Mock location for demo
-        setTimeout(() => {
-            setLocation({
-                lat: 28.6139,
-                lng: 77.2090
-            });
-        }, 500);
+        if (!navigator.geolocation) {
+            setError('Location is unavailable in this browser.');
+            return;
+        }
+        navigator.geolocation.getCurrentPosition(
+            ({ coords }) => setLocation({ lat: coords.latitude, lng: coords.longitude }),
+            () => setError('Allow location access and retry before submitting.'),
+            { enableHighAccuracy: true, timeout: 12000 }
+        );
     };
 
     const startListening = () => {
@@ -135,7 +137,12 @@ export default function VoiceReport() {
     };
 
     const handleSubmit = async () => {
-        if (!analysis || !location) return;
+        if (!analysis) return;
+        if (!location) {
+            fetchLocation();
+            setError('Waiting for location. Allow access and submit again.');
+            return;
+        }
 
         setSubmitting(true);
         setError(null);
@@ -252,10 +259,10 @@ export default function VoiceReport() {
                                 )}
                             </div>
 
-                            {/* Transcript (hidden from user, shown for demo) */}
+                            {/* Transcript */}
                             {transcript && !isListening && (
                                 <div className="p-4 bg-teal-50 rounded-lg border border-teal-200">
-                                    <p className="text-xs text-slate-500 mb-1">Captured (for demo only):</p>
+                                    <p className="text-xs text-slate-500 mb-1">Transcript</p>
                                     <p className="text-sm text-slate-700 italic">&quot;{transcript}&quot;</p>
                                 </div>
                             )}

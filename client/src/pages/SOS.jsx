@@ -35,7 +35,7 @@ export default function SOS() {
 
                     <h1 className="text-3xl font-bold text-red-700 dark:text-red-400">EMERGENCY SOS</h1>
                     <p className="max-w-xs text-muted-foreground">
-                        Use the SOS button to report an emergency. The phone links below place real calls.
+                        The SOS button runs a local simulation without dispatch. The phone links below place real calls.
                     </p>
 
                     {loading ? (

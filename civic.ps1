@@ -67,4 +67,5 @@ foreach ($folder in 'server','client') {
     }
 }
 $env:CIVIC_LOCAL_MODE=$Mode
-& ./vision_trial/hackathon.ps1
+& ./vision_trial/start.ps1
+Write-Output 'Open http://localhost:5174/register'
